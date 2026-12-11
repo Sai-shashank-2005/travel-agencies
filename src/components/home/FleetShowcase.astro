@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { ArrowRight } from '@lucide/astro';
 import { vehicles } from '../../data/vehicles';
+import VehicleSpecs from '../shared/VehicleSpecs.astro';
 
 const innova = vehicles.find((v) => v.id === 'innova-crysta')!;
 const sedan = vehicles.find((v) => v.id === 'sedan')!;
@@ -43,13 +44,15 @@ const coach = vehicles.find((v) => v.id === 'tourist-coach')!;
         </div>
         <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
-            <h3 class="text-headline-lg text-on-charcoal">{innova.name}</h3>
-            <span class="text-label-sm text-accent uppercase tabular-nums">6–7 Guests · Highway &amp; Ghat Tourer</span>
+            <span class="text-label-sm text-accent uppercase">{innova.categoryLabel}</span>
+            <span class="text-label-sm text-on-charcoal/65 uppercase">{innova.eyebrow}</span>
           </div>
+          <h3 class="text-headline-lg text-on-charcoal">{innova.name}</h3>
+          <VehicleSpecs passengers={innova.passengers} luggage={innova.luggage} variant="compact" />
           <p class="text-body-md text-on-charcoal/80 max-w-prose text-pretty">
             {innova.description}
           </p>
-          <div class="pt-gutter-sm">
+          <div class="pt-gutter-xs">
             <a
               href={`/contact?vehicle=${encodeURIComponent(innova.name)}`}
               class="inline-flex items-center gap-gutter-sm text-accent hover:text-on-charcoal transition-colors duration-150"
@@ -62,7 +65,7 @@ const coach = vehicles.find((v) => v.id === 'tourist-coach')!;
       </article>
 
       <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
-        <article class="flex-1 bg-on-charcoal/5 border border-on-charcoal/15 rounded-sm overflow-hidden flex flex-col group">
+        <article class="flex-1 bg-on-charcoal/5 border border-on-charcoal/15 rounded-sm overflow-hidden flex flex-col justify-between group">
           <div class="aspect-[16/9] overflow-hidden">
             <Image
               src={sedan.image.src}
@@ -74,18 +77,19 @@ const coach = vehicles.find((v) => v.id === 'tourist-coach')!;
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
             />
           </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
               <h3 class="text-headline-sm text-on-charcoal">Sedans &amp; Premium Sedans</h3>
-              <span class="text-label-sm text-accent uppercase tabular-nums">3–4 Guests</span>
+              <span class="text-label-sm text-accent uppercase">{sedan.categoryLabel}</span>
             </div>
+            <VehicleSpecs passengers={sedan.passengers} luggage={sedan.luggage} variant="compact" />
             <p class="text-body-sm text-on-charcoal/75">
-              Quiet cabins suited to airport transfers, corporate schedules, wedding arrivals, and couple escapes.
+              {sedan.description}
             </p>
           </div>
         </article>
 
-        <article class="flex-1 bg-on-charcoal/5 border border-on-charcoal/15 rounded-sm overflow-hidden flex flex-col group">
+        <article class="flex-1 bg-on-charcoal/5 border border-on-charcoal/15 rounded-sm overflow-hidden flex flex-col justify-between group">
           <div class="aspect-[16/9] overflow-hidden">
             <Image
               src={suv.image.src}
@@ -97,13 +101,14 @@ const coach = vehicles.find((v) => v.id === 'tourist-coach')!;
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
             />
           </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
-            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
-              <h3 class="text-headline-sm text-on-charcoal">Touring SUVs</h3>
-              <span class="text-label-sm text-accent uppercase tabular-nums">5–6 Guests</span>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h3 class="text-headline-sm text-on-charcoal">{suv.name}</h3>
+              <span class="text-label-sm text-accent uppercase">{suv.categoryLabel}</span>
             </div>
+            <VehicleSpecs passengers={suv.passengers} luggage={suv.luggage} variant="compact" />
             <p class="text-body-sm text-on-charcoal/75">
-              Elevated ground clearance and highway poise for Coorg coffee lanes, Munnar ridges, and Kodaikanal climbs.
+              {suv.description}
             </p>
           </div>
         </article>
@@ -112,42 +117,62 @@ const coach = vehicles.find((v) => v.id === 'tourist-coach')!;
 
     <!-- Group & Coach Strip -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg pt-gutter-md">
-      <article class="border-t border-on-charcoal/20 pt-gutter-lg flex flex-col gap-gutter-md group">
-        <div class="aspect-[16/10] overflow-hidden rounded-sm">
-          <Image
-            src={tempo.image.src}
-            alt={tempo.image.alt}
-            widths={[480, 768]}
-            sizes="(min-width: 768px) 33vw, 100vw"
-            format="webp"
-            loading="eager"
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
-          />
+      <article class="border-t border-on-charcoal/20 pt-gutter-lg flex flex-col justify-between gap-gutter-md group">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="aspect-[16/10] overflow-hidden rounded-sm">
+            <Image
+              src={tempo.image.src}
+              alt={tempo.image.alt}
+              widths={[480, 768]}
+              sizes="(min-width: 768px) 33vw, 100vw"
+              format="webp"
+              loading="eager"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+            />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-accent uppercase">{tempo.categoryLabel}</span>
+            <h3 class="text-headline-sm text-on-charcoal">{tempo.name}</h3>
+            <VehicleSpecs passengers={tempo.passengers} luggage={tempo.luggage} variant="compact" />
+            <p class="text-body-sm text-on-charcoal/75 pt-1">{tempo.description}</p>
+          </div>
         </div>
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="text-label-sm text-accent uppercase">Extended Family &amp; Small Groups</span>
-          <h3 class="text-headline-sm text-on-charcoal">{tempo.name}</h3>
-          <p class="text-body-sm text-on-charcoal/75">{tempo.description}</p>
-        </div>
+        <a
+          href={`/contact?vehicle=${encodeURIComponent(tempo.name)}`}
+          class="inline-flex items-center gap-gutter-xs text-accent hover:text-on-charcoal transition-colors duration-150 text-label-lg uppercase w-fit"
+        >
+          <span>Enquire Tempo</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
       </article>
 
-      <article class="border-t border-on-charcoal/20 pt-gutter-lg flex flex-col gap-gutter-md group">
-        <div class="aspect-[16/10] overflow-hidden rounded-sm">
-          <Image
-            src={miniBus.image.src}
-            alt={miniBus.image.alt}
-            widths={[480, 768]}
-            sizes="(min-width: 768px) 33vw, 100vw"
-            format="webp"
-            loading="eager"
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
-          />
+      <article class="border-t border-on-charcoal/20 pt-gutter-lg flex flex-col justify-between gap-gutter-md group">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="aspect-[16/10] overflow-hidden rounded-sm">
+            <Image
+              src={miniBus.image.src}
+              alt={miniBus.image.alt}
+              widths={[480, 768]}
+              sizes="(min-width: 768px) 33vw, 100vw"
+              format="webp"
+              loading="eager"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+            />
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="text-label-sm text-accent uppercase">{miniBus.categoryLabel}</span>
+            <h3 class="text-headline-sm text-on-charcoal">{miniBus.name}</h3>
+            <VehicleSpecs passengers={miniBus.passengers} luggage={miniBus.luggage} variant="compact" />
+            <p class="text-body-sm text-on-charcoal/75 pt-1">{miniBus.description}</p>
+          </div>
         </div>
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="text-label-sm text-accent uppercase">Events &amp; Offsite Shuttles</span>
-          <h3 class="text-headline-sm text-on-charcoal">{miniBus.name}</h3>
-          <p class="text-body-sm text-on-charcoal/75">{miniBus.description}</p>
-        </div>
+        <a
+          href={`/contact?vehicle=${encodeURIComponent(miniBus.name)}`}
+          class="inline-flex items-center gap-gutter-xs text-accent hover:text-on-charcoal transition-colors duration-150 text-label-lg uppercase w-fit"
+        >
+          <span>Enquire Mini Bus</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
       </article>
 
       <article class="border-t border-on-charcoal/20 pt-gutter-lg flex flex-col justify-between gap-gutter-md bg-light-primary p-gutter-lg rounded-sm">
@@ -163,9 +188,15 @@ const coach = vehicles.find((v) => v.id === 'tourist-coach')!;
               class="w-full h-full object-cover"
             />
           </div>
-          <span class="text-label-sm text-accent uppercase">Delegations &amp; Large Group Tours</span>
+          <span class="text-label-sm text-accent uppercase">{coach.categoryLabel}</span>
           <h3 class="text-headline-md text-light-on-primary">{coach.name}</h3>
-          <p class="text-body-sm text-light-on-primary/85">
+          <VehicleSpecs
+            passengers={coach.passengers}
+            luggage={coach.luggage}
+            variant="compact"
+            surface="forest"
+          />
+          <p class="text-body-sm text-light-on-primary/85 pt-1">
             {coach.description}
           </p>
         </div>
