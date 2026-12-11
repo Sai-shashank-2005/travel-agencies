@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import VehicleSpecs from '../components/shared/VehicleSpecs.astro';
 import { fleetCategories, vehicles } from '../data/vehicles';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 ---
@@ -105,16 +106,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                   {vehicle.description}
                 </p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md border-y border-on-charcoal/15 py-gutter-md">
-                  <div>
-                    <span class="text-label-sm text-on-charcoal/60 uppercase block mb-1">Passenger Guidance</span>
-                    <span class="text-body-sm text-on-charcoal tabular-nums">{vehicle.passengerCapacity}</span>
-                  </div>
-                  <div>
-                    <span class="text-label-sm text-on-charcoal/60 uppercase block mb-1">Luggage Guidance</span>
-                    <span class="text-body-sm text-on-charcoal tabular-nums">{vehicle.luggageCapacity}</span>
-                  </div>
-                </div>
+                <VehicleSpecs passengers={vehicle.passengers} luggage={vehicle.luggage} variant="showroom" />
 
                 <ul class="flex flex-col gap-gutter-xs" aria-label={`Recommended uses for ${vehicle.name}`}>
                   {vehicle.useCases.map((useCase) => (
@@ -158,7 +150,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   <EnquiryCTA
     eyebrow="Configuration & Availability"
     title="Need Help Selecting the Right Cabin?"
-    description="Tell us your guest count, suitcase count, and terrain—we will recommend the ideal sedan, MPV, or group coach and confirm exact availability on enquiry."
+    description="Tell us your passenger count, luggage volume, and terrain—we will recommend the ideal sedan, MPV, or group coach and confirm exact availability on enquiry."
     subject="Fleet Recommendation Enquiry"
   />
 </BaseLayout>

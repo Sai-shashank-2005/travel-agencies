@@ -3,6 +3,15 @@ import { siteImages } from './images';
 
 export type FleetFilterCategory = 'all' | 'sedan' | 'suv-mpv' | 'group';
 
+export interface VehicleCapacitySpec {
+  /** Large editorial display value (e.g. '06–07' or 'On Enquiry') */
+  display: string;
+  /** True when a verified numeric capacity exists in source data */
+  isVerifiedNumeric: boolean;
+  /** Concise clarifying note (never fabricated) */
+  note: string;
+}
+
 export interface VehicleClass {
   id: string;
   name: string;
@@ -10,8 +19,8 @@ export interface VehicleClass {
   category: Exclude<FleetFilterCategory, 'all'>;
   categoryLabel: string;
   description: string;
-  passengerCapacity: string;
-  luggageCapacity: string;
+  passengers: VehicleCapacitySpec;
+  luggage: VehicleCapacitySpec;
   useCases: readonly string[];
   enquiryLabel: string;
   image: ImageAsset;
@@ -33,9 +42,17 @@ export const vehicles: readonly VehicleClass[] = [
     category: 'suv-mpv',
     categoryLabel: 'MPV Tourer',
     description:
-      'Designed for long South Indian highway stretches and winding Western Ghats ascents. Generous second-row legroom, quiet cabin composure, and balanced ride comfort make it a trusted companion for multi-day circuits.',
-    passengerCapacity: 'Typically 6–7 Guests + Chauffeur (variant dependent)',
-    luggageCapacity: 'Generous rear boot for family suitcases',
+      'Comfort and practicality for extended journeys across South Indian highways and Western Ghats ascents, with generous second-row legroom and calm cabin acoustics.',
+    passengers: {
+      display: '06–07',
+      isVerifiedNumeric: true,
+      note: 'Variant dependent · Chauffeur excluded',
+    },
+    luggage: {
+      display: 'Boot Space',
+      isVerifiedNumeric: false,
+      note: 'Generous rear boot for family suitcases (exact count varies by 6/7 layout)',
+    },
     useCases: [
       'Multi-day Kerala, Coorg & Nilgiri family journeys',
       'Senior-friendly pilgrimage circuits',
@@ -48,13 +65,21 @@ export const vehicles: readonly VehicleClass[] = [
   {
     id: 'sedan',
     name: 'Sedan',
-    eyebrow: 'Quiet Everyday Chauffeur Class',
+    eyebrow: 'Everyday Chauffeur Class',
     category: 'sedan',
     categoryLabel: 'Chauffeur Sedan',
     description:
-      'Clean, understated comfort tailored for solo travellers, couples, and urban business itineraries. Ideal for smooth expressway transfers, point-to-point airport arrivals, and full-day city engagements.',
-    passengerCapacity: 'Typically 3–4 Guests + Chauffeur',
-    luggageCapacity: 'Standard sedan boot for cabin & check-in bags',
+      'Quiet, understated comfort for solo travellers, couples, and business itineraries—well suited to expressway airport drops, city engagements, and short escapes.',
+    passengers: {
+      display: '03–04',
+      isVerifiedNumeric: true,
+      note: 'Chauffeur excluded',
+    },
+    luggage: {
+      display: 'Standard Boot',
+      isVerifiedNumeric: false,
+      note: 'Cabin and check-in bags (confirmed by model on enquiry)',
+    },
     useCases: [
       'Point-to-point airport transfers',
       'Full-day city chauffeur disposals',
@@ -71,9 +96,17 @@ export const vehicles: readonly VehicleClass[] = [
     category: 'sedan',
     categoryLabel: 'Executive Sedan',
     description:
-      'Poised cabin refinement and serene rear-seat acoustics for leadership visits, hospitality arrivals, and milestone occasions where quiet presentation matters at every curb.',
-    passengerCapacity: 'Typically 3–4 Guests + Chauffeur',
-    luggageCapacity: 'Spacious trunk for executive travel bags',
+      'Refined comfort for city and business journeys, leadership schedules, and formal arrivals where serene rear-seat composure matters at every curb.',
+    passengers: {
+      display: '03–04',
+      isVerifiedNumeric: true,
+      note: 'Chauffeur excluded',
+    },
+    luggage: {
+      display: 'Executive Boot',
+      isVerifiedNumeric: false,
+      note: 'Spacious trunk for business luggage (varies by model)',
+    },
     useCases: [
       'Senior leadership & diplomatic arrivals',
       'Bridal & VIP wedding departures',
@@ -90,9 +123,17 @@ export const vehicles: readonly VehicleClass[] = [
     category: 'suv-mpv',
     categoryLabel: 'Touring SUV',
     description:
-      'Commanding road stance and elevated visibility suited to highland tea roads, estate approach lanes, and long interstate highway corridors across Karnataka, Kerala, and Tamil Nadu.',
-    passengerCapacity: 'Typically 5–6 Guests + Chauffeur (model dependent)',
-    luggageCapacity: 'Flexible rear cargo space (varies with third-row use)',
+      'Spacious travel for families and small groups, offering elevated visibility and steady composure across estate roads, wildlife corridors, and steep hill ascents.',
+    passengers: {
+      display: '05–06',
+      isVerifiedNumeric: true,
+      note: 'Model dependent · Chauffeur excluded',
+    },
+    luggage: {
+      display: 'Flexible Cargo',
+      isVerifiedNumeric: false,
+      note: 'Rear cargo space varies when third-row seats are occupied',
+    },
     useCases: [
       'Kodaikanal, Munnar & Coorg highland drives',
       'Wildlife lodge & plantation transfers',
@@ -109,9 +150,17 @@ export const vehicles: readonly VehicleClass[] = [
     category: 'group',
     categoryLabel: 'Group Van',
     description:
-      'Keeps extended families and small travel groups together in a single, comfortable cabin with upright headroom, wide viewing windows, and dedicated luggage storage for multi-day routes.',
-    passengerCapacity: 'Multiple seating layouts available on enquiry',
-    luggageCapacity: 'Dedicated rear aisle & roof carrier options',
+      'Convenient group transportation that keeps extended families and small teams together in one upright cabin with wide viewing windows for multi-day circuits.',
+    passengers: {
+      display: 'On Enquiry',
+      isVerifiedNumeric: false,
+      note: 'Multiple seating layouts available (confirmed per vehicle)',
+    },
+    luggage: {
+      display: 'Aisle & Carrier',
+      isVerifiedNumeric: false,
+      note: 'Dedicated rear aisle & roof carrier options',
+    },
     useCases: [
       'Extended family holidays & reunions',
       'Small-group pilgrimage circuits',
@@ -128,9 +177,17 @@ export const vehicles: readonly VehicleClass[] = [
     category: 'group',
     categoryLabel: 'Executive Mini Bus',
     description:
-      'Balanced agility for mid-sized delegations travelling between cities, wedding venues, and hill-foothill hubs where larger coaches face tighter road access.',
-    passengerCapacity: 'Mid-size group seating (configured on enquiry)',
-    luggageCapacity: 'Dedicated luggage compartment / bay',
+      'Balanced agility for mid-sized delegations travelling between cities, wedding venues, and foothill hubs where full-size coaches face tighter approach roads.',
+    passengers: {
+      display: 'On Enquiry',
+      isVerifiedNumeric: false,
+      note: 'Mid-size group layout confirmed on enquiry',
+    },
+    luggage: {
+      display: 'Dedicated Bay',
+      isVerifiedNumeric: false,
+      note: 'Dedicated luggage compartment / bay',
+    },
     useCases: [
       'Wedding guest shuttles between hotels & venues',
       'Corporate conference & offsite transfers',
@@ -143,13 +200,21 @@ export const vehicles: readonly VehicleClass[] = [
   {
     id: 'tourist-coach',
     name: 'Tourist Coach',
-    eyebrow: 'Full-Scale Group & Delegation Charter',
+    eyebrow: 'Full-Scale Group Charter',
     category: 'group',
     categoryLabel: 'Tourist Coach',
     description:
-      'Built for effortless long-distance group movement across interstate highways, combining high-deck panoramic sightlines, climate control, and generous under-floor luggage bays.',
-    passengerCapacity: 'Large group coach layouts (confirmed per itinerary)',
-    luggageCapacity: 'Full under-floor luggage bays',
+      'Comfortable transportation for larger groups on interstate highways, pairing panoramic high-deck sightlines and climate control with under-floor luggage storage.',
+    passengers: {
+      display: 'On Enquiry',
+      isVerifiedNumeric: false,
+      note: 'Large-group coach layout confirmed per itinerary',
+    },
+    luggage: {
+      display: 'Under-Floor Bays',
+      isVerifiedNumeric: false,
+      note: 'Full under-floor luggage bays',
+    },
     useCases: [
       'Large wedding entourages & family delegations',
       'Multi-day educational & institutional tours',

@@ -1,0 +1,72 @@
+---
+import type { VehicleCapacitySpec } from '../../data/vehicles';
+
+interface Props {
+  passengers: VehicleCapacitySpec;
+  luggage: VehicleCapacitySpec;
+  variant?: 'showroom' | 'compact';
+  surface?: 'charcoal' | 'forest';
+}
+
+const {
+  passengers,
+  luggage,
+  variant = 'showroom',
+  surface = 'charcoal',
+} = Astro.props;
+
+const borderColor =
+  surface === 'forest' ? 'border-light-on-primary/20' : 'border-on-charcoal/15';
+const mutedColor =
+  surface === 'forest' ? 'text-light-on-primary/70' : 'text-on-charcoal/70';
+const primaryTextColor =
+  surface === 'forest' ? 'text-light-on-primary' : 'text-on-charcoal';
+
+const passengerNumeralClass = passengers.isVerifiedNumeric
+  ? variant === 'showroom'
+    ? 'font-display text-[36px] leading-[40px] md:text-[44px] md:leading-[48px] tracking-tight text-accent tabular-nums'
+    : 'font-display text-[28px] leading-[32px] md:text-[34px] md:leading-[38px] tracking-tight text-accent tabular-nums'
+  : variant === 'showroom'
+    ? 'font-display text-[24px] leading-[32px] md:text-[28px] md:leading-[36px] tracking-tight text-accent'
+    : 'font-display text-[22px] leading-[28px] md:text-[24px] md:leading-[30px] tracking-tight text-accent';
+
+const luggageValueClass =
+  variant === 'showroom'
+    ? `font-display text-[22px] leading-[30px] md:text-[26px] md:leading-[34px] ${primaryTextColor}`
+    : `font-title text-[16px] leading-[22px] font-semibold ${primaryTextColor}`;
+---
+
+<div
+  class:list={[
+    'grid grid-cols-2 gap-gutter-md border-y py-gutter-md items-start',
+    borderColor,
+  ]}
+>
+  <div class:list={['flex flex-col gap-1 pr-gutter-sm border-r', borderColor]}>
+    <span class={passengerNumeralClass}>{passengers.display}</span>
+    <span class:list={['text-label-md uppercase tracking-[1.6px]', primaryTextColor]}>
+      PASSENGERS
+    </span>
+    {
+      variant === 'showroom' && (
+        <span class:list={['text-body-sm leading-snug pt-0.5', mutedColor]}>
+          {passengers.note}
+        </span>
+      )
+    }
+  </div>
+
+  <div class="flex flex-col gap-1 pl-gutter-xs">
+    <span class={luggageValueClass}>{luggage.display}</span>
+    <span class:list={['text-label-md uppercase tracking-[1.6px]', mutedColor]}>
+      LUGGAGE
+    </span>
+    {
+      variant === 'showroom' && (
+        <span class:list={['text-body-sm leading-snug pt-0.5', mutedColor]}>
+          {luggage.note}
+        </span>
+      )
+    }
+  </div>
+</div>
