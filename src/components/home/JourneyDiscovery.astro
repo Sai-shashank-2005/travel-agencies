@@ -1,0 +1,229 @@
+---
+import { MessageCircle, ArrowRight } from '@lucide/astro';
+import { siteConfig } from '../../data/site';
+
+const journeyModes = [
+  { id: 'Round Trip', label: 'Round Trips', sampleDest: 'Coorg & Mysore (4 Days)' },
+  { id: 'One-Way Drop', label: 'One-Way Drops', sampleDest: 'Bengaluru to Mysore' },
+  { id: 'Outstation Circuit', label: 'Outstation Circuits', sampleDest: 'Munnar & Kerala Backwaters' },
+  { id: 'Airport Transfer', label: 'Airport Transfers', sampleDest: 'City Hotel / Residence Drop' },
+  { id: 'Group Coach', label: 'Group Coaches', sampleDest: 'Ooty & Coonoor Group Retreat' },
+];
+---
+
+<section
+  id="journey-discovery"
+  class="bg-light-surface-container-low border-b border-light-outline-variant py-16 md:py-section reveal-section"
+>
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+        <span class="text-label-md uppercase text-light-secondary">Journey Discovery</span>
+        <h2 class="text-display-lg text-light-on-surface text-balance">Compose Your Road Story</h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-body-md text-light-on-surface-variant text-pretty">
+          Select a journey format and draft your route outline. Carry your details straight to our enquiry form or start a WhatsApp message with our travel desk.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-gutter-lg">
+      <div
+        role="tablist"
+        aria-label="Journey formats"
+        class="flex flex-wrap items-center gap-gutter-lg border-b border-light-outline-variant"
+      >
+        {
+          journeyModes.map((mode, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-journey-tab={mode.id}
+              data-sample-dest={mode.sampleDest}
+              class:list={[
+                'journey-tab pb-gutter-sm border-b-2 uppercase tracking-widest transition-colors duration-150 cursor-pointer',
+                idx === 0
+                  ? 'border-light-primary text-light-primary'
+                  : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface',
+              ]}
+            >
+              <span class="text-label-lg">{mode.label}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <form
+        id="journey-form"
+        data-whatsapp={siteConfig.whatsappNumber}
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-lg items-end"
+      >
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-light-on-surface-variant">Pickup Origin</span>
+          <input
+            id="journey-pickup-input"
+            name="pickup"
+            type="text"
+            value="Bengaluru"
+            required
+            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+          />
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-light-on-surface-variant">Destination / Circuit</span>
+          <input
+            id="journey-dest-input"
+            name="destination"
+            type="text"
+            value="Coorg & Mysore (4 Days)"
+            required
+            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+          />
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-light-on-surface-variant">Preferred Date</span>
+          <input
+            id="journey-date-input"
+            name="travelDate"
+            type="date"
+            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+          />
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-light-on-surface-variant">Preferred Fleet</span>
+          <select
+            id="journey-vehicle-input"
+            name="vehicle"
+            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+          >
+            <option value="Innova & Innova Crysta">Innova &amp; Innova Crysta</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Premium Sedan">Premium Sedan</option>
+            <option value="SUV">SUV</option>
+            <option value="Tempo Traveller">Tempo Traveller</option>
+            <option value="Mini Bus">Mini Bus</option>
+            <option value="Tourist Coach">Tourist Coach</option>
+          </select>
+        </label>
+
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150 h-[42px] cursor-pointer"
+        >
+          <span class="text-label-lg">Prepare Enquiry</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </button>
+      </form>
+
+      <div
+        id="journey-feedback"
+        hidden
+        role="status"
+        aria-live="polite"
+        class="p-gutter-lg bg-light-primary text-light-on-primary rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md"
+      >
+        <p class="text-body-md text-light-on-primary/95">
+          Route brief ready for <strong id="journey-mode-label">Round Trip</strong>:
+          <span id="journey-summary-text" class="text-light-secondary-container"></span>
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+          <a
+            id="journey-whatsapp-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent rounded-sm text-label-lg uppercase tracking-wider hover:bg-light-secondary-container transition-colors duration-150"
+          >
+            <MessageCircle class="w-4 h-4" aria-hidden="true" />
+            <span>Send on WhatsApp</span>
+          </a>
+          <a
+            id="journey-contact-link"
+            href="/contact"
+            class="text-label-lg uppercase text-light-on-primary underline underline-offset-4 hover:text-accent transition-colors duration-150"
+          >
+            Complete Full Form
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.journey-tab');
+    const form = document.getElementById('journey-form') as HTMLFormElement | null;
+    const pickupInput = document.getElementById('journey-pickup-input') as HTMLInputElement | null;
+    const destInput = document.getElementById('journey-dest-input') as HTMLInputElement | null;
+    const dateInput = document.getElementById('journey-date-input') as HTMLInputElement | null;
+    const vehicleInput = document.getElementById('journey-vehicle-input') as HTMLSelectElement | null;
+    const feedback = document.getElementById('journey-feedback');
+    const modeLabel = document.getElementById('journey-mode-label');
+    const summaryText = document.getElementById('journey-summary-text');
+    const waLink = document.getElementById('journey-whatsapp-link') as HTMLAnchorElement | null;
+    const contactLink = document.getElementById('journey-contact-link') as HTMLAnchorElement | null;
+
+    let activeMode = 'Round Trip';
+
+    if (dateInput && !dateInput.value) {
+      const d = new Date();
+      d.setDate(d.getDate() + 7);
+      dateInput.value = d.toISOString().split('T')[0];
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('border-light-primary', 'text-light-primary');
+          t.classList.add('border-transparent', 'text-light-on-surface-variant');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('border-light-primary', 'text-light-primary');
+        tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+
+        activeMode = tab.getAttribute('data-journey-tab') || 'Round Trip';
+        const sample = tab.getAttribute('data-sample-dest');
+        if (destInput && sample) {
+          destInput.value = sample;
+        }
+      });
+    });
+
+    if (form && feedback) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pickup = pickupInput?.value.trim() || 'Origin TBD';
+        const dest = destInput?.value.trim() || 'Destination TBD';
+        const date = dateInput?.value || 'Flexible Dates';
+        const vehicle = vehicleInput?.value || 'Innova & Innova Crysta';
+        const waNum = (form.getAttribute('data-whatsapp') || '910000000000').replace(/\D/g, '');
+
+        if (modeLabel) modeLabel.textContent = activeMode;
+        if (summaryText) summaryText.textContent = `${pickup} → ${dest} · ${vehicle} (${date})`;
+
+        const msg = encodeURIComponent(
+          `Hello Aaroha Journeys, I would like to enquire about a ${activeMode}.\nPickup: ${pickup}\nDestination: ${dest}\nDate: ${date}\nPreferred Fleet: ${vehicle}`
+        );
+        if (waLink) waLink.href = `https://wa.me/${waNum}?text=${msg}`;
+
+        const params = new URLSearchParams({
+          requirement: activeMode,
+          pickup,
+          destination: dest,
+          travelDate: date,
+          vehicle,
+        });
+        if (contactLink) contactLink.href = `/contact?${params.toString()}`;
+
+        feedback.removeAttribute('hidden');
+      });
+    }
+  })();
+</script>

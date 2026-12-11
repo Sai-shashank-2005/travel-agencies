@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { MessageCircle, ArrowRight } from '@lucide/astro';
+import { siteImages } from '../../data/images';
+import { buildWhatsAppUrl } from '../../utils/whatsapp';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  subject?: string;
+}
+
+const {
+  eyebrow = 'Begin Your Chapter',
+  title = 'Where Shall We Drive You Next?',
+  description = 'Share your route, travel dates, and group size for a tailored vehicle recommendation and transparent written quote.',
+  subject = 'General Journey Enquiry',
+} = Astro.props;
+
+const whatsappHref = buildWhatsAppUrl({ subject });
+---
+
+<section class="relative bg-charcoal text-on-charcoal overflow-hidden reveal-section">
+  <Image
+    src={siteImages.heroGhats.src}
+    alt={siteImages.heroGhats.alt}
+    widths={[640, 1024, 1440]}
+    sizes="100vw"
+    format="webp"
+    loading="eager"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+  />
+  <div class="absolute inset-0 bg-charcoal/82"></div>
+  <div class="relative z-10 max-w-[1360px] mx-auto px-5 md:px-page-margin py-16 md:py-section flex flex-col items-start gap-gutter-lg">
+    <span class="text-label-md uppercase text-light-secondary-container">{eyebrow}</span>
+    <h2 class="text-display-lg text-on-charcoal max-w-2xl text-balance">{title}</h2>
+    <p class="text-body-lg text-on-charcoal/85 max-w-xl text-pretty">{description}</p>
+    <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md bg-accent text-on-accent rounded-sm uppercase tracking-widest hover:bg-light-secondary-container transition-colors duration-150"
+      >
+        <span class="text-label-lg">Plan My Journey</span>
+        <ArrowRight class="w-4 h-4" aria-hidden="true" />
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md border border-on-charcoal/55 text-on-charcoal rounded-sm uppercase tracking-widest hover:bg-on-charcoal hover:text-charcoal transition-colors duration-150"
+      >
+        <MessageCircle class="w-4 h-4" aria-hidden="true" />
+        <span class="text-label-lg">WhatsApp Concierge</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,78 @@
+---
+import { footerExploreLinks, footerServiceLinks } from '../../data/navigation';
+import { siteConfig } from '../../data/site';
+import { buildWhatsAppUrl } from '../../utils/whatsapp';
+
+const whatsappHref = buildWhatsAppUrl({
+  subject: 'General Travel Enquiry',
+});
+---
+
+<footer class="bg-charcoal text-on-charcoal border-t border-on-charcoal/15">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin py-gutter-xl md:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-sm">
+      <a href="/" class="text-headline-sm uppercase tracking-wide text-on-charcoal hover:text-accent transition-colors duration-150 w-fit">
+        {siteConfig.brandName}
+      </a>
+      <p class="text-body-sm text-on-charcoal/75 text-pretty">
+        {siteConfig.brandTagline}
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="text-label-md uppercase text-accent mb-gutter-xs">Explore</span>
+      {
+        footerExploreLinks.map((link) => (
+          <a href={link.href} class="text-body-sm text-on-charcoal/80 hover:text-accent transition-colors duration-150 w-fit py-0.5">
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="text-label-md uppercase text-accent mb-gutter-xs">Services</span>
+      {
+        footerServiceLinks.map((link) => (
+          <a href={link.href} class="text-body-sm text-on-charcoal/80 hover:text-accent transition-colors duration-150 w-fit py-0.5">
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-gutter-xs">
+      <span class="text-label-md uppercase text-accent mb-gutter-xs">Travel Desk</span>
+      <a
+        href={`tel:${siteConfig.phoneHref}`}
+        class="text-body-sm text-on-charcoal/85 hover:text-accent tabular-nums transition-colors duration-150 w-fit py-0.5"
+      >
+        {siteConfig.phoneDisplay}
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-body-sm text-on-charcoal/85 hover:text-accent transition-colors duration-150 w-fit py-0.5"
+      >
+        WhatsApp Enquiry Desk
+      </a>
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="text-body-sm text-on-charcoal/85 hover:text-accent transition-colors duration-150 w-fit py-0.5 break-all"
+      >
+        {siteConfig.email}
+      </a>
+      <span class="text-body-sm text-on-charcoal/65 pt-1">
+        {siteConfig.address}
+      </span>
+    </div>
+  </div>
+
+  <div class="border-t border-on-charcoal/10 py-gutter-md">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-charcoal/65">
+      <span class="text-body-sm">© {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.</span>
+      <span class="text-label-sm uppercase">{siteConfig.serviceRegionsLabel}</span>
+    </div>
+  </div>
+</footer>

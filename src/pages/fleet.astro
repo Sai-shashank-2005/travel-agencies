@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { fleetCategories, vehicles } from '../data/vehicles';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+---
+
+<BaseLayout
+  title="Our Fleet"
+  description="Explore Aaroha Journeys' chauffeur-driven fleet: Sedan, Premium Sedan, SUV, Innova & Innova Crysta, Tempo Traveller, Mini Bus, and Tourist Coach."
+  bodyClass="bg-charcoal text-on-charcoal"
+>
+  <!-- Automotive Showcase Hero + Category Filter -->
+  <section class="py-16 md:py-section border-b border-on-charcoal/15">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end animate-hero-in">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <span class="text-label-md uppercase text-accent">Automotive Showroom</span>
+          <h1 class="text-display-xl text-on-charcoal text-balance">
+            Every Vehicle, Prepared Like a Flagship
+          </h1>
+        </div>
+        <div class="lg:col-span-4">
+          <p class="text-body-md text-on-charcoal/80 text-pretty">
+            Chauffeur-driven sedans, SUVs, Innova Crysta tourers, Tempo Travellers, mini buses, and coaches tailored to your passenger count, terrain, and luggage needs.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter fleet by class">
+        {
+          fleetCategories.map((cat, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-fleet-filter={cat.id}
+              class:list={[
+                'fleet-filter px-gutter-lg py-gutter-sm rounded-sm text-label-lg uppercase tracking-wider transition-colors duration-150 cursor-pointer',
+                idx === 0
+                  ? 'bg-accent text-on-accent'
+                  : 'border border-on-charcoal/25 text-on-charcoal/85 hover:border-accent',
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternating Editorial Vehicle Showcases -->
+  <section class="py-16 md:py-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-16 md:gap-section">
+      {
+        vehicles.map((vehicle, index) => {
+          const isEven = index % 2 === 1;
+          const waHref = buildWhatsAppUrl({
+            subject: `Fleet Enquiry — ${vehicle.name}`,
+            vehicle: vehicle.name,
+          });
+          return (
+            <article
+              id={vehicle.id}
+              data-fleet-cat={vehicle.category}
+              class:list={[
+                'fleet-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center',
+                index < vehicles.length - 1 ? 'border-b border-on-charcoal/15 pb-16' : '',
+              ]}
+            >
+              <div
+                class:list={[
+                  'lg:col-span-7 aspect-[16/10] overflow-hidden rounded-sm group bg-on-charcoal/5',
+                  isEven ? 'lg:order-2' : '',
+                ]}
+              >
+                <Image
+                  src={vehicle.image.src}
+                  alt={vehicle.image.alt}
+                  widths={[640, 960, 1280]}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  format="webp"
+                  loading="eager"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+                />
+              </div>
+
+              <div
+                class:list={[
+                  'lg:col-span-5 flex flex-col gap-gutter-md',
+                  isEven ? 'lg:order-1' : '',
+                ]}
+              >
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="text-label-md uppercase text-accent">{vehicle.eyebrow}</span>
+                  <span class="text-label-sm uppercase text-on-charcoal/60">{vehicle.categoryLabel}</span>
+                </div>
+
+                <h2 class="text-headline-lg text-on-charcoal">{vehicle.name}</h2>
+
+                <p class="text-body-md text-on-charcoal/80 text-pretty">
+                  {vehicle.description}
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md border-y border-on-charcoal/15 py-gutter-md">
+                  <div>
+                    <span class="text-label-sm text-on-charcoal/60 uppercase block mb-1">Passenger Guidance</span>
+                    <span class="text-body-sm text-on-charcoal tabular-nums">{vehicle.passengerCapacity}</span>
+                  </div>
+                  <div>
+                    <span class="text-label-sm text-on-charcoal/60 uppercase block mb-1">Luggage Guidance</span>
+                    <span class="text-body-sm text-on-charcoal tabular-nums">{vehicle.luggageCapacity}</span>
+                  </div>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-xs" aria-label={`Recommended uses for ${vehicle.name}`}>
+                  {vehicle.useCases.map((useCase) => (
+                    <li class="flex items-start gap-gutter-sm text-body-sm text-on-charcoal/80">
+                      <Check class="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{useCase}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                  <a
+                    href={`/contact?vehicle=${encodeURIComponent(vehicle.name)}`}
+                    class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-accent text-on-accent rounded-sm text-label-lg uppercase tracking-wider hover:bg-light-secondary-container transition-colors duration-150"
+                  >
+                    <span>{vehicle.enquiryLabel}</span>
+                    <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-on-charcoal/35 text-on-charcoal rounded-sm text-label-lg uppercase tracking-wider hover:border-accent hover:text-accent transition-colors duration-150"
+                  >
+                    <MessageCircle class="w-4 h-4" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+
+      <p id="fleet-empty" hidden class="text-body-md text-on-charcoal/70 text-center py-12">
+        No vehicles match this filter.
+      </p>
+    </div>
+  </section>
+
+  <EnquiryCTA
+    eyebrow="Configuration & Availability"
+    title="Need Help Selecting the Right Cabin?"
+    description="Tell us your guest count, suitcase count, and terrain—we will recommend the ideal sedan, MPV, or group coach and confirm exact availability on enquiry."
+    subject="Fleet Recommendation Enquiry"
+  />
+</BaseLayout>
+
+<script>
+  (function () {
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.fleet-filter');
+    const items = document.querySelectorAll<HTMLElement>('.fleet-item');
+    const emptyMsg = document.getElementById('fleet-empty');
+
+    function applyFilter(cat: string) {
+      let visibleCount = 0;
+      filterBtns.forEach((btn) => {
+        const isActive = btn.getAttribute('data-fleet-filter') === cat;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.classList.add('bg-accent', 'text-on-accent');
+          btn.classList.remove('border', 'border-on-charcoal/25', 'text-on-charcoal/85');
+        } else {
+          btn.classList.remove('bg-accent', 'text-on-accent');
+          btn.classList.add('border', 'border-on-charcoal/25', 'text-on-charcoal/85');
+        }
+      });
+
+      items.forEach((item) => {
+        const match = cat === 'all' || item.getAttribute('data-fleet-cat') === cat;
+        if (match) {
+          item.removeAttribute('hidden');
+          visibleCount += 1;
+        } else {
+          item.setAttribute('hidden', '');
+        }
+      });
+
+      if (emptyMsg) {
+        if (visibleCount === 0) emptyMsg.removeAttribute('hidden');
+        else emptyMsg.setAttribute('hidden', '');
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-fleet-filter') || 'all';
+        applyFilter(cat);
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('category');
+    if (initialCat && ['sedan', 'suv-mpv', 'group'].includes(initialCat)) {
+      applyFilter(initialCat);
+    }
+  })();
+</script>

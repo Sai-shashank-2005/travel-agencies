@@ -1,0 +1,132 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+const experiences = [
+  {
+    eyebrow: 'Domestic & Family',
+    title: 'Family Holidays & Outstation Trips',
+    description:
+      'Unhurried pacing, generous luggage space, and comfortable Innova Crystas tailored around elders and young travellers.',
+    meta: 'SEDAN · SUV · INNOVA CRYSTA',
+    href: '/packages?category=family',
+    highlight: false,
+  },
+  {
+    eyebrow: 'Short Escapes',
+    title: 'Weekend Getaways',
+    description:
+      'Door-to-door departures to Coorg, Ooty, Coonoor, and Kodaikanal without the fatigue of self-driving mountain roads.',
+    meta: 'DOOR-TO-DOOR PRIVATE HIRE',
+    href: '/packages?category=weekend',
+    highlight: false,
+  },
+  {
+    eyebrow: 'Sacred Circuits',
+    title: 'Pilgrimage Tours',
+    description:
+      'Patient, respectful itineraries across Rameswaram, Thanjavur, and regional temple corridors planned around morning darshan schedules.',
+    meta: 'ELDER-FRIENDLY PACING',
+    href: '/packages?category=pilgrimage',
+    highlight: false,
+  },
+  {
+    eyebrow: 'Group Mobility',
+    title: 'Group Tours & Coaches',
+    description:
+      'Coordinated Tempo Travellers, mini buses, and tourist coaches for alumni gatherings, retreats, and extended family travel.',
+    meta: 'TEMPO · MINI BUS · COACH',
+    href: '/fleet?category=group',
+    highlight: false,
+  },
+  {
+    eyebrow: 'Executive & Celebrations',
+    title: 'Airport, Corporate & Weddings',
+    description:
+      'Timely airport transfers, executive sedans for visiting leadership, and coordinated guest transport for multi-day weddings.',
+    meta: 'CHAUFFEUR CONCIERGE',
+    href: '/services',
+    highlight: false,
+  },
+  {
+    eyebrow: 'Tailored to You',
+    title: 'Customized Travel Experiences',
+    description:
+      'Share your preferred cities, heritage stops, and travel dates—we shape the vehicle choice and route cadence around your party.',
+    meta: 'DESIGN YOUR ROUTE',
+    href: '/contact?requirement=Customized+Journey',
+    highlight: true,
+  },
+];
+---
+
+<section class="bg-light-surface-container-low border-y border-light-outline-variant py-16 md:py-section reveal-section">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="text-label-md uppercase text-light-secondary">Curated Experiences</span>
+        <h2 class="text-display-lg text-light-on-surface text-balance">Journeys Shaped Around Purpose</h2>
+      </div>
+      <a
+        href="/packages"
+        class="inline-flex items-center gap-gutter-sm text-light-primary hover:text-light-secondary transition-colors duration-150"
+      >
+        <span class="text-label-lg uppercase">Explore All Packages</span>
+        <ArrowRight class="w-4 h-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+      {
+        experiences.map((exp) => (
+          <a
+            href={exp.href}
+            class:list={[
+              'group rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg transition-colors duration-150',
+              exp.highlight
+                ? 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
+                : 'bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary',
+            ]}
+          >
+            <div class="flex flex-col gap-gutter-sm">
+              <span
+                class:list={[
+                  'text-label-md uppercase',
+                  exp.highlight ? 'text-accent' : 'text-light-secondary',
+                ]}
+              >
+                {exp.eyebrow}
+              </span>
+              <h3
+                class:list={[
+                  'text-headline-sm transition-colors duration-150',
+                  exp.highlight
+                    ? 'text-light-on-primary'
+                    : 'text-light-on-surface group-hover:text-light-primary',
+                ]}
+              >
+                {exp.title}
+              </h3>
+              <p
+                class:list={[
+                  'text-body-md text-pretty',
+                  exp.highlight ? 'text-light-on-primary/85' : 'text-light-on-surface-variant',
+                ]}
+              >
+                {exp.description}
+              </p>
+            </div>
+            <span
+              class:list={[
+                'text-label-sm uppercase inline-flex items-center gap-gutter-sm',
+                exp.highlight ? 'text-accent' : 'text-light-primary',
+              ]}
+            >
+              <span>{exp.meta}</span>
+              {exp.highlight && <ArrowRight class="w-4 h-4" aria-hidden="true" />}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

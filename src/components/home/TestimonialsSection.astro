@@ -1,0 +1,35 @@
+---
+import { testimonials } from '../../data/testimonials';
+---
+
+<section class="bg-light-surface py-16 md:py-section reveal-section">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <span class="text-label-md uppercase text-light-secondary">Guest Journals</span>
+        <h2 class="text-display-lg text-light-on-surface text-balance">Words from the Back Seat</h2>
+      </div>
+      <span class="text-label-sm text-light-on-surface-variant uppercase">
+        Sample editorial notes · Replace with verified reviews in src/data/testimonials.ts
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+      {
+        testimonials.map((item) => (
+          <blockquote class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <p class="text-headline-sm text-light-on-surface text-pretty">
+              “{item.quote}”
+            </p>
+            <footer class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <cite class="text-title-md not-italic text-light-primary">{item.authorLabel}</cite>
+              <span class="text-label-sm text-light-on-surface-variant uppercase">
+                {item.journeyContext}
+              </span>
+            </footer>
+          </blockquote>
+        ))
+      }
+    </div>
+  </div>
+</section>

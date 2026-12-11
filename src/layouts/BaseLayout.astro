@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import { seoDefaults, siteConfig } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  bodyClass?: string;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = seoDefaults.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  bodyClass = 'bg-light-surface text-light-on-surface',
+  ogImage,
+} = Astro.props;
+
+const fullTitle = title.includes(seoDefaults.siteName) ? title : `${title}${seoDefaults.titleSuffix}`;
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://aarohajourneys.example';
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: siteConfig.brandName,
+  description: seoDefaults.defaultDescription,
+  url: siteOrigin,
+  areaServed: siteConfig.serviceRegionsList,
+  serviceType: [
+    'Chauffeur-driven car rentals',
+    'Airport transfers',
+    'Outstation journeys',
+    'Corporate travel',
+    'Wedding transportation',
+    'Domestic tour packages',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#003630" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={seoDefaults.siteName} />
+    <meta property="og:locale" content={seoDefaults.locale} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, siteOrigin).toString()} />}
+
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, siteOrigin).toString()} />}
+
+    <!-- Google Fonts: Bodoni Moda, Raleway, Source Code Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class:list={[bodyClass, 'font-body antialiased selection:bg-accent selection:text-on-accent']}>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-light-primary focus:text-light-on-primary focus:rounded-sm focus:text-label-lg"
+    >
+      Skip to main content
+    </a>
+
+    <div class="min-h-screen flex flex-col">
+      <Header />
+      <main id="main-content" class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <script>
+      (function () {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const sections = Array.from(document.querySelectorAll<HTMLElement>('.reveal-section'));
+        if (!sections.length || prefersReduced || !('IntersectionObserver' in window)) return;
+
+        document.documentElement.classList.add('has-reveal-js');
+
+        const revealInView = () => {
+          const thresholdY = window.innerHeight + 120;
+          sections.forEach((el) => {
+            if (el.getBoundingClientRect().top <= thresholdY) {
+              el.classList.add('is-visible');
+            }
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
+        );
+
+        sections.forEach((el) => observer.observe(el));
+        revealInView();
+        window.addEventListener('scroll', revealInView, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

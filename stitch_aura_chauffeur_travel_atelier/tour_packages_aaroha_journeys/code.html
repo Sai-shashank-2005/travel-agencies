@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Packages — Aaroha Journeys</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C59B43',
+        'on-accent': '#1C2120',
+        'charcoal': '#1C2120',
+        'on-charcoal': '#F7F4EE',
+        'light-primary': '#003630',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004F46',
+        'light-on-primary-container': '#80BFB3',
+        'light-secondary': '#6E5C35',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F8E0AE',
+        'light-on-secondary-container': '#74623A',
+        'light-tertiary': '#502113',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6B3727',
+        'light-on-tertiary-container': '#EAA28C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#251A00',
+        'light-surface': '#FFF8F2',
+        'light-surface-dim': '#F0D7A6',
+        'light-surface-bright': '#FFF8F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF2DD',
+        'light-surface-container': '#FFECC8',
+        'light-surface-container-high': '#FEE5B3',
+        'light-surface-container-highest': '#F8E0AE',
+        'light-on-surface': '#251A00',
+        'light-surface-variant': '#DBE5E1',
+        'light-on-surface-variant': '#3F4946',
+        'light-outline': '#6F7976',
+        'light-outline-variant': '#BFC9C5',
+        'light-inverse-surface': '#3C2E0B',
+        'light-inverse-on-surface': '#FFEFD2',
+        'light-inverse-primary': '#93D3C6',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#93D3C6',
+        'dark-on-primary': '#003731',
+        'dark-primary-container': '#004F46',
+        'dark-on-primary-container': '#80BFB3',
+        'dark-secondary': '#DBC494',
+        'dark-on-secondary': '#3C2E0B',
+        'dark-secondary-container': '#574722',
+        'dark-on-secondary-container': '#CCB687',
+        'dark-tertiary': '#FFB59F',
+        'dark-on-tertiary': '#512314',
+        'dark-tertiary-container': '#6B3727',
+        'dark-on-tertiary-container': '#EAA28C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1200',
+        'dark-on-background': '#F8E0AE',
+        'dark-surface': '#1B1200',
+        'dark-surface-dim': '#1B1200',
+        'dark-surface-bright': '#463713',
+        'dark-surface-container-lowest': '#150D00',
+        'dark-surface-container-low': '#251A00',
+        'dark-surface-container': '#2A1E00',
+        'dark-surface-container-high': '#352806',
+        'dark-surface-container-highest': '#41330F',
+        'dark-on-surface': '#F8E0AE',
+        'dark-surface-variant': '#3F4946',
+        'dark-on-surface-variant': '#BFC9C5',
+        'dark-outline': '#899390',
+        'dark-outline-variant': '#3F4946',
+        'dark-inverse-surface': '#F8E0AE',
+        'dark-inverse-on-surface': '#3C2E0B',
+        'dark-inverse-primary': '#27685F',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'image-reveal': '450ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-reveal': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED EDITORIAL HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../home/Home.html" class="flex items-baseline gap-gutter-sm group">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm tracking-wide text-light-primary uppercase">Aaroha</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-secondary hidden sm:inline">Journeys</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" class="font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="../our-fleet/OurFleet.html" class="font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Fleet</a>
+          <a href="../tour-packages/TourPackages.html" class="font-label text-label-lg uppercase text-light-primary border-b-2 border-accent pb-1" data-design-text-token="label-lg">Packages</a>
+          <a href="../destinations/Destinations.html" class="font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Destinations</a>
+          <a href="../services/Services.html" class="font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Services</a>
+          <a href="../gallery/Gallery.html" class="font-label text-label-lg uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Gallery</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../contact/Contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Enquire Now</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-light-outline-variant rounded-sm text-light-on-surface hover:border-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" hidden class="lg:hidden bg-light-surface-container-low border-t border-light-outline-variant px-gutter-lg py-gutter-lg">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+          <a href="../home/Home.html" class="font-label text-label-lg uppercase text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="../about-us/AboutUs.html" class="font-label text-label-lg uppercase text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">About Us</a>
+          <a href="../our-fleet/OurFleet.html" class="font-label text-label-lg uppercase text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Our Fleet</a>
+          <a href="../tour-packages/TourPackages.html" class="font-label text-label-lg uppercase text-light-primary py-gutter-xs" data-design-text-token="label-lg">Tour Packages</a>
+          <a href="../destinations/Destinations.html" class="font-label text-label-lg uppercase text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Destinations</a>
+          <a href="../services/Services.html" class="font-label text-label-lg uppercase text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Services</a>
+          <a href="../gallery/Gallery.html" class="font-label text-label-lg uppercase text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Gallery</a>
+          <a href="../contact/Contact.html" class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg uppercase tracking-widest" data-design-text-token="label-lg">Reserve Chauffeur</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HEADER + FILTERS -->
+      <section class="py-gutter-xl md:py-section bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-secondary">Curated Itineraries</span>
+              <h1 data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-light-on-surface text-balance">
+                Journeys Crafted Around Your Pace
+              </h1>
+            </div>
+            <div class="lg:col-span-4">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Private chauffeur-driven domestic circuits, sacred pilgrimages, and handpicked international escapes—every itinerary is customizable.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-pkg-filter="all" class="pkg-filter px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider" data-design-text-token="label-lg">All Packages</button>
+            <button type="button" data-pkg-filter="domestic" class="pkg-filter px-gutter-lg py-gutter-sm border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary rounded-sm font-label text-label-lg uppercase tracking-wider" data-design-text-token="label-lg">Domestic &amp; Family</button>
+            <button type="button" data-pkg-filter="pilgrimage" class="pkg-filter px-gutter-lg py-gutter-sm border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary rounded-sm font-label text-label-lg uppercase tracking-wider" data-design-text-token="label-lg">Pilgrimage</button>
+            <button type="button" data-pkg-filter="weekend" class="pkg-filter px-gutter-lg py-gutter-sm border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary rounded-sm font-label text-label-lg uppercase tracking-wider" data-design-text-token="label-lg">Weekend Trips</button>
+            <button type="button" data-pkg-filter="international" class="pkg-filter px-gutter-lg py-gutter-sm border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary rounded-sm font-label text-label-lg uppercase tracking-wider" data-design-text-token="label-lg">International</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PACKAGES EDITORIAL GRID -->
+      <section class="py-gutter-xl md:py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+
+          <article data-pkg-cat="domestic" class="pkg-item bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAxApHRq0gSP1xSMpn3sySSNg66L03fOuj9SsJldqsGrWJSB58-SuMuPxSuo4M4_bymsEQ6tEoflrDEIudMe4_tAKjKMg28hPGPwGdZ_rMyvlpKIOIfoZXE2tVXUQCTyolBMFduArSMEFJ_Mcyd-PnojgPqaGpfFDIQnehBSy6EfKUEGQ4FuGsEF1pMCvTigGT6IgzNAnXkc_cLmTwm0MDRkBX1K7UV40the7DwP9Nv4efN9j0Oih3cEtOArytgp09" alt="Kerala Backwaters houseboat" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-secondary">Domestic · Family Holiday</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">6 DAYS / 5 NIGHTS</span>
+                </div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Grand Kerala: Munnar, Thekkady &amp; Alleppey</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Private Innova Crysta from Kochi Airport through tea-estate mist, spice plantations, and an overnight private houseboat cruise.
+                </p>
+              </div>
+            </div>
+            <div class="px-gutter-xl pb-gutter-xl pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">From ₹48,500 / guest</span>
+              <a href="../contact/Contact.html" class="px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors" data-design-text-token="label-lg">Request Itinerary</a>
+            </div>
+          </article>
+
+          <article data-pkg-cat="pilgrimage" class="pkg-item bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDui7p3jPKVDFLbnkK1MSTsuGx3sbqyD0hb4VbvG7FZpaDxH9An9NTIEih28XoPY9RwIp44iAJKOmKgxDrmUteQR5Z2MF4kVZcA9eH3MNsGAj2cTYYRy5Cuqbd-1NZ6vhIW6A_NhxvUCK0mcldhbYc2m0vdFdbM1f6aKnDLF34R7azaHSFvLbPsXllRvZvRQ-5utaRcumMaHV-A4wEVaQ03IfzKAHQdd5Rh3fpEpKs89KGUyZYU2UroGduYZj-zOXWc" alt="Rameswaram temple corridor" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-secondary">Sacred Pilgrimage</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">5 DAYS / 4 NIGHTS</span>
+                </div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Madurai, Rameswaram &amp; Kanyakumari Trail</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Senior-friendly pacing with dawn darshan coordination, heritage vegetarian dining stops, and smooth Pamban Bridge crossings.
+                </p>
+              </div>
+            </div>
+            <div class="px-gutter-xl pb-gutter-xl pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">From ₹32,000 / guest</span>
+              <a href="../contact/Contact.html" class="px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors" data-design-text-token="label-lg">Request Itinerary</a>
+            </div>
+          </article>
+
+          <article data-pkg-cat="weekend" class="pkg-item bg-light-surface-container-lowest border border-light-outline-variant rounded-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjGGVuJxl00tSNJq7EwNqmzyFEJbFUXIIURAvTI530mOG9nVdo5GzQPW_EXJAZ2RMcJEjp9TLJUY2p50d0l5y4yZ7Lyp8bPkwVcFmr8UMyYk3W97E3HcXAvReQPeNKrbgL-q4P0_CkjTp7OIYUeyVVcTjbVd-P4hGSWfBOr0glHQooYP3rHhPDfRVuDm0uVftuZOyR_g-UWCG3Mns2UGLwuNleRU5GEfDVk0mqVrsztzW9zV2EWNX_xAYD" alt="Family in Coorg coffee plantation" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-secondary">Weekend Getaway</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">3 DAYS / 2 NIGHTS</span>
+                </div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Coorg Coffee Estates &amp; Dubare Retreat</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Door-to-door departure from Bengaluru in a luxury SUV or Crysta, estate plantation walks, and private Abbey Falls viewpoints.
+                </p>
+              </div>
+            </div>
+            <div class="px-gutter-xl pb-gutter-xl pt-gutter-md border-t border-light-outline-variant flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums">From ₹21,800 / guest</span>
+              <a href="../contact/Contact.html" class="px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors" data-design-text-token="label-lg">Request Itinerary</a>
+            </div>
+          </article>
+
+          <article data-pkg-cat="international" class="pkg-item bg-light-primary text-light-on-primary rounded-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="aspect-[16/10] overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAyvBMY--aw8eRRwn0VII175fA97TZEYyVkSsYDhvYs4AjXEqYILoKO8sLtr9IHl3UbjLyI8M9dxKPcjOX0X6SxcrcSxH-amBFhEJbKVzVONkEsv49AM86qYxjop7LbRTycacVwRTJ303kdJ8oUGg7-05_-fmvcE0RcGO15hEzs-sGpasxq3m3eL6FCleQPwfpiGpU-OZ0l3DtKMLqNHpMRmIrPZOc5i0P2K_WTLCp5d6ydNO1JbGbut_g" alt="Misty emerald tea highlands" class="w-full h-full object-cover">
+              </div>
+              <div class="p-gutter-xl flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-accent">International · Bespoke</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent tabular-nums">7 DAYS / 6 NIGHTS</span>
+                </div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Sri Lanka Tea Country &amp; Southern Coast</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/85 text-pretty">
+                  Private chauffeur-guide from Colombo to Kandy, Nuwara Eliya, Yala safaris, and Galle Fort—curated with boutique colonial bungalows.
+                </p>
+              </div>
+            </div>
+            <div class="px-gutter-xl pb-gutter-xl pt-gutter-md border-t border-light-on-primary/20 flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-accent tabular-nums">From ₹86,000 / guest</span>
+              <a href="../contact/Contact.html" class="px-gutter-lg py-gutter-sm bg-accent text-on-accent rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-light-secondary-container transition-colors" data-design-text-token="label-lg">Request Itinerary</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SHARED EDITORIAL FOOTER -->
+    <footer class="bg-charcoal text-on-charcoal border-t border-on-charcoal/15">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase tracking-wide text-on-charcoal">Aaroha Journeys</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-charcoal/70 text-pretty">
+            Chauffeur-driven luxury cars, Innova Crysta tourers, Tempo Travellers, and curated domestic &amp; international tours.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-accent mb-gutter-xs">Explore</span>
+          <a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">About Us</a>
+          <a href="../our-fleet/OurFleet.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">Our Fleet</a>
+          <a href="../tour-packages/TourPackages.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">Tour Packages</a>
+          <a href="../destinations/Destinations.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">Destinations</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-accent mb-gutter-xs">Services</span>
+          <a href="../services/Services.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">Chauffeur Car Rentals</a>
+          <a href="../services/Services.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">Airport &amp; Corporate</a>
+          <a href="../gallery/Gallery.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">Journey Gallery</a>
+          <a href="../contact/Contact.html" class="font-body text-body-sm text-on-charcoal/80 hover:text-accent" data-design-text-token="body-sm">Contact Concierge</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-accent mb-gutter-xs">24/7 Dispatch</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-charcoal/80 tabular-nums">+91 80 4128 9400</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-charcoal/80">concierge@aarohajourneys.in</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-charcoal/65">Lavelle Road, Bengaluru · Kochi · Chennai</span>
+        </div>
+      </div>
+      <div class="border-t border-on-charcoal/10 py-gutter-md">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-charcoal/60">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">© 2026 Aaroha Journeys Pvt. Ltd. All rights reserved.</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">BENGALURU · KOCHI · CHENNAI · COIMBATORE</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) { mobileMenu.removeAttribute('hidden'); menuBtn.setAttribute('aria-expanded', 'true'); }
+          else { mobileMenu.setAttribute('hidden', ''); menuBtn.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+
+      var btns = document.querySelectorAll('.pkg-filter');
+      var items = document.querySelectorAll('.pkg-item');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-pkg-filter');
+          btns.forEach(function (b) {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          items.forEach(function (item) {
+            if (cat === 'all' || item.getAttribute('data-pkg-cat') === cat) {
+              item.removeAttribute('hidden');
+            } else {
+              item.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

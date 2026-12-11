@@ -1,0 +1,265 @@
+---
+import { Image } from 'astro:assets';
+import { X, ChevronLeft, ChevronRight, Maximize2 } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { galleryFilters, galleryItems } from '../data/gallery';
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Photographic journal of Aaroha Journeys — South Indian destinations, chauffeur-driven vehicles, and serene travel moments."
+>
+  <!-- Header + Filters -->
+  <section class="py-16 md:py-section border-b border-light-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end animate-hero-in">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <span class="text-label-md uppercase text-light-secondary">Visual Journal</span>
+          <h1 class="text-display-xl text-light-on-surface text-balance">
+            Moments Along the Open Road
+          </h1>
+        </div>
+        <div class="lg:col-span-4">
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Select a category to filter frames, or open any photograph to inspect it in full detail.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter gallery frames">
+        {
+          galleryFilters.map((filter, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-gal-filter={filter.id}
+              class:list={[
+                'gal-filter px-gutter-lg py-gutter-sm rounded-sm text-label-lg uppercase tracking-wider transition-colors duration-150 cursor-pointer',
+                idx === 0
+                  ? 'bg-light-primary text-light-on-primary'
+                  : 'border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary',
+              ]}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric Photographic Grid -->
+  <section class="py-16 md:py-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+      {
+        galleryItems.map((item, idx) => (
+          <figure
+            data-gal-cat={item.category}
+            class:list={['gal-item flex flex-col gap-gutter-xs', item.colSpanClass]}
+          >
+            <button
+              type="button"
+              data-lightbox-index={idx}
+              data-caption={item.caption}
+              data-location={item.locationLabel}
+              aria-label={`Open full view: ${item.locationLabel}`}
+              class:list={[
+                'gal-trigger group relative w-full overflow-hidden rounded-sm bg-light-surface-container-low text-left cursor-pointer focus-visible:outline-accent',
+                item.aspectClass,
+              ]}
+            >
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                widths={[480, 768, 1200]}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                format="webp"
+                loading={idx < 3 ? 'eager' : 'lazy'}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+              />
+              <span
+                aria-hidden="true"
+                class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 bg-charcoal/80 text-on-charcoal rounded-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150"
+              >
+                <Maximize2 class="w-4 h-4" />
+              </span>
+            </button>
+            <figcaption class="text-label-sm text-light-on-surface-variant uppercase pt-1">
+              {item.locationLabel}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Accessible Image Lightbox -->
+  <div
+    id="gallery-lightbox"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-location"
+    class="fixed inset-0 z-50 bg-charcoal/95 text-on-charcoal flex flex-col justify-between p-5 md:p-8"
+  >
+    <div class="flex items-center justify-between gap-gutter-md max-w-[1360px] w-full mx-auto">
+      <span id="lightbox-location" class="text-label-md uppercase text-accent"></span>
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close lightbox"
+        class="inline-flex items-center justify-center w-11 h-11 border border-on-charcoal/30 rounded-sm text-on-charcoal hover:border-accent hover:text-accent transition-colors duration-150 cursor-pointer"
+      >
+        <X class="w-5 h-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center max-w-[1200px] w-full mx-auto my-4 min-h-0">
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label="Previous photograph"
+        class="inline-flex items-center justify-center w-11 h-11 border border-on-charcoal/30 bg-charcoal/70 rounded-sm text-on-charcoal hover:border-accent hover:text-accent transition-colors duration-150 mr-2 md:mr-4 shrink-0 cursor-pointer"
+      >
+        <ChevronLeft class="w-5 h-5" aria-hidden="true" />
+      </button>
+
+      <div class="flex-1 h-full flex items-center justify-center overflow-hidden">
+        <img
+          id="lightbox-img"
+          alt=""
+          class="max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-sm"
+        />
+      </div>
+
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label="Next photograph"
+        class="inline-flex items-center justify-center w-11 h-11 border border-on-charcoal/30 bg-charcoal/70 rounded-sm text-on-charcoal hover:border-accent hover:text-accent transition-colors duration-150 ml-2 md:ml-4 shrink-0 cursor-pointer"
+      >
+        <ChevronRight class="w-5 h-5" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="max-w-[1360px] w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-t border-on-charcoal/15 pt-4">
+      <p id="lightbox-caption" class="text-body-md text-on-charcoal/90"></p>
+      <span id="lightbox-counter" class="text-label-sm text-on-charcoal/60 tabular-nums"></span>
+    </div>
+  </div>
+
+  <EnquiryCTA
+    eyebrow="Travel With Us"
+    title="Inspired to See These Roads in Person?"
+    description="Enquire about a private vehicle or curated multi-day route tailored to your dates."
+    subject="Gallery Inspiration Enquiry"
+  />
+</BaseLayout>
+
+<script>
+  (function () {
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.gal-filter');
+    const items = document.querySelectorAll<HTMLElement>('.gal-item');
+    const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('.gal-trigger'));
+
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lbLocation = document.getElementById('lightbox-location');
+    const lbCaption = document.getElementById('lightbox-caption');
+    const lbCounter = document.getElementById('lightbox-counter');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+
+    let currentVisibleIndexes: number[] = triggers.map((_, idx) => idx);
+    let currentPos = 0;
+    let lastFocused: HTMLElement | null = null;
+
+    function updateVisibleIndexes() {
+      currentVisibleIndexes = [];
+      items.forEach((item, idx) => {
+        if (!item.hasAttribute('hidden')) {
+          currentVisibleIndexes.push(idx);
+        }
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-gal-filter') || 'all';
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (active) {
+            b.classList.add('bg-light-primary', 'text-light-on-primary');
+            b.classList.remove('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          } else {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary');
+            b.classList.add('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          }
+        });
+
+        items.forEach((item) => {
+          if (cat === 'all' || item.getAttribute('data-gal-cat') === cat) {
+            item.removeAttribute('hidden');
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+        updateVisibleIndexes();
+      });
+    });
+
+    function showSlide(pos: number) {
+      if (!currentVisibleIndexes.length) return;
+      currentPos = (pos + currentVisibleIndexes.length) % currentVisibleIndexes.length;
+      const triggerIdx = currentVisibleIndexes[currentPos];
+      const trigger = triggers[triggerIdx];
+      const img = trigger?.querySelector('img');
+      if (!trigger || !img || !lbImg) return;
+
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      if (lbLocation) lbLocation.textContent = trigger.getAttribute('data-location') || '';
+      if (lbCaption) lbCaption.textContent = trigger.getAttribute('data-caption') || '';
+      if (lbCounter) lbCounter.textContent = `${currentPos + 1} / ${currentVisibleIndexes.length}`;
+    }
+
+    function openLightbox(triggerIdx: number) {
+      updateVisibleIndexes();
+      const pos = currentVisibleIndexes.indexOf(triggerIdx);
+      lastFocused = document.activeElement as HTMLElement | null;
+      showSlide(pos >= 0 ? pos : 0);
+      lightbox?.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      lbClose?.focus();
+    }
+
+    function closeLightbox() {
+      lightbox?.setAttribute('hidden', '');
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+    }
+
+    triggers.forEach((trigger, idx) => {
+      trigger.addEventListener('click', () => openLightbox(idx));
+    });
+
+    lbClose?.addEventListener('click', closeLightbox);
+    lbPrev?.addEventListener('click', () => showSlide(currentPos - 1));
+    lbNext?.addEventListener('click', () => showSlide(currentPos + 1));
+
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.hasAttribute('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') showSlide(currentPos - 1);
+      else if (e.key === 'ArrowRight') showSlide(currentPos + 1);
+    });
+  })();
+</script>

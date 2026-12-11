@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { services } from '../data/services';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+---
+
+<BaseLayout
+  title="Services"
+  description="Chauffeur-driven car rentals, airport transfers, outstation transportation, corporate travel, wedding transport, group travel, and customized journeys."
+>
+  <!-- Deep Forest Green Editorial Hero -->
+  <section class="py-16 md:py-section bg-light-primary text-light-on-primary">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end animate-hero-in">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <span class="text-label-md uppercase text-accent">Mobility &amp; Concierge</span>
+          <h1 class="text-display-xl text-light-on-primary text-balance">
+            Tailored Ground Mobility for Every Occasion
+          </h1>
+        </div>
+        <div class="lg:col-span-4">
+          <p class="text-body-md text-light-on-primary/85 text-pretty">
+            From point-to-point airport pickups and corporate hospitality to wedding convoys and customized multi-day road journeys.
+          </p>
+        </div>
+      </div>
+
+      <nav aria-label="Jump to service" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-on-primary/15">
+        {
+          services.map((service) => (
+            <a
+              href={`#${service.anchor}`}
+              class="px-gutter-md py-gutter-xs border border-light-on-primary/25 rounded-sm text-label-md uppercase text-light-on-primary/85 hover:border-accent hover:text-accent transition-colors duration-150"
+            >
+              {service.number} · {service.title}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <!-- 7 Services Editorial Showcase -->
+  <section class="py-16 md:py-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-16 md:gap-section">
+      {
+        services.map((service, idx) => {
+          const reverse = idx % 2 === 1;
+          const waHref = buildWhatsAppUrl({
+            subject: service.enquirySubject,
+            requirement: service.title,
+          });
+          return (
+            <article
+              id={service.anchor}
+              class:list={[
+                'grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center reveal-section',
+                idx < services.length - 1 ? 'border-b border-light-outline-variant pb-16' : '',
+              ]}
+            >
+              {service.image && (
+                <div
+                  class:list={[
+                    'lg:col-span-6 aspect-[16/10] overflow-hidden rounded-sm group bg-light-surface-container-low',
+                    reverse ? 'lg:order-2' : '',
+                  ]}
+                >
+                  <Image
+                    src={service.image.src}
+                    alt={service.image.alt}
+                    widths={[640, 960]}
+                    sizes="(min-width: 1024px) 48vw, 100vw"
+                    format="webp"
+                    loading="eager"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+                  />
+                </div>
+              )}
+
+              <div
+                class:list={[
+                  service.image ? 'lg:col-span-6' : 'lg:col-span-12',
+                  'flex flex-col gap-gutter-md',
+                  reverse ? 'lg:order-1' : '',
+                ]}
+              >
+                <div class="flex items-center gap-gutter-md">
+                  <span class="text-label-sm text-light-primary border border-light-outline-variant px-2 py-0.5 rounded-sm">
+                    {service.number}
+                  </span>
+                  <span class="text-label-md uppercase text-light-secondary">{service.eyebrow}</span>
+                </div>
+
+                <h2 class="text-headline-lg text-light-on-surface">{service.title}</h2>
+
+                <p class="text-body-md text-light-on-surface-variant text-pretty">
+                  {service.description}
+                </p>
+
+                <ul class="flex flex-col gap-gutter-xs border-t border-light-outline-variant pt-gutter-md">
+                  {service.highlights.map((item) => (
+                    <li class="flex items-start gap-gutter-sm text-body-sm text-light-on-surface-variant">
+                      <Check class="w-4 h-4 text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                  <a
+                    href={`/contact?requirement=${encodeURIComponent(service.enquirySubject)}`}
+                    class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm text-label-lg uppercase tracking-wider hover:bg-light-primary-container transition-colors duration-150"
+                  >
+                    <span>{service.ctaLabel}</span>
+                    <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-light-outline-variant text-light-primary rounded-sm text-label-lg uppercase tracking-wider hover:border-light-primary transition-colors duration-150"
+                  >
+                    <MessageCircle class="w-4 h-4" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <EnquiryCTA
+    eyebrow="Direct Coordination"
+    title="Planning Corporate, Wedding, or Custom Travel?"
+    description="Share your schedule or multi-vehicle requirement and receive a clear, tailored response from our enquiry desk."
+    subject="Service Enquiry"
+  />
+</BaseLayout>

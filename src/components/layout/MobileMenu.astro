@@ -1,0 +1,46 @@
+---
+import { primaryNavLinks } from '../../data/navigation';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isCurrent(href: string): boolean {
+  const normalized = href.replace(/\/+$/, '') || '/';
+  return currentPath === normalized;
+}
+---
+
+<div
+  id="mobile-menu"
+  hidden
+  class="lg:hidden bg-light-surface-container-low border-t border-light-outline-variant px-5 py-gutter-lg"
+>
+  <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+    {
+      primaryNavLinks.map((link) => {
+        const active = isCurrent(link.href);
+        return (
+          <a
+            href={link.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'text-label-lg uppercase py-gutter-xs transition-colors duration-150',
+              active ? 'text-light-primary' : 'text-light-on-surface-variant hover:text-light-primary',
+            ]}
+          >
+            {link.mobileLabel || link.label}
+          </a>
+        );
+      })
+    }
+    <a
+      href="/contact"
+      class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm text-label-lg uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150"
+    >
+      Enquire Now
+    </a>
+  </nav>
+</div>

@@ -1,0 +1,464 @@
+---
+import { Phone, Mail, MessageCircle, MapPin, CircleCheck, CircleAlert } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+import { buildWhatsAppUrl, buildMailtoUrl } from '../utils/whatsapp';
+
+const defaultWhatsApp = buildWhatsAppUrl({
+  subject: 'Travel Enquiry via Contact Page',
+});
+const defaultMailto = buildMailtoUrl({
+  subject: 'Travel Enquiry via Website',
+});
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Aaroha Journeys for chauffeur-driven car rentals, Innova Crysta tourers, Tempo Travellers, tourist coaches, and customized tour enquiries."
+>
+  <section class="py-16 md:py-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left Column: Concierge Introduction & Configurable Contact Details -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-xl animate-hero-in">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="text-label-md uppercase text-light-secondary">Enquiry Desk</span>
+          <h1 class="text-display-lg text-light-on-surface text-balance">
+            Begin Your Journey
+          </h1>
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Share your dates, passenger count, pickup location, and preferred vehicle class. Complete the form below to generate a ready-to-send enquiry via WhatsApp or email.
+          </p>
+        </div>
+
+        <div class="bg-light-primary text-light-on-primary rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="text-label-md uppercase text-accent">Direct Phone &amp; WhatsApp</span>
+            <a
+              href={`tel:${siteConfig.phoneHref}`}
+              class="inline-flex items-center gap-gutter-sm text-headline-md text-light-on-primary hover:text-accent transition-colors duration-150 tabular-nums w-fit"
+            >
+              <Phone class="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+              <span>{siteConfig.phoneDisplay}</span>
+            </a>
+            <a
+              href={defaultWhatsApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-gutter-sm text-body-md text-light-on-primary/90 hover:text-accent transition-colors duration-150 w-fit"
+            >
+              <MessageCircle class="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+              <span>WhatsApp Enquiry Concierge</span>
+            </a>
+          </div>
+
+          <div class="border-t border-light-on-primary/20 pt-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="text-label-md uppercase text-accent">Email Desk</span>
+            <a
+              href={defaultMailto}
+              class="inline-flex items-center gap-gutter-sm text-body-md text-light-on-primary hover:text-accent transition-colors duration-150 break-all w-fit"
+            >
+              <Mail class="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+              <span>{siteConfig.email}</span>
+            </a>
+          </div>
+
+          <div class="border-t border-light-on-primary/20 pt-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="text-label-md uppercase text-accent">Business Address</span>
+            <div class="flex items-start gap-gutter-sm text-body-md text-light-on-primary/90">
+              <MapPin class="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true" />
+              <span>{siteConfig.address}</span>
+            </div>
+            <span class="text-body-sm text-light-on-primary/75">
+              Serving: {siteConfig.serviceRegionsList.join(' · ')}
+            </span>
+          </div>
+
+          {
+            siteConfig.isPlaceholderContact && (
+              <p class="text-body-sm text-light-secondary-container/90 border-t border-light-on-primary/20 pt-gutter-md">
+                {siteConfig.enquiryResponseNote}
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: 9-Field Enquiry Form with Static Validation + WhatsApp / Mailto Output -->
+      <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl">
+        <form
+          id="contact-form"
+          novalidate
+          data-whatsapp={siteConfig.whatsappNumber}
+          data-email={siteConfig.email}
+          class="flex flex-col gap-gutter-lg"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-fullName" class="text-label-md uppercase text-light-on-surface-variant">
+                Full Name *
+              </label>
+              <input
+                id="field-fullName"
+                name="fullName"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Your full name"
+                aria-describedby="error-fullName"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              />
+              <span id="error-fullName" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-phone" class="text-label-md uppercase text-light-on-surface-variant">
+                Phone Number / WhatsApp *
+              </label>
+              <input
+                id="field-phone"
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                placeholder="+91 98000 00000"
+                aria-describedby="error-phone"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              />
+              <span id="error-phone" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-email" class="text-label-md uppercase text-light-on-surface-variant">
+                Email Address *
+              </label>
+              <input
+                id="field-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-describedby="error-email"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              />
+              <span id="error-email" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-requirement" class="text-label-md uppercase text-light-on-surface-variant">
+                Travel Requirement *
+              </label>
+              <select
+                id="field-requirement"
+                name="requirement"
+                required
+                aria-describedby="error-requirement"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              >
+                <option value="Chauffeur-Driven Car Rental">Chauffeur-Driven Car Rental</option>
+                <option value="Airport Transfer">Airport Transfer</option>
+                <option value="Outstation Transportation">Outstation Transportation</option>
+                <option value="Domestic Tour Package">Domestic Tour Package</option>
+                <option value="Family Holiday">Family Holiday</option>
+                <option value="Weekend Getaway">Weekend Getaway</option>
+                <option value="Pilgrimage Circuit">Pilgrimage Circuit</option>
+                <option value="Corporate Travel">Corporate Travel</option>
+                <option value="Wedding Transportation">Wedding Transportation</option>
+                <option value="Group Travel">Group Travel</option>
+                <option value="Customized Journey">Customized Journey</option>
+              </select>
+              <span id="error-requirement" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-pickup" class="text-label-md uppercase text-light-on-surface-variant">
+                Pickup Location *
+              </label>
+              <input
+                id="field-pickup"
+                name="pickup"
+                type="text"
+                required
+                placeholder="City, airport, or address"
+                aria-describedby="error-pickup"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              />
+              <span id="error-pickup" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-destination" class="text-label-md uppercase text-light-on-surface-variant">
+                Destination *
+              </label>
+              <input
+                id="field-destination"
+                name="destination"
+                type="text"
+                required
+                placeholder="e.g., Munnar, Coorg, Ooty, Rameswaram"
+                aria-describedby="error-destination"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              />
+              <span id="error-destination" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-travelDate" class="text-label-md uppercase text-light-on-surface-variant">
+                Travel Date *
+              </label>
+              <input
+                id="field-travelDate"
+                name="travelDate"
+                type="date"
+                required
+                aria-describedby="error-travelDate"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              />
+              <span id="error-travelDate" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-passengers" class="text-label-md uppercase text-light-on-surface-variant">
+                Passenger Count *
+              </label>
+              <input
+                id="field-passengers"
+                name="passengers"
+                type="number"
+                min="1"
+                max="100"
+                required
+                value="4"
+                aria-describedby="error-passengers"
+                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+              />
+              <span id="error-passengers" class="field-error text-body-sm text-light-error" hidden></span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="field-message" class="text-label-md uppercase text-light-on-surface-variant">
+              Additional Message (Preferred Vehicle, Stops, Luggage Notes)
+            </label>
+            <textarea
+              id="field-message"
+              name="message"
+              rows="4"
+              placeholder="Share preferred vehicle class (e.g., Innova Crysta, Sedan, Tempo Traveller), return date, or special requirements..."
+              class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            ></textarea>
+          </div>
+
+          <div id="form-error-summary" hidden role="alert" class="p-gutter-md bg-light-error-container text-light-on-error-container rounded-sm flex items-center gap-gutter-sm text-body-sm">
+            <CircleAlert class="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Please review the highlighted fields before sending your enquiry.</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button
+              type="submit"
+              class="px-gutter-xl py-gutter-md bg-light-primary text-light-on-primary rounded-sm text-label-lg uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150 cursor-pointer"
+            >
+              Prepare Enquiry
+            </button>
+            <span class="text-body-sm text-light-on-surface-variant">
+              Static enquiry workflow — send via WhatsApp or your email app.
+            </span>
+          </div>
+
+          <div
+            id="contact-success"
+            hidden
+            role="status"
+            aria-live="polite"
+            class="p-gutter-lg bg-light-primary text-light-on-primary rounded-sm flex flex-col gap-gutter-md"
+          >
+            <div class="flex items-start gap-gutter-sm">
+              <CircleCheck class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <div class="flex flex-col gap-1">
+                <strong class="text-title-md text-light-on-primary">
+                  Enquiry Prepared — Choose How to Send
+                </strong>
+                <p class="text-body-sm text-light-on-primary/85">
+                  Your details have been formatted below. No reservation is confirmed automatically; our team will verify availability and reply with a tailored quote once you send.
+                </p>
+              </div>
+            </div>
+
+            <pre
+              id="enquiry-preview"
+              class="p-gutter-md bg-charcoal/40 text-on-charcoal rounded-sm text-body-sm whitespace-pre-wrap font-mono overflow-x-auto"
+            ></pre>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a
+                id="send-whatsapp-btn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-accent text-on-accent rounded-sm text-label-lg uppercase tracking-wider hover:bg-light-secondary-container transition-colors duration-150"
+              >
+                <MessageCircle class="w-4 h-4" aria-hidden="true" />
+                <span>Send via WhatsApp</span>
+              </a>
+              <a
+                id="send-email-btn"
+                href="#"
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm border border-light-on-primary/40 text-light-on-primary rounded-sm text-label-lg uppercase tracking-wider hover:border-accent hover:text-accent transition-colors duration-150"
+              >
+                <Mail class="w-4 h-4" aria-hidden="true" />
+                <span>Send via Email</span>
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { validateContactForm, type ContactFormData } from '../utils/validation';
+  import { buildMailtoUrl, buildWhatsAppUrl, formatEnquiryMessage } from '../utils/whatsapp';
+
+  (function () {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form) return;
+
+    const fullNameEl = document.getElementById('field-fullName') as HTMLInputElement;
+    const phoneEl = document.getElementById('field-phone') as HTMLInputElement;
+    const emailEl = document.getElementById('field-email') as HTMLInputElement;
+    const requirementEl = document.getElementById('field-requirement') as HTMLSelectElement;
+    const pickupEl = document.getElementById('field-pickup') as HTMLInputElement;
+    const destinationEl = document.getElementById('field-destination') as HTMLInputElement;
+    const travelDateEl = document.getElementById('field-travelDate') as HTMLInputElement;
+    const passengersEl = document.getElementById('field-passengers') as HTMLInputElement;
+    const messageEl = document.getElementById('field-message') as HTMLTextAreaElement;
+
+    const errorSummary = document.getElementById('form-error-summary');
+    const successBox = document.getElementById('contact-success');
+    const previewBox = document.getElementById('enquiry-preview');
+    const waBtn = document.getElementById('send-whatsapp-btn') as HTMLAnchorElement | null;
+    const emailBtn = document.getElementById('send-email-btn') as HTMLAnchorElement | null;
+
+    // Pre-fill from URL parameters if navigated from Fleet, Packages, Destinations, Services, or Home
+    const params = new URLSearchParams(window.location.search);
+    const paramVehicle = params.get('vehicle');
+    const paramPackage = params.get('package');
+    const paramPickup = params.get('pickup');
+    const paramDest = params.get('destination');
+    const paramDate = params.get('travelDate');
+    const paramReq = params.get('requirement');
+
+    if (paramPickup) pickupEl.value = paramPickup;
+    if (paramDest) destinationEl.value = paramDest;
+    if (paramDate) travelDateEl.value = paramDate;
+
+    if (paramReq) {
+      const matchOption = Array.from(requirementEl.options).find(
+        (opt) => opt.value.toLowerCase() === paramReq.toLowerCase()
+      );
+      if (matchOption) {
+        requirementEl.value = matchOption.value;
+      }
+    }
+
+    const notes: string[] = [];
+    if (paramVehicle) notes.push(`Preferred Fleet: ${paramVehicle}`);
+    if (paramPackage) notes.push(`Interested Package: ${paramPackage}`);
+    if (notes.length && !messageEl.value) {
+      messageEl.value = notes.join('\n');
+    }
+
+    const fieldMap: Record<keyof ContactFormData, HTMLElement> = {
+      fullName: fullNameEl,
+      phone: phoneEl,
+      email: emailEl,
+      requirement: requirementEl,
+      pickup: pickupEl,
+      destination: destinationEl,
+      travelDate: travelDateEl,
+      passengers: passengersEl,
+      message: messageEl,
+    };
+
+    function clearErrors() {
+      (Object.keys(fieldMap) as (keyof ContactFormData)[]).forEach((key) => {
+        fieldMap[key].removeAttribute('aria-invalid');
+        fieldMap[key].classList.remove('border-light-error');
+        const errSpan = document.getElementById(`error-${key}`);
+        if (errSpan) {
+          errSpan.textContent = '';
+          errSpan.setAttribute('hidden', '');
+        }
+      });
+      errorSummary?.setAttribute('hidden', '');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearErrors();
+      successBox?.setAttribute('hidden', '');
+
+      const data: ContactFormData = {
+        fullName: fullNameEl.value,
+        phone: phoneEl.value,
+        email: emailEl.value,
+        requirement: requirementEl.value,
+        pickup: pickupEl.value,
+        destination: destinationEl.value,
+        travelDate: travelDateEl.value,
+        passengers: passengersEl.value,
+        message: messageEl.value,
+      };
+
+      const errors = validateContactForm(data);
+      const errorKeys = Object.keys(errors) as (keyof ContactFormData)[];
+
+      if (errorKeys.length > 0) {
+        errorKeys.forEach((key) => {
+          const input = fieldMap[key];
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.add('border-light-error');
+          const errSpan = document.getElementById(`error-${key}`);
+          if (errSpan && errors[key]) {
+            errSpan.textContent = errors[key]!;
+            errSpan.removeAttribute('hidden');
+          }
+        });
+        errorSummary?.removeAttribute('hidden');
+        fieldMap[errorKeys[0]].focus();
+        return;
+      }
+
+      const payload = {
+        subject: data.requirement,
+        fullName: data.fullName.trim(),
+        phone: data.phone.trim(),
+        email: data.email.trim(),
+        requirement: data.requirement,
+        pickup: data.pickup.trim(),
+        destination: data.destination.trim(),
+        travelDate: data.travelDate,
+        passengers: data.passengers.trim(),
+        message: data.message.trim() || undefined,
+      };
+
+      const waNum = form.getAttribute('data-whatsapp') || undefined;
+      const emailAddr = form.getAttribute('data-email') || undefined;
+
+      if (previewBox) previewBox.textContent = formatEnquiryMessage(payload);
+      if (waBtn) waBtn.href = buildWhatsAppUrl(payload, waNum);
+      if (emailBtn) emailBtn.href = buildMailtoUrl(payload, emailAddr);
+
+      successBox?.removeAttribute('hidden');
+      successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  })();
+</script>

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages } from '../../data/images';
+
+const pillars = [
+  {
+    title: 'Attentive Chauffeurs',
+    description:
+      'Courteous, route-familiar chauffeurs trained in patient hill driving, quiet hospitality, and respectful care for senior guests.',
+  },
+  {
+    title: 'Prepared Cabins',
+    description:
+      'Clean interiors, fresh seating presentation, and thoughtful pre-trip readiness before every airport pickup or highway departure.',
+  },
+  {
+    title: 'Right-Sized Fleet',
+    description:
+      'From executive sedans and Innova Crystas to Tempo Travellers, mini buses, and coaches matched carefully to passenger and luggage needs.',
+  },
+  {
+    title: 'Transparent Quotes',
+    description:
+      'Clear written enquiry quotes outlining vehicle class, route assumptions, and applicable tolls or permits ahead of confirmation.',
+  },
+  {
+    title: 'Unhurried Pacing',
+    description:
+      'Flexible pauses for scenic viewpoints, heritage stops, and regional meals—travelling at your cadence rather than a rushed schedule.',
+  },
+  {
+    title: 'Direct Enquiry Desk',
+    description:
+      'Direct conversation via WhatsApp, phone, or email so route adjustments and special requests stay straightforward.',
+  },
+];
+---
+
+<section class="bg-light-primary text-light-on-primary py-16 md:py-section reveal-section">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <div class="lg:col-span-5">
+      <div class="aspect-[3/4] overflow-hidden rounded-sm">
+        <Image
+          src={siteImages.chauffeurService.src}
+          alt={siteImages.chauffeurService.alt}
+          widths={[480, 768]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          format="webp"
+          loading="eager"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="text-label-md uppercase text-accent">The Aaroha Standard</span>
+        <h2 class="text-display-lg text-light-on-primary text-balance">
+          Why Discerning Travellers Trust Our Wheel
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl border-t border-light-on-primary/20 pt-gutter-xl">
+        {
+          pillars.map((pillar) => (
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="text-title-lg text-accent">{pillar.title}</h3>
+              <p class="text-body-md text-light-on-primary/85 text-pretty">
+                {pillar.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

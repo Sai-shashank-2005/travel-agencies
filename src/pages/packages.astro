@@ -1,0 +1,277 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, MessageCircle, MapPin } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { packageFilters, tourPackages } from '../data/packages';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+---
+
+<BaseLayout
+  title="Tour Packages"
+  description="Explore domestic tour packages, family holidays, weekend getaways, pilgrimage journeys, group travel, and customized road itineraries with Aaroha Journeys."
+>
+  <!-- Editorial Header + Filter Tabs -->
+  <section class="py-16 md:py-section bg-light-surface-container-low border-b border-light-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end animate-hero-in">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <span class="text-label-md uppercase text-light-secondary">Curated Itineraries</span>
+          <h1 class="text-display-xl text-light-on-surface text-balance">
+            Journeys Crafted Around Your Pace
+          </h1>
+        </div>
+        <div class="lg:col-span-4">
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Chauffeur-driven domestic tours, family holidays, weekend escapes, sacred pilgrimages, and group circuits—each itinerary is tailored to your travel dates and party size.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter tour packages">
+        {
+          packageFilters.map((filter, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-pkg-filter={filter.id}
+              class:list={[
+                'pkg-filter px-gutter-lg py-gutter-sm rounded-sm text-label-lg uppercase tracking-wider transition-colors duration-150 cursor-pointer',
+                idx === 0
+                  ? 'bg-light-primary text-light-on-primary'
+                  : 'border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary',
+              ]}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Editorial Grid -->
+  <section class="py-16 md:py-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+      {
+        tourPackages.map((pkg) => {
+          const isForest = pkg.featuredTone === 'forest';
+          const waHref = buildWhatsAppUrl({
+            subject: `Tour Package Enquiry — ${pkg.title}`,
+            destination: pkg.destination,
+            requirement: pkg.categoryLabel,
+          });
+          return (
+            <article
+              data-pkg-cat={pkg.category}
+              class:list={[
+                'pkg-item rounded-sm overflow-hidden flex flex-col justify-between group',
+                isForest
+                  ? 'bg-light-primary text-light-on-primary'
+                  : 'bg-light-surface-container-lowest border border-light-outline-variant',
+              ]}
+            >
+              <div>
+                <div class="aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={pkg.image.src}
+                    alt={pkg.image.alt}
+                    widths={[640, 960]}
+                    sizes="(min-width: 1024px) 48vw, 100vw"
+                    format="webp"
+                    loading="eager"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+                  />
+                </div>
+
+                <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span
+                      class:list={[
+                        'text-label-md uppercase',
+                        isForest ? 'text-accent' : 'text-light-secondary',
+                      ]}
+                    >
+                      {pkg.categoryLabel}
+                    </span>
+                    <span
+                      class:list={[
+                        'text-label-sm uppercase',
+                        isForest ? 'text-accent' : 'text-light-primary',
+                      ]}
+                    >
+                      {pkg.durationNote}
+                    </span>
+                  </div>
+
+                  <h2
+                    class:list={[
+                      'text-headline-md',
+                      isForest ? 'text-light-on-primary' : 'text-light-on-surface',
+                    ]}
+                  >
+                    {pkg.title}
+                  </h2>
+
+                  <p
+                    class:list={[
+                      'text-label-sm uppercase inline-flex items-center gap-gutter-xs',
+                      isForest ? 'text-light-on-primary/80' : 'text-light-on-surface-variant',
+                    ]}
+                  >
+                    <MapPin class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{pkg.destination}</span>
+                  </p>
+
+                  <p
+                    class:list={[
+                      'text-body-md text-pretty',
+                      isForest ? 'text-light-on-primary/85' : 'text-light-on-surface-variant',
+                    ]}
+                  >
+                    {pkg.description}
+                  </p>
+
+                  <div
+                    class:list={[
+                      'border-t pt-gutter-md flex flex-col gap-gutter-xs',
+                      isForest ? 'border-light-on-primary/20' : 'border-light-outline-variant',
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        'text-label-md uppercase',
+                        isForest ? 'text-accent' : 'text-light-primary',
+                      ]}
+                    >
+                      Itinerary Overview
+                    </span>
+                    <ul class="flex flex-col gap-1">
+                      {pkg.itineraryOverview.map((step) => (
+                        <li
+                          class:list={[
+                            'text-body-sm',
+                            isForest ? 'text-light-on-primary/85' : 'text-light-on-surface-variant',
+                          ]}
+                        >
+                          · {step}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class:list={[
+                  'px-gutter-lg md:px-gutter-xl pb-gutter-lg md:pb-gutter-xl pt-gutter-md border-t flex flex-wrap items-center justify-between gap-gutter-md',
+                  isForest ? 'border-light-on-primary/20' : 'border-light-outline-variant',
+                ]}
+              >
+                <div class="flex flex-col">
+                  <span
+                    class:list={[
+                      'text-label-sm uppercase',
+                      isForest ? 'text-accent' : 'text-light-secondary',
+                    ]}
+                  >
+                    Recommended Fleet
+                  </span>
+                  <span
+                    class:list={[
+                      'text-title-md',
+                      isForest ? 'text-light-on-primary' : 'text-light-primary',
+                    ]}
+                  >
+                    {pkg.recommendedFleet}
+                  </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={[
+                      'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm text-label-lg uppercase tracking-wider transition-colors duration-150',
+                      isForest
+                        ? 'border border-light-on-primary/35 text-light-on-primary hover:border-accent hover:text-accent'
+                        : 'border border-light-outline-variant text-light-primary hover:border-light-primary',
+                    ]}
+                  >
+                    <MessageCircle class="w-4 h-4" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={`/contact?package=${encodeURIComponent(pkg.title)}&destination=${encodeURIComponent(pkg.destination)}`}
+                    class:list={[
+                      'inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-sm text-label-lg uppercase tracking-wider transition-colors duration-150',
+                      isForest
+                        ? 'bg-accent text-on-accent hover:bg-light-secondary-container'
+                        : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container',
+                    ]}
+                  >
+                    <span>Request Quote</span>
+                    <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <EnquiryCTA
+    eyebrow="Custom Circuits"
+    title="Looking to Combine Multiple Regions?"
+    description="Tell us your start city, preferred stops, and group size—we will prepare a custom vehicle and itinerary quote tailored to your dates."
+    subject="Custom Tour Package Enquiry"
+  />
+</BaseLayout>
+
+<script>
+  (function () {
+    const btns = document.querySelectorAll<HTMLButtonElement>('.pkg-filter');
+    const items = document.querySelectorAll<HTMLElement>('.pkg-item');
+
+    function applyFilter(cat: string) {
+      btns.forEach((btn) => {
+        const isActive = btn.getAttribute('data-pkg-filter') === cat;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+        } else {
+          btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+          btn.classList.add('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+        }
+      });
+
+      items.forEach((item) => {
+        if (cat === 'all' || item.getAttribute('data-pkg-cat') === cat) {
+          item.removeAttribute('hidden');
+        } else {
+          item.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.getAttribute('data-pkg-filter') || 'all');
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('category');
+    if (
+      initialCat &&
+      ['domestic', 'family', 'weekend', 'pilgrimage', 'group', 'customized'].includes(initialCat)
+    ) {
+      applyFilter(initialCat);
+    }
+  })();
+</script>

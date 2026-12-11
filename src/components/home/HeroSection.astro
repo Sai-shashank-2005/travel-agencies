@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown } from '@lucide/astro';
+import { siteImages } from '../../data/images';
+---
+
+<section class="relative bg-charcoal text-on-charcoal overflow-hidden">
+  <div class="relative min-h-[580px] md:min-h-[680px] lg:min-h-[760px] flex items-end">
+    <Image
+      src={siteImages.heroGhats.src}
+      alt={siteImages.heroGhats.alt}
+      widths={[640, 1024, 1440]}
+      sizes="100vw"
+      format="webp"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-charcoal/25"></div>
+
+    <div class="relative z-10 w-full max-w-[1360px] mx-auto px-5 md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg animate-hero-in">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-10 h-px bg-accent" aria-hidden="true"></span>
+          <span class="text-label-md uppercase text-light-secondary-container">
+            Chauffeur-Driven Mobility &amp; Curated Road Travel
+          </span>
+        </div>
+
+        <h1 class="text-display-xl text-on-charcoal text-balance">
+          The Journey Is Yours. The Road Is Ours.
+        </h1>
+
+        <p class="text-body-lg text-on-charcoal/90 max-w-prose text-pretty">
+          Private sedans, Toyota Innova Crysta tourers, SUVs, Tempo Travellers, and tourist coaches guided by attentive chauffeurs across South India’s hill passes, backwaters, and heritage circuits.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+          <a
+            href="#journey-discovery"
+            class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-accent text-on-accent rounded-sm uppercase tracking-widest hover:bg-light-secondary-container transition-colors duration-150"
+          >
+            <span class="text-label-lg">Explore Journeys</span>
+          </a>
+          <a
+            href="/fleet"
+            class="inline-flex items-center justify-center px-gutter-xl py-gutter-md border border-on-charcoal/60 text-on-charcoal rounded-sm uppercase tracking-widest hover:bg-on-charcoal hover:text-charcoal transition-colors duration-150"
+          >
+            <span class="text-label-lg">Explore Our Fleet</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex lg:justify-end items-end">
+        <a
+          href="#journey-discovery"
+          class="inline-flex items-center gap-gutter-sm text-on-charcoal/85 hover:text-accent transition-colors duration-150"
+        >
+          <span class="text-label-md uppercase">Scroll to Discover</span>
+          <ArrowDown class="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

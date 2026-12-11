@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { siteImages } from '../data/images';
+
+const principles = [
+  {
+    eyebrow: 'Principle I',
+    title: 'Cabin Care & Road Readiness',
+    description:
+      'Every vehicle is prepared ahead of departure with clean upholstery, checked tyres and brakes, and thoughtful cabin readiness suited to long highway and ghat climbs.',
+  },
+  {
+    eyebrow: 'Principle II',
+    title: 'Hospitality at the Wheel',
+    description:
+      'Our chauffeurs value quiet courtesy—driving smoothly on mountain hairpins, keeping elders comfortable, respecting guest privacy, and knowing worthwhile roadside halts.',
+  },
+  {
+    eyebrow: 'Principle III',
+    title: 'Clarity in Every Quote',
+    description:
+      'Every enquiry receives a straightforward written response detailing vehicle class, routing assumptions, and applicable tolls or state permits before you confirm.',
+  },
+];
+
+const serviceEthos = [
+  {
+    label: '01 · Chauffeur Conduct',
+    detail: 'Attentive, punctual, and calm across city traffic and steep mountain curves.',
+  },
+  {
+    label: '02 · Versatile Garage',
+    detail: 'From solo airport sedans to Innova Crystas, Tempo Travellers, mini buses, and coaches.',
+  },
+  {
+    label: '03 · Flexible Pacing',
+    detail: 'Routes structured around morning temple visits, family rest breaks, and scenic pauses.',
+  },
+  {
+    label: '04 · Direct Communication',
+    detail: 'Speak directly with our enquiry desk via phone, WhatsApp, or email with zero middleman friction.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="Hospitality Measured in Quiet Miles — discover Aaroha Journeys' chauffeur-driven travel philosophy, service principles, and bespoke road journeys across South India."
+>
+  <!-- Editorial Hero -->
+  <section class="py-16 md:py-section border-b border-light-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md animate-hero-in">
+        <span class="text-label-md uppercase text-light-secondary">About Aaroha Journeys</span>
+        <h1 class="text-display-xl text-light-on-surface text-balance">
+          Hospitality Measured in Quiet Miles.
+        </h1>
+      </div>
+      <div class="lg:col-span-4">
+        <p class="text-body-lg text-light-on-surface-variant text-pretty">
+          Aaroha Journeys brings together chauffeur-driven private cars, executive MPVs, group coaches, and unhurried road itineraries rooted in genuine care for how people travel.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy & Chauffeur Portrait -->
+  <section class="py-16 md:py-section bg-light-surface-container-low reveal-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-5">
+        <div class="aspect-[3/4] overflow-hidden rounded-sm">
+          <Image
+            src={siteImages.chauffeurService.src}
+            alt={siteImages.chauffeurService.alt}
+            widths={[480, 768]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            format="webp"
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <span class="text-label-md uppercase text-light-secondary">Travel Philosophy</span>
+          <h2 class="text-headline-lg text-light-on-surface text-balance">
+            More Than Transport. A Stewardship of the Road.
+          </h2>
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Great road journeys are rarely defined only by the destination. They are shaped by how rested you feel ascending into Munnar at dawn, how smoothly an airport arrival connects to your hotel, and how effortlessly grandparents, children, and luggage travel together across states.
+          </p>
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Whether arranging a single executive sedan for a business schedule, an Innova Crysta for a family hill circuit, or a fleet of Tempo Travellers and tourist coaches for a celebration, our focus stays simple: prepared vehicles, steady chauffeurs, and honest communication.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg border-t border-light-outline-variant pt-gutter-xl">
+          {
+            serviceEthos.map((item) => (
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="text-label-sm uppercase text-light-primary">{item.label}</span>
+                <p class="text-body-sm text-light-on-surface-variant text-pretty">{item.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Commitments Band -->
+  <section class="py-16 md:py-section bg-light-primary text-light-on-primary reveal-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="max-w-2xl flex flex-col gap-gutter-sm">
+        <span class="text-label-md uppercase text-accent">Core Commitments</span>
+        <h2 class="text-display-lg text-light-on-primary text-balance">
+          Three Principles Behind Every Departure
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl border-t border-light-on-primary/20 pt-gutter-xl">
+        {
+          principles.map((p) => (
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="text-label-sm uppercase text-accent">{p.eyebrow}</span>
+              <h3 class="text-headline-sm text-light-on-primary">{p.title}</h3>
+              <p class="text-body-md text-light-on-primary/85 text-pretty">{p.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Operational Reach & Fleet Bridge -->
+  <section class="py-16 md:py-section reveal-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <span class="text-label-md uppercase text-light-secondary">Operational Focus</span>
+        <h2 class="text-headline-lg text-light-on-surface text-balance">
+          Built for Families, Corporates &amp; Group Pilgrimages
+        </h2>
+        <p class="text-body-md text-light-on-surface-variant text-pretty">
+          From coastal backwaters and hill-station ridges across Kerala, Karnataka, and Tamil Nadu to dedicated airport transfers, wedding hospitality fleets, and customized outstation itineraries, our desk matches each route with the right vehicle class.
+        </p>
+        <div class="flex flex-wrap gap-gutter-md pt-gutter-sm">
+          <a
+            href="/fleet"
+            class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md bg-light-primary text-light-on-primary rounded-sm uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150"
+          >
+            <span class="text-label-lg">Explore Our Fleet</span>
+            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/services"
+            class="inline-flex items-center justify-center px-gutter-xl py-gutter-md border border-light-primary text-light-primary rounded-sm uppercase tracking-widest hover:bg-light-surface-container-low transition-colors duration-150"
+          >
+            <span class="text-label-lg">View Services</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="aspect-[4/3] overflow-hidden rounded-sm">
+          <Image
+            src={siteImages.innovaCrysta.src}
+            alt={siteImages.innovaCrysta.alt}
+            widths={[640, 960]}
+            sizes="(min-width: 1024px) 48vw, 100vw"
+            format="webp"
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EnquiryCTA
+    eyebrow="Plan With Us"
+    title="Ready to Map Out Your Next Road Journey?"
+    description="Share your itinerary outline, preferred vehicle class, and dates with our travel enquiry desk."
+    subject="About Aaroha Journeys Enquiry"
+  />
+</BaseLayout>

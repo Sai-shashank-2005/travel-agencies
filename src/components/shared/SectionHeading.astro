@@ -1,0 +1,59 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  tone?: 'light' | 'dark' | 'forest';
+  as?: 'h1' | 'h2';
+  size?: 'xl' | 'lg' | 'headline';
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  tone = 'light',
+  as = 'h2',
+  size = 'lg',
+} = Astro.props;
+
+const HeadingTag = as;
+
+const eyebrowColor =
+  tone === 'light' ? 'text-light-secondary' : 'text-accent';
+
+const titleColor =
+  tone === 'light'
+    ? 'text-light-on-surface'
+    : tone === 'dark'
+      ? 'text-on-charcoal'
+      : 'text-light-on-primary';
+
+const descColor =
+  tone === 'light'
+    ? 'text-light-on-surface-variant'
+    : tone === 'dark'
+      ? 'text-on-charcoal/80'
+      : 'text-light-on-primary/85';
+
+const sizeClass =
+  size === 'xl'
+    ? 'text-display-xl'
+    : size === 'headline'
+      ? 'text-headline-lg'
+      : 'text-display-lg';
+---
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+  <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+    <span class:list={['text-label-md uppercase', eyebrowColor]}>{eyebrow}</span>
+    <HeadingTag class:list={[sizeClass, titleColor, 'text-balance']}>{title}</HeadingTag>
+  </div>
+  {
+    description && (
+      <div class="lg:col-span-4">
+        <p class:list={['text-body-md text-pretty', descColor]}>{description}</p>
+      </div>
+    )
+  }
+</div>

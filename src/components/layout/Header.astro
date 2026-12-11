@@ -1,0 +1,107 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { primaryNavLinks } from '../../data/navigation';
+import MobileMenu from './MobileMenu.astro';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isCurrent(href: string): boolean {
+  const normalized = href.replace(/\/+$/, '') || '/';
+  return currentPath === normalized;
+}
+---
+
+<header class="sticky top-0 z-40 bg-light-surface text-light-on-surface border-b border-light-outline-variant">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+    <a href="/" class="flex items-baseline gap-gutter-sm group focus-visible:outline-accent">
+      <span class="font-headline text-headline-sm tracking-wide text-light-primary uppercase">
+        Aaroha
+      </span>
+      <span class="font-label text-label-md uppercase text-light-secondary hidden sm:inline">
+        Journeys
+      </span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+      {
+        primaryNavLinks.map((link) => {
+          const active = isCurrent(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'text-label-lg uppercase transition-colors duration-150 pb-1 border-b-2',
+                active
+                  ? 'text-light-primary border-accent'
+                  : 'text-light-on-surface-variant border-transparent hover:text-light-primary',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-gutter-md">
+      <a
+        href="/contact"
+        class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150"
+      >
+        <span class="text-label-lg">Enquire Now</span>
+      </a>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-light-outline-variant rounded-sm text-light-on-surface hover:border-light-primary transition-colors duration-150"
+      >
+        <Menu id="menu-icon-open" class="w-5 h-5" aria-hidden="true" />
+        <X id="menu-icon-close" class="w-5 h-5 hidden" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <MobileMenu currentPath={currentPath} />
+</header>
+
+<script>
+  (function () {
+    const btn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+    if (!btn || !drawer) return;
+
+    function setOpen(open: boolean) {
+      if (open) {
+        drawer?.removeAttribute('hidden');
+        btn?.setAttribute('aria-expanded', 'true');
+        btn?.setAttribute('aria-label', 'Close navigation menu');
+        openIcon?.classList.add('hidden');
+        closeIcon?.classList.remove('hidden');
+      } else {
+        drawer?.setAttribute('hidden', '');
+        btn?.setAttribute('aria-expanded', 'false');
+        btn?.setAttribute('aria-label', 'Open navigation menu');
+        openIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      const isHidden = drawer.hasAttribute('hidden');
+      setOpen(isHidden);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hasAttribute('hidden')) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  })();
+</script>
