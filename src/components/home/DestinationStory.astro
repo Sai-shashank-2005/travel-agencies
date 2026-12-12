@@ -4,19 +4,19 @@ import { ArrowRight } from '@lucide/astro';
 import { siteImages } from '../../data/images';
 ---
 
-<section class="bg-light-surface py-16 md:py-section reveal-section">
+<section class="bg-white py-16 md:py-section">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
       <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
-        <span class="text-label-md uppercase text-light-secondary">Editorial Atlas</span>
-        <h2 class="text-display-lg text-light-on-surface text-balance">
-          Landscapes That Stay With You
+        <span class="text-label-md uppercase text-brand-deep">Where We Travel</span>
+        <h2 class="text-display-lg text-charcoal text-balance">
+          Popular Travel Destinations
         </h2>
       </div>
       <div class="lg:col-span-5 flex lg:justify-end">
         <a
           href="/destinations"
-          class="inline-flex items-center gap-gutter-sm text-light-primary hover:text-light-secondary transition-colors duration-150"
+          class="inline-flex items-center gap-gutter-sm text-brand-deep hover:text-charcoal transition-colors duration-150"
         >
           <span class="text-label-lg uppercase">All Destinations</span>
           <ArrowRight class="w-4 h-4" aria-hidden="true" />
@@ -24,90 +24,96 @@ import { siteImages } from '../../data/images';
       </div>
     </div>
 
-    <!-- Asymmetric Overlapping Composition: Kerala & Munnar -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
       <div class="lg:col-span-7 relative">
         <div class="aspect-[4/3] overflow-hidden rounded-sm">
           <Image
             src={siteImages.keralaBackwaters.src}
             alt={siteImages.keralaBackwaters.alt}
-            widths={[640, 960, 1280]}
+            widths={[480, 768, 1024]}
             sizes="(min-width: 1024px) 58vw, 100vw"
             format="webp"
-            loading="eager"
+            quality={76}
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover"
           />
         </div>
-        <div class="hidden md:block w-52 lg:w-60 aspect-[3/4] overflow-hidden rounded-sm border-4 border-light-surface absolute -bottom-8 -right-6">
+        <div class="hidden md:block w-52 lg:w-60 aspect-[3/4] overflow-hidden rounded-sm border-4 border-white absolute -bottom-8 -right-6 shadow-lg">
           <Image
             src={siteImages.munnar.src}
             alt={siteImages.munnar.alt}
-            widths={[320, 480]}
+            widths={[240, 400]}
             sizes="240px"
             format="webp"
-            loading="eager"
+            quality={76}
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover"
           />
         </div>
       </div>
 
       <div class="lg:col-span-5 lg:pl-gutter-xl flex flex-col gap-gutter-md">
-        <span class="text-label-sm text-light-secondary uppercase">
+        <span class="text-label-sm text-brand-deep uppercase">
           Kerala · Munnar &amp; Backwaters
         </span>
-        <h3 class="text-headline-lg text-light-on-surface">
-          Highland Tea Mist to Quiet Lagoons
+        <h3 class="text-headline-lg text-charcoal">
+          Hill Stations, Backwaters &amp; Temple Towns
         </h3>
         <p class="text-body-md text-light-on-surface-variant text-pretty">
-          Climb from coastal spice ports into Munnar’s emerald ridge plantations, then descend unhurriedly toward palm-lined backwaters where morning light lingers on still water.
+          Plan outstation trips and family holidays to Munnar, Alleppey, Ooty, Coonoor, Kodaikanal, Coorg, Mysore, Thanjavur, and Rameswaram with AC or Non-AC vehicles.
         </p>
         <a
-          href="/destinations#kerala"
-          class="inline-flex items-center gap-gutter-sm text-light-primary text-label-lg uppercase hover:text-accent transition-colors duration-150"
+          href="/destinations"
+          class="inline-flex items-center gap-gutter-sm text-brand-deep text-label-lg uppercase hover:underline w-fit"
         >
-          <span>Read Route Notes</span>
+          <span>Explore Destinations</span>
           <ArrowRight class="w-4 h-4" aria-hidden="true" />
         </a>
       </div>
     </div>
 
-    <!-- Staggered Editorial Triptych -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl pt-gutter-xl">
       <article class="flex flex-col gap-gutter-md group">
         <a href="/destinations#ooty" class="aspect-[4/3] overflow-hidden rounded-sm block">
           <Image
             src={siteImages.ooty.src}
             alt={siteImages.ooty.alt}
-            widths={[480, 768]}
+            widths={[400, 640]}
             sizes="(min-width: 768px) 33vw, 100vw"
             format="webp"
-            loading="eager"
+            quality={76}
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
           />
         </a>
-        <span class="text-label-sm text-light-secondary uppercase">Nilgiris &amp; Palani Hills</span>
-        <h3 class="text-headline-md text-light-on-surface">Ooty, Coonoor &amp; Kodaikanal</h3>
+        <span class="text-label-sm text-brand-deep uppercase">Hill Stations</span>
+        <h3 class="text-headline-md text-charcoal">Ooty, Coonoor &amp; Kodaikanal</h3>
         <p class="text-body-md text-light-on-surface-variant">
-          Winding eucalyptus mountain passes, quiet planters’ estates, and cool forest ridges navigated with calm ghat expertise.
+          Popular family and group holiday routes across cool hill roads.
         </p>
       </article>
 
-      <article class="flex flex-col gap-gutter-md group md:mt-gutter-xl">
+      <article class="flex flex-col gap-gutter-md group md:mt-gutter-lg">
         <a href="/destinations#rameswaram" class="aspect-[3/4] overflow-hidden rounded-sm block">
           <Image
             src={siteImages.rameswaram.src}
             alt={siteImages.rameswaram.alt}
-            widths={[480, 768]}
+            widths={[400, 640]}
             sizes="(min-width: 768px) 33vw, 100vw"
             format="webp"
-            loading="eager"
+            quality={76}
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
           />
         </a>
-        <span class="text-label-sm text-light-secondary uppercase">Sacred Coastal &amp; Delta Trail</span>
-        <h3 class="text-headline-md text-light-on-surface">Rameswaram &amp; Thanjavur</h3>
+        <span class="text-label-sm text-brand-deep uppercase">Pilgrimage Tours</span>
+        <h3 class="text-headline-md text-charcoal">Rameswaram &amp; Thanjavur</h3>
         <p class="text-body-md text-light-on-surface-variant">
-          Reverent pilgrimage and Chola heritage circuits paced thoughtfully for elders and extended families.
+          Temple circuits suitable for 9 Seater Taveras, Tempo Travellers, and 21 Seater Coaches.
         </p>
       </article>
 
@@ -116,17 +122,19 @@ import { siteImages } from '../../data/images';
           <Image
             src={siteImages.coorg.src}
             alt={siteImages.coorg.alt}
-            widths={[480, 768]}
+            widths={[400, 640]}
             sizes="(min-width: 768px) 33vw, 100vw"
             format="webp"
-            loading="eager"
+            quality={76}
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
           />
         </a>
-        <span class="text-label-sm text-light-secondary uppercase">Karnataka Heritage &amp; Estates</span>
-        <h3 class="text-headline-md text-light-on-surface">Coorg &amp; Mysore</h3>
+        <span class="text-label-sm text-brand-deep uppercase">Weekend &amp; Family Trips</span>
+        <h3 class="text-headline-md text-charcoal">Coorg &amp; Mysore</h3>
         <p class="text-body-md text-light-on-surface-variant">
-          Royal avenues at dusk, pepper-shaded coffee slopes, and restorative family drives through Kodagu.
+          Easy weekend trips and sightseeing routes for small and extended families.
         </p>
       </article>
     </div>

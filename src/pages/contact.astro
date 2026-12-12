@@ -1,101 +1,147 @@
 ---
-import { Phone, Mail, MessageCircle, MapPin, CircleCheck, CircleAlert } from '@lucide/astro';
+import { Phone, Mail, MessageCircle, MapPin, CircleCheck, CircleAlert, Copy, ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 import { buildWhatsAppUrl, buildMailtoUrl } from '../utils/whatsapp';
 
 const defaultWhatsApp = buildWhatsAppUrl({
-  subject: 'Travel Enquiry via Contact Page',
+  subject: 'General Travel Enquiry via Contact Page',
 });
 const defaultMailto = buildMailtoUrl({
   subject: 'Travel Enquiry via Website',
 });
+
+const vehicleOptions = [
+  { value: '4 Seater Sedan', label: '4 Seater Sedan (AC ₹14/km · Non-AC ₹13/km)' },
+  { value: '9 Seater Tavera', label: '9 Seater Tavera (AC ₹17/km · Non-AC ₹16/km)' },
+  { value: '14 Seater Tempo Traveller', label: '14 Seater Tempo Traveller (AC ₹24/km · Non-AC ₹23/km)' },
+  { value: '14 Seater Mahindra Tourister', label: '14 Seater Mahindra Tourister (AC ₹24/km · Non-AC ₹23/km)' },
+  {
+    value: '17 Seater Mahindra Tourister (Capacity Confirmation Pending)',
+    label: '17 Seater Mahindra Tourister* (AC ₹23/km · Non-AC ₹22/km — Pending Confirmation)',
+  },
+  { value: '21 Seater High Tech Coach', label: '21 Seater High Tech Coach (AC ₹30/km · Non-AC ₹26/km)' },
+  { value: 'Need Vehicle Recommendation', label: 'Need Help Choosing a Vehicle' },
+];
 ---
 
 <BaseLayout
   title="Contact"
-  description="Contact Aaroha Journeys for chauffeur-driven car rentals, Innova Crysta tourers, Tempo Travellers, tourist coaches, and customized tour enquiries."
+  description="Contact MD HOLIDAYS — Tours and Travels for 4, 9, 14, and 21 passenger vehicle rentals, AC & Non-AC tariffs, and tour packages."
 >
-  <section class="py-16 md:py-section">
+  <section class="py-16 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-      <!-- Left Column: Concierge Introduction & Configurable Contact Details -->
-      <div class="lg:col-span-5 flex flex-col gap-gutter-xl animate-hero-in">
+      <!-- Left Column: Business Contact Card -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm">
-          <span class="text-label-md uppercase text-light-secondary">Enquiry Desk</span>
-          <h1 class="text-display-lg text-light-on-surface text-balance">
-            Begin Your Journey
+          <span class="text-label-md uppercase text-brand-deep">MD HOLIDAYS · Enquiry Desk</span>
+          <h1 class="text-display-lg text-charcoal text-balance">
+            Contact &amp; Trip Enquiry
           </h1>
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            Share your dates, passenger count, pickup location, and preferred vehicle class. Complete the form below to generate a ready-to-send enquiry via WhatsApp or email.
+            Select your vehicle, AC or Non-AC preference, pickup point, destination, travel date, and passenger count to prepare a WhatsApp or direct enquiry.
           </p>
         </div>
 
-        <div class="bg-light-primary text-light-on-primary rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="bg-charcoal text-on-charcoal rounded-sm p-gutter-xl flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm">
-            <span class="text-label-md uppercase text-accent">Direct Phone &amp; WhatsApp</span>
-            <a
-              href={`tel:${siteConfig.phoneHref}`}
-              class="inline-flex items-center gap-gutter-sm text-headline-md text-light-on-primary hover:text-accent transition-colors duration-150 tabular-nums w-fit"
-            >
-              <Phone class="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
-              <span>{siteConfig.phoneDisplay}</span>
-            </a>
-            <a
-              href={defaultWhatsApp}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-gutter-sm text-body-md text-light-on-primary/90 hover:text-accent transition-colors duration-150 w-fit"
-            >
-              <MessageCircle class="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-              <span>WhatsApp Enquiry Concierge</span>
-            </a>
+            <span class="text-label-md uppercase text-brand-tint">Phone &amp; WhatsApp</span>
+            {
+              siteConfig.phoneDisplay && siteConfig.phoneHref ? (
+                <a
+                  href={`tel:${siteConfig.phoneHref}`}
+                  class="inline-flex items-center gap-gutter-sm text-headline-sm text-white hover:text-brand-tint transition-colors duration-150 tabular-nums w-fit"
+                >
+                  <Phone class="w-5 h-5 text-brand-tint shrink-0" aria-hidden="true" />
+                  <span>{siteConfig.phoneDisplay}</span>
+                </a>
+              ) : (
+                <p class="text-body-md text-white/80">
+                  Our phone number will be published here once confirmed by MD HOLIDAYS.
+                </p>
+              )
+            }
+
+            {
+              defaultWhatsApp ? (
+                <a
+                  href={defaultWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-gutter-sm text-body-md text-brand-tint hover:underline transition-colors duration-150 w-fit"
+                >
+                  <MessageCircle class="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Open WhatsApp Enquiry Desk</span>
+                </a>
+              ) : (
+                <p class="text-body-sm text-white/75">
+                  Our direct WhatsApp link will appear once confirmed. Meanwhile, prepare and copy your trip enquiry message using the form on this page.
+                </p>
+              )
+            }
           </div>
 
-          <div class="border-t border-light-on-primary/20 pt-gutter-lg flex flex-col gap-gutter-sm">
-            <span class="text-label-md uppercase text-accent">Email Desk</span>
-            <a
-              href={defaultMailto}
-              class="inline-flex items-center gap-gutter-sm text-body-md text-light-on-primary hover:text-accent transition-colors duration-150 break-all w-fit"
-            >
-              <Mail class="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-              <span>{siteConfig.email}</span>
-            </a>
+          <div class="border-t border-white/15 pt-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="text-label-md uppercase text-brand-tint">Email</span>
+            {
+              siteConfig.email && defaultMailto ? (
+                <a
+                  href={defaultMailto}
+                  class="inline-flex items-center gap-gutter-sm text-body-md text-white hover:text-brand-tint transition-colors duration-150 break-all w-fit"
+                >
+                  <Mail class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
+                  <span>{siteConfig.email}</span>
+                </a>
+              ) : (
+                <p class="text-body-sm text-white/75">
+                  Our business email address will be listed here once confirmed by MD HOLIDAYS.
+                </p>
+              )
+            }
           </div>
 
-          <div class="border-t border-light-on-primary/20 pt-gutter-lg flex flex-col gap-gutter-sm">
-            <span class="text-label-md uppercase text-accent">Business Address</span>
-            <div class="flex items-start gap-gutter-sm text-body-md text-light-on-primary/90">
-              <MapPin class="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true" />
-              <span>{siteConfig.address}</span>
+          <div class="border-t border-white/15 pt-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="text-label-md uppercase text-brand-tint">Office Location</span>
+            <div class="flex items-start gap-gutter-sm text-body-md text-white/90">
+              <MapPin class="w-4 h-4 text-brand-tint shrink-0 mt-1" aria-hidden="true" />
+              <span>
+                {siteConfig.location.address ?? 'Street address & Google Maps listing pending confirmation.'}
+              </span>
             </div>
-            <span class="text-body-sm text-light-on-primary/75">
-              Serving: {siteConfig.serviceRegionsList.join(' · ')}
-            </span>
+            {
+              siteConfig.location.googleMapsUrl ? (
+                <a
+                  href={siteConfig.location.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-label-sm uppercase text-brand-tint hover:underline w-fit"
+                >
+                  <span>Open Google Maps</span>
+                  <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <a href="/location" class="text-label-sm uppercase text-brand-tint hover:underline w-fit">
+                  View Location Details &rarr;
+                </a>
+              )
+            }
           </div>
-
-          {
-            siteConfig.isPlaceholderContact && (
-              <p class="text-body-sm text-light-secondary-container/90 border-t border-light-on-primary/20 pt-gutter-md">
-                {siteConfig.enquiryResponseNote}
-              </p>
-            )
-          }
         </div>
       </div>
 
-      <!-- Right Column: 9-Field Enquiry Form with Static Validation + WhatsApp / Mailto Output -->
-      <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl">
+      <!-- Right Column: 9-Field Enquiry Form -->
+      <div class="lg:col-span-7 bg-brand-soft border border-brand-border rounded-sm p-gutter-lg md:p-gutter-xl">
         <form
           id="contact-form"
           novalidate
-          data-whatsapp={siteConfig.whatsappNumber}
-          data-email={siteConfig.email}
+          data-whatsapp={siteConfig.whatsappNumber ?? ''}
+          data-email={siteConfig.email ?? ''}
           class="flex flex-col gap-gutter-lg"
         >
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-fullName" class="text-label-md uppercase text-light-on-surface-variant">
-                Full Name *
+              <label for="field-fullName" class="text-label-md uppercase text-charcoal">
+                Customer Name *
               </label>
               <input
                 id="field-fullName"
@@ -105,14 +151,14 @@ const defaultMailto = buildMailtoUrl({
                 autocomplete="name"
                 placeholder="Your full name"
                 aria-describedby="error-fullName"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
               <span id="error-fullName" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-phone" class="text-label-md uppercase text-light-on-surface-variant">
-                Phone Number / WhatsApp *
+              <label for="field-phone" class="text-label-md uppercase text-charcoal">
+                Phone Number *
               </label>
               <input
                 id="field-phone"
@@ -122,7 +168,7 @@ const defaultMailto = buildMailtoUrl({
                 autocomplete="tel"
                 placeholder="+91 98000 00000"
                 aria-describedby="error-phone"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
               <span id="error-phone" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -130,52 +176,47 @@ const defaultMailto = buildMailtoUrl({
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-email" class="text-label-md uppercase text-light-on-surface-variant">
-                Email Address *
+              <label for="field-vehicle" class="text-label-md uppercase text-charcoal">
+                Vehicle Selection *
               </label>
-              <input
-                id="field-email"
-                name="email"
-                type="email"
+              <select
+                id="field-vehicle"
+                name="vehicle"
                 required
-                autocomplete="email"
-                placeholder="you@example.com"
-                aria-describedby="error-email"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
-              />
-              <span id="error-email" class="field-error text-body-sm text-light-error" hidden></span>
+                aria-describedby="error-vehicle"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+              >
+                {
+                  vehicleOptions.map((opt) => (
+                    <option value={opt.value}>{opt.label}</option>
+                  ))
+                }
+              </select>
+              <span id="error-vehicle" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-requirement" class="text-label-md uppercase text-light-on-surface-variant">
-                Travel Requirement *
+              <label for="field-acPreference" class="text-label-md uppercase text-charcoal">
+                AC / Non-AC Preference *
               </label>
               <select
-                id="field-requirement"
-                name="requirement"
+                id="field-acPreference"
+                name="acPreference"
                 required
-                aria-describedby="error-requirement"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+                aria-describedby="error-acPreference"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               >
-                <option value="Chauffeur-Driven Car Rental">Chauffeur-Driven Car Rental</option>
-                <option value="Airport Transfer">Airport Transfer</option>
-                <option value="Outstation Transportation">Outstation Transportation</option>
-                <option value="Domestic Tour Package">Domestic Tour Package</option>
-                <option value="Family Holiday">Family Holiday</option>
-                <option value="Weekend Getaway">Weekend Getaway</option>
-                <option value="Pilgrimage Circuit">Pilgrimage Circuit</option>
-                <option value="Corporate Travel">Corporate Travel</option>
-                <option value="Wedding Transportation">Wedding Transportation</option>
-                <option value="Group Travel">Group Travel</option>
-                <option value="Customized Journey">Customized Journey</option>
+                <option value="AC">AC</option>
+                <option value="Non-AC">Non-AC</option>
+                <option value="Compare AC & Non-AC">Compare AC &amp; Non-AC</option>
               </select>
-              <span id="error-requirement" class="field-error text-body-sm text-light-error" hidden></span>
+              <span id="error-acPreference" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-pickup" class="text-label-md uppercase text-light-on-surface-variant">
+              <label for="field-pickup" class="text-label-md uppercase text-charcoal">
                 Pickup Location *
               </label>
               <input
@@ -183,15 +224,15 @@ const defaultMailto = buildMailtoUrl({
                 name="pickup"
                 type="text"
                 required
-                placeholder="City, airport, or address"
+                placeholder="City, airport, or pickup address"
                 aria-describedby="error-pickup"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
               <span id="error-pickup" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-destination" class="text-label-md uppercase text-light-on-surface-variant">
+              <label for="field-destination" class="text-label-md uppercase text-charcoal">
                 Destination *
               </label>
               <input
@@ -199,9 +240,9 @@ const defaultMailto = buildMailtoUrl({
                 name="destination"
                 type="text"
                 required
-                placeholder="e.g., Munnar, Coorg, Ooty, Rameswaram"
+                placeholder="e.g., Ooty, Rameswaram, Munnar, Airport"
                 aria-describedby="error-destination"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
               <span id="error-destination" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -209,8 +250,8 @@ const defaultMailto = buildMailtoUrl({
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-travelDate" class="text-label-md uppercase text-light-on-surface-variant">
-                Travel Date *
+              <label for="field-travelDate" class="text-label-md uppercase text-charcoal">
+                Journey Date *
               </label>
               <input
                 id="field-travelDate"
@@ -218,13 +259,13 @@ const defaultMailto = buildMailtoUrl({
                 type="date"
                 required
                 aria-describedby="error-travelDate"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
               <span id="error-travelDate" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
 
             <div class="flex flex-col gap-gutter-xs">
-              <label for="field-passengers" class="text-label-md uppercase text-light-on-surface-variant">
+              <label for="field-passengers" class="text-label-md uppercase text-charcoal">
                 Passenger Count *
               </label>
               <input
@@ -236,39 +277,39 @@ const defaultMailto = buildMailtoUrl({
                 required
                 value="4"
                 aria-describedby="error-passengers"
-                class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none tabular-nums"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none tabular-nums"
               />
               <span id="error-passengers" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
           </div>
 
           <div class="flex flex-col gap-gutter-xs">
-            <label for="field-message" class="text-label-md uppercase text-light-on-surface-variant">
-              Additional Message (Preferred Vehicle, Stops, Luggage Notes)
+            <label for="field-message" class="text-label-md uppercase text-charcoal">
+              Additional Message (Return Date, Trip Type, Stops)
             </label>
             <textarea
               id="field-message"
               name="message"
               rows="4"
-              placeholder="Share preferred vehicle class (e.g., Innova Crysta, Sedan, Tempo Traveller), return date, or special requirements..."
-              class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+              placeholder="Include trip duration, tour package name, pilgrimage stops, or special requests..."
+              class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
             ></textarea>
           </div>
 
           <div id="form-error-summary" hidden role="alert" class="p-gutter-md bg-light-error-container text-light-on-error-container rounded-sm flex items-center gap-gutter-sm text-body-sm">
             <CircleAlert class="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Please review the highlighted fields before sending your enquiry.</span>
+            <span>Please fix the highlighted fields before preparing your enquiry.</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-gutter-md">
             <button
               type="submit"
-              class="px-gutter-xl py-gutter-md bg-light-primary text-light-on-primary rounded-sm text-label-lg uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150 cursor-pointer"
+              class="px-gutter-xl py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-widest hover:bg-brand-dark transition-colors duration-150 cursor-pointer"
             >
-              Prepare Enquiry
+              Prepare Trip Enquiry
             </button>
             <span class="text-body-sm text-light-on-surface-variant">
-              Static enquiry workflow — send via WhatsApp or your email app.
+              Static enquiry generator — does not store data in a backend database.
             </span>
           </div>
 
@@ -277,23 +318,23 @@ const defaultMailto = buildMailtoUrl({
             hidden
             role="status"
             aria-live="polite"
-            class="p-gutter-lg bg-light-primary text-light-on-primary rounded-sm flex flex-col gap-gutter-md"
+            class="p-gutter-lg bg-charcoal text-on-charcoal rounded-sm flex flex-col gap-gutter-md"
           >
             <div class="flex items-start gap-gutter-sm">
-              <CircleCheck class="w-5 h-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <CircleCheck class="w-5 h-5 text-brand-tint shrink-0 mt-0.5" aria-hidden="true" />
               <div class="flex flex-col gap-1">
-                <strong class="text-title-md text-light-on-primary">
-                  Enquiry Prepared — Choose How to Send
+                <strong class="text-title-md text-white">
+                  Enquiry Message Ready
                 </strong>
-                <p class="text-body-sm text-light-on-primary/85">
-                  Your details have been formatted below. No reservation is confirmed automatically; our team will verify availability and reply with a tailored quote once you send.
+                <p id="enquiry-handoff-note" class="text-body-sm text-white/80">
+                  Your structured enquiry is ready below. No booking is saved automatically—send it directly via WhatsApp, email, or copy it.
                 </p>
               </div>
             </div>
 
             <pre
               id="enquiry-preview"
-              class="p-gutter-md bg-charcoal/40 text-on-charcoal rounded-sm text-body-sm whitespace-pre-wrap font-mono overflow-x-auto"
+              class="p-gutter-md bg-black/35 text-on-charcoal rounded-sm text-body-sm whitespace-pre-wrap font-mono overflow-x-auto"
             ></pre>
 
             <div class="flex flex-wrap items-center gap-gutter-md">
@@ -302,15 +343,27 @@ const defaultMailto = buildMailtoUrl({
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-accent text-on-accent rounded-sm text-label-lg uppercase tracking-wider hover:bg-light-secondary-container transition-colors duration-150"
+                hidden
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
               >
                 <MessageCircle class="w-4 h-4" aria-hidden="true" />
                 <span>Send via WhatsApp</span>
               </a>
+
+              <button
+                id="copy-enquiry-btn"
+                type="button"
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-white text-charcoal rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-tint transition-colors duration-150 cursor-pointer"
+              >
+                <Copy class="w-4 h-4" aria-hidden="true" />
+                <span>Copy Enquiry Message</span>
+              </button>
+
               <a
                 id="send-email-btn"
                 href="#"
-                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm border border-light-on-primary/40 text-light-on-primary rounded-sm text-label-lg uppercase tracking-wider hover:border-accent hover:text-accent transition-colors duration-150"
+                hidden
+                class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm border border-white/40 text-white rounded-sm text-label-md uppercase tracking-wider hover:border-brand-tint hover:text-brand-tint transition-colors duration-150"
               >
                 <Mail class="w-4 h-4" aria-hidden="true" />
                 <span>Send via Email</span>
@@ -333,8 +386,8 @@ const defaultMailto = buildMailtoUrl({
 
     const fullNameEl = document.getElementById('field-fullName') as HTMLInputElement;
     const phoneEl = document.getElementById('field-phone') as HTMLInputElement;
-    const emailEl = document.getElementById('field-email') as HTMLInputElement;
-    const requirementEl = document.getElementById('field-requirement') as HTMLSelectElement;
+    const vehicleEl = document.getElementById('field-vehicle') as HTMLSelectElement;
+    const acEl = document.getElementById('field-acPreference') as HTMLSelectElement;
     const pickupEl = document.getElementById('field-pickup') as HTMLInputElement;
     const destinationEl = document.getElementById('field-destination') as HTMLInputElement;
     const travelDateEl = document.getElementById('field-travelDate') as HTMLInputElement;
@@ -343,50 +396,55 @@ const defaultMailto = buildMailtoUrl({
 
     const errorSummary = document.getElementById('form-error-summary');
     const successBox = document.getElementById('contact-success');
+    const handoffNote = document.getElementById('enquiry-handoff-note');
     const previewBox = document.getElementById('enquiry-preview');
     const waBtn = document.getElementById('send-whatsapp-btn') as HTMLAnchorElement | null;
+    const copyBtn = document.getElementById('copy-enquiry-btn') as HTMLButtonElement | null;
     const emailBtn = document.getElementById('send-email-btn') as HTMLAnchorElement | null;
 
-    // Pre-fill from URL parameters if navigated from Fleet, Packages, Destinations, Services, or Home
     const params = new URLSearchParams(window.location.search);
     const paramVehicle = params.get('vehicle');
+    const paramAc = params.get('acPreference');
     const paramPackage = params.get('package');
     const paramPickup = params.get('pickup');
     const paramDest = params.get('destination');
     const paramDate = params.get('travelDate');
-    const paramReq = params.get('requirement');
 
     if (paramPickup) pickupEl.value = paramPickup;
     if (paramDest) destinationEl.value = paramDest;
     if (paramDate) travelDateEl.value = paramDate;
 
-    if (paramReq) {
-      const matchOption = Array.from(requirementEl.options).find(
-        (opt) => opt.value.toLowerCase() === paramReq.toLowerCase()
+    if (paramVehicle) {
+      const matchVeh = Array.from(vehicleEl.options).find(
+        (opt) => opt.value.toLowerCase() === paramVehicle.toLowerCase()
       );
-      if (matchOption) {
-        requirementEl.value = matchOption.value;
-      }
+      if (matchVeh) vehicleEl.value = matchVeh.value;
     }
 
-    const notes: string[] = [];
-    if (paramVehicle) notes.push(`Preferred Fleet: ${paramVehicle}`);
-    if (paramPackage) notes.push(`Interested Package: ${paramPackage}`);
-    if (notes.length && !messageEl.value) {
-      messageEl.value = notes.join('\n');
+    if (paramAc) {
+      const matchAc = Array.from(acEl.options).find(
+        (opt) => opt.value.toLowerCase() === paramAc.toLowerCase()
+      );
+      if (matchAc) acEl.value = matchAc.value;
+    }
+
+    if (paramPackage && !messageEl.value) {
+      messageEl.value = `Interested Tour Package: ${paramPackage}`;
     }
 
     const fieldMap: Record<keyof ContactFormData, HTMLElement> = {
       fullName: fullNameEl,
       phone: phoneEl,
-      email: emailEl,
-      requirement: requirementEl,
+      vehicle: vehicleEl,
+      acPreference: acEl,
       pickup: pickupEl,
       destination: destinationEl,
       travelDate: travelDateEl,
       passengers: passengersEl,
       message: messageEl,
     };
+
+    let latestFormatted = '';
 
     function clearErrors() {
       (Object.keys(fieldMap) as (keyof ContactFormData)[]).forEach((key) => {
@@ -401,6 +459,22 @@ const defaultMailto = buildMailtoUrl({
       errorSummary?.setAttribute('hidden', '');
     }
 
+    copyBtn?.addEventListener('click', async () => {
+      if (!latestFormatted) return;
+      try {
+        await navigator.clipboard.writeText(latestFormatted);
+        const span = copyBtn.querySelector('span');
+        if (span) {
+          span.textContent = 'Copied Enquiry';
+          window.setTimeout(() => {
+            span.textContent = 'Copy Enquiry Message';
+          }, 2000);
+        }
+      } catch {
+        // Clipboard denied; text remains visible in <pre>
+      }
+    });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       clearErrors();
@@ -409,8 +483,8 @@ const defaultMailto = buildMailtoUrl({
       const data: ContactFormData = {
         fullName: fullNameEl.value,
         phone: phoneEl.value,
-        email: emailEl.value,
-        requirement: requirementEl.value,
+        vehicle: vehicleEl.value,
+        acPreference: acEl.value,
         pickup: pickupEl.value,
         destination: destinationEl.value,
         travelDate: travelDateEl.value,
@@ -433,16 +507,16 @@ const defaultMailto = buildMailtoUrl({
           }
         });
         errorSummary?.removeAttribute('hidden');
-        fieldMap[errorKeys[0]].focus();
+        fieldMap[errorKeys[0]!].focus();
         return;
       }
 
       const payload = {
-        subject: data.requirement,
+        subject: `${data.vehicle} (${data.acPreference})`,
         fullName: data.fullName.trim(),
         phone: data.phone.trim(),
-        email: data.email.trim(),
-        requirement: data.requirement,
+        vehicle: data.vehicle,
+        acPreference: data.acPreference,
         pickup: data.pickup.trim(),
         destination: data.destination.trim(),
         travelDate: data.travelDate,
@@ -450,12 +524,37 @@ const defaultMailto = buildMailtoUrl({
         message: data.message.trim() || undefined,
       };
 
-      const waNum = form.getAttribute('data-whatsapp') || undefined;
-      const emailAddr = form.getAttribute('data-email') || undefined;
+      const waNum = form.getAttribute('data-whatsapp')?.trim() || null;
+      const emailAddr = form.getAttribute('data-email')?.trim() || null;
 
-      if (previewBox) previewBox.textContent = formatEnquiryMessage(payload);
-      if (waBtn) waBtn.href = buildWhatsAppUrl(payload, waNum);
-      if (emailBtn) emailBtn.href = buildMailtoUrl(payload, emailAddr);
+      latestFormatted = formatEnquiryMessage(payload);
+      if (previewBox) previewBox.textContent = latestFormatted;
+
+      const waHref = buildWhatsAppUrl(payload, waNum);
+      if (waBtn) {
+        if (waHref) {
+          waBtn.href = waHref;
+          waBtn.removeAttribute('hidden');
+        } else {
+          waBtn.setAttribute('hidden', '');
+        }
+      }
+
+      const mailtoHref = buildMailtoUrl(payload, emailAddr);
+      if (emailBtn) {
+        if (mailtoHref) {
+          emailBtn.href = mailtoHref;
+          emailBtn.removeAttribute('hidden');
+        } else {
+          emailBtn.setAttribute('hidden', '');
+        }
+      }
+
+      if (handoffNote) {
+        handoffNote.textContent = waHref
+          ? 'Your enquiry is formatted below. Click "Send via WhatsApp" or copy the message.'
+          : 'Your enquiry is formatted below. Verified WhatsApp/email channels are pending business configuration—copy your enquiry message below.';
+      }
 
       successBox?.removeAttribute('hidden');
       successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

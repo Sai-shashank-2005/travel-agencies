@@ -1,6 +1,7 @@
 ---
 import { Menu, X } from '@lucide/astro';
 import { primaryNavLinks } from '../../data/navigation';
+import BrandLogo from '../shared/BrandLogo.astro';
 import MobileMenu from './MobileMenu.astro';
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -11,18 +12,13 @@ function isCurrent(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 bg-light-surface text-light-on-surface border-b border-light-outline-variant">
-  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
-    <a href="/" class="flex items-baseline gap-gutter-sm group focus-visible:outline-accent">
-      <span class="font-headline text-headline-sm tracking-wide text-light-primary uppercase">
-        Aaroha
-      </span>
-      <span class="font-label text-label-md uppercase text-light-secondary hidden sm:inline">
-        Journeys
-      </span>
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs text-charcoal border-b border-light-outline-variant">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-4">
+    <a href="/" class="shrink-0 group focus-visible:outline-brand-deep">
+      <BrandLogo surface="light" size="sm" />
     </a>
 
-    <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+    <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-6">
       {
         primaryNavLinks.map((link) => {
           const active = isCurrent(link.href);
@@ -31,10 +27,10 @@ function isCurrent(href: string): boolean {
               href={link.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'text-label-lg uppercase transition-colors duration-150 pb-1 border-b-2',
+                'text-label-md uppercase tracking-wider transition-colors duration-150 pb-1 border-b-2 whitespace-nowrap',
                 active
-                  ? 'text-light-primary border-accent'
-                  : 'text-light-on-surface-variant border-transparent hover:text-light-primary',
+                  ? 'text-brand-deep border-brand'
+                  : 'text-light-on-surface-variant border-transparent hover:text-brand-deep',
               ]}
             >
               {link.label}
@@ -44,12 +40,18 @@ function isCurrent(href: string): boolean {
       }
     </nav>
 
-    <div class="flex items-center gap-gutter-md">
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        href="/tariff"
+        class="hidden md:inline-flex xl:hidden items-center justify-center px-3.5 py-2 border border-brand-border bg-brand-soft text-brand-deep rounded-sm text-label-md uppercase tracking-wider hover:border-brand transition-colors duration-150"
+      >
+        Tariffs
+      </a>
       <a
         href="/contact"
-        class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150"
+        class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-brand-deep text-white rounded-sm uppercase tracking-widest hover:bg-brand-dark transition-colors duration-150"
       >
-        <span class="text-label-lg">Enquire Now</span>
+        <span class="text-label-md">Enquire Now</span>
       </a>
       <button
         id="mobile-menu-btn"
@@ -57,7 +59,7 @@ function isCurrent(href: string): boolean {
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        class="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-light-outline-variant rounded-sm text-light-on-surface hover:border-light-primary transition-colors duration-150"
+        class="xl:hidden inline-flex items-center justify-center w-11 h-11 border border-light-outline-variant rounded-sm text-charcoal hover:border-brand-deep transition-colors duration-150 cursor-pointer"
       >
         <Menu id="menu-icon-open" class="w-5 h-5" aria-hidden="true" />
         <X id="menu-icon-close" class="w-5 h-5 hidden" aria-hidden="true" />

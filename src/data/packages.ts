@@ -3,139 +3,144 @@ import { siteImages } from './images';
 
 export type PackageCategory =
   | 'all'
-  | 'domestic'
   | 'family'
-  | 'weekend'
   | 'pilgrimage'
   | 'group'
+  | 'weekend'
   | 'customized';
 
 export interface TourPackage {
-  id: string;
-  title: string;
-  destination: string;
-  category: Exclude<PackageCategory, 'all'>;
-  categoryLabel: string;
-  durationNote: string;
-  description: string;
-  itineraryOverview: readonly string[];
-  recommendedFleet: string;
-  image: ImageAsset;
-  featuredTone?: 'ivory' | 'forest';
+  readonly id: string;
+  readonly title: string;
+  readonly destination: string;
+  readonly category: Exclude<PackageCategory, 'all'>;
+  readonly categoryLabel: string;
+  readonly durationNote: string;
+  readonly description: string;
+  readonly itineraryOverview: readonly string[];
+  readonly recommendedFleet: string;
+  readonly recommendedCapacity: string;
+  readonly image: ImageAsset;
+  readonly featuredDark?: boolean;
 }
 
 export const packageFilters: readonly { id: PackageCategory; label: string }[] = [
-  { id: 'all', label: 'All Journeys' },
-  { id: 'domestic', label: 'Domestic' },
-  { id: 'family', label: 'Family' },
-  { id: 'weekend', label: 'Weekend' },
-  { id: 'pilgrimage', label: 'Pilgrimage' },
+  { id: 'all', label: 'All Packages' },
+  { id: 'family', label: 'Family Trips' },
+  { id: 'pilgrimage', label: 'Pilgrimage Tours' },
   { id: 'group', label: 'Group Travel' },
+  { id: 'weekend', label: 'Weekend Trips' },
   { id: 'customized', label: 'Customized' },
 ];
 
 export const tourPackages: readonly TourPackage[] = [
   {
-    id: 'kerala-backwaters-highlands',
-    title: 'Grand Kerala: Munnar & Backwaters',
+    id: 'kerala-backwaters-munnar',
+    title: 'Munnar Hills & Kerala Backwaters',
     destination: 'Kochi · Munnar · Alleppey',
-    category: 'domestic',
-    categoryLabel: 'Domestic Journey',
-    durationNote: 'Customizable · Suggested 5–6 Days',
+    category: 'family',
+    categoryLabel: 'Family Trip',
+    durationNote: 'Flexible Days · Custom Route',
     description:
-      'An unhurried circuit linking coastal heritage in Kochi with mist-draped Western Ghats tea estates in Munnar and tranquil backwater mornings near Alleppey.',
+      'Visit Kochi, Munnar tea hills, and Alleppey backwaters together in a comfortable private vehicle.',
     itineraryOverview: [
-      'Arrival pickup from Kochi & Fort Kochi heritage drive',
-      'Ascent into Munnar tea slopes & high-range viewpoints',
-      'Descent to Alleppey backwater waterways & return transfer',
+      'Pickup from Kochi airport, railway station, or hotel',
+      'Drive to Munnar tea gardens and hill viewpoints',
+      'Backwater visit in Alleppey and return drop',
     ],
-    recommendedFleet: 'Innova Crysta or Sedan',
+    recommendedFleet: '4 Seater Sedan or 9 Seater Tavera',
+    recommendedCapacity: '04 / 09 Passengers',
     image: siteImages.keralaBackwaters,
   },
   {
-    id: 'nilgiri-family-circuit',
-    title: 'Nilgiri Mist & Royal Mysuru',
+    id: 'nilgiri-ooty-mysore',
+    title: 'Mysore, Ooty & Coonoor Family Tour',
     destination: 'Mysore · Ooty · Coonoor',
     category: 'family',
-    categoryLabel: 'Family Holiday',
-    durationNote: 'Customizable · Suggested 4–6 Days',
+    categoryLabel: 'Family Trip',
+    durationNote: 'Flexible Days · Hill & City Tour',
     description:
-      'Crafted for multi-generational families travelling together—combining palace avenues in Mysuru with gentle, scenic climbs through Bandipur to Coonoor and Ooty.',
+      'A popular family trip combining Mysore sightseeing with the cool hills of Coonoor and Ooty.',
     itineraryOverview: [
-      'Morning departure toward Mysuru palace precincts',
-      'Forest corridor drive into the Nilgiri hills',
-      'Leisurely days across Ooty botanical trails & Coonoor tea estates',
+      'Mysore palace and local sightseeing',
+      'Scenic highway drive to the Nilgiri hills',
+      'Ooty gardens, lake visit, and Coonoor tea estates',
     ],
-    recommendedFleet: 'Innova Crysta or Tempo Traveller',
+    recommendedFleet: '9 Seater Tavera or 14 Seater Tempo Traveller',
+    recommendedCapacity: '09 / 14 Passengers',
     image: siteImages.ooty,
   },
   {
-    id: 'coorg-weekend-escape',
-    title: 'Kodagu Coffee Estates Escape',
-    destination: 'Coorg (Madikeri & Estate Country)',
+    id: 'coorg-weekend-getaway',
+    title: 'Coorg Weekend Trip',
+    destination: 'Coorg (Madikeri)',
     category: 'weekend',
-    categoryLabel: 'Weekend Getaway',
-    durationNote: 'Customizable · Suggested 2–3 Days',
+    categoryLabel: 'Weekend Trip',
+    durationNote: 'Flexible Days · Short Outstation',
     description:
-      'A restorative short road escape into Kodagu’s shade-grown coffee valleys, riverside drives, and quiet plantation lanes without rushing between stops.',
+      'A quick hill-station road trip to Coorg coffee estates and scenic viewpoints with door-to-door pickup.',
     itineraryOverview: [
-      'Early door-to-door departure with relaxed highway stopovers',
-      'Estate trails, Raja’s Seat & Kodagu highland viewpoints',
-      'Unhurried Sunday return timed to your schedule',
+      'Pickup at your preferred morning time',
+      'Madikeri viewpoints, waterfalls, and coffee plantations',
+      'Comfortable return to your drop location',
     ],
-    recommendedFleet: 'SUV, Innova Crysta or Sedan',
+    recommendedFleet: '4 Seater Sedan or 9 Seater Tavera',
+    recommendedCapacity: '04 / 09 Passengers',
     image: siteImages.coorg,
   },
   {
-    id: 'sacred-south-pilgrimage',
-    title: 'Rameswaram & Chola Temple Trail',
+    id: 'rameswaram-thanjavur-pilgrimage',
+    title: 'Rameswaram & Thanjavur Pilgrimage Tour',
     destination: 'Thanjavur · Madurai · Rameswaram',
     category: 'pilgrimage',
-    categoryLabel: 'Pilgrimage Journey',
-    durationNote: 'Customizable · Suggested 4–5 Days',
+    categoryLabel: 'Pilgrimage Tour',
+    durationNote: 'Flexible Days · Senior-Friendly',
     description:
-      'Reverent, elder-friendly pacing built around early morning darshan windows, serene temple architecture in Thanjavur, and the sacred island corridors of Rameswaram.',
+      'Comfortable temple circuit covering Thanjavur, Madurai, and Rameswaram with relaxed travel timings.',
     itineraryOverview: [
-      'Brihadisvara temple precinct & Chola heritage in Thanjavur',
-      'Madurai heritage stop & coastal drive toward Rameswaram',
-      'Dawn temple visits & peaceful return transfer',
+      'Visit Thanjavur Brihadisvara temple',
+      'Travel to Madurai and Rameswaram island',
+      'Early temple darshan and safe return journey',
     ],
-    recommendedFleet: 'Innova Crysta or Tempo Traveller',
-    image: siteImages.rameswaram,
+    recommendedFleet: '9 Seater Tavera, 14 Seater Tempo Traveller or 21 Seater Coach',
+    recommendedCapacity: '09 / 14 / 21 Passengers',
+    image: siteImages.thanjavur,
   },
   {
-    id: 'kodaikanal-group-retreat',
-    title: 'Palani Hills & Coastal Group Circuit',
-    destination: 'Kodaikanal · Madurai · Coastal Corridors',
+    id: 'kodaikanal-group-tour',
+    title: 'Kodaikanal Group Tour',
+    destination: 'Kodaikanal',
     category: 'group',
     categoryLabel: 'Group Travel',
-    durationNote: 'Customizable · Group Charter',
+    durationNote: 'Flexible Days · Group Vehicle',
     description:
-      'Coordinated single-vehicle or multi-vehicle group travel for extended families, alumni reunions, and institutional offsites seeking shared comfort on mountain and highway routes.',
+      'Travel together as one group to Kodaikanal in a Tempo Traveller, Mahindra Tourister, or 21 Seater Coach.',
     itineraryOverview: [
-      'Synchronized city or airport group assembly',
-      'Scenic ascent into Kodaikanal’s shola ridges & lake circuit',
-      'Flexible group meal stops & coordinated return',
+      'Single pickup for your whole group',
+      'Drive to Kodaikanal hill viewpoints and lake',
+      'Flexible group meal breaks and return trip',
     ],
-    recommendedFleet: 'Tempo Traveller, Mini Bus or Tourist Coach',
+    recommendedFleet: '14 Seater Tempo Traveller, Mahindra Tourister or 21 Seater Coach',
+    recommendedCapacity: '14 / 21 Passengers',
     image: siteImages.kodaikanal,
   },
   {
-    id: 'bespoke-south-india-atelier',
-    title: 'Tailored Multi-Region Road Journey',
-    destination: 'Built Around Your Route & Dates',
+    id: 'custom-tour-package',
+    title: 'Customized Tour Package',
+    destination: 'Your Choice of Route & Dates',
     category: 'customized',
-    categoryLabel: 'Customized Itinerary',
-    durationNote: 'Fully Flexible Duration',
+    categoryLabel: 'Customized Package',
+    durationNote: 'Tailored to Your Schedule',
     description:
-      'Have a specific combination of family homes, heritage hotels, coastal towns, or temple stops in mind? Share your route outline and we will pair the right chauffeur and vehicle class.',
+      'Tell us your pickup location, destinations, travel dates, and passenger count to plan a custom trip.',
     itineraryOverview: [
-      'Your choice of origin city, airport, or railhead',
-      'Custom daily pacing with flexible photography & dining pauses',
-      'Single-vehicle or multi-car convoy options on request',
+      'Custom pickup city, airport, or home address',
+      'Choice of 4, 9, 14, or 21-passenger vehicle',
+      'Clear AC or Non-AC per-kilometre pricing',
     ],
-    recommendedFleet: 'Any Fleet Class · Tailored Quote',
+    recommendedFleet: 'Any MD HOLIDAYS Vehicle',
+    recommendedCapacity: '04 to 21 Passengers',
     image: siteImages.mysore,
-    featuredTone: 'forest',
+    featuredDark: true,
   },
 ];

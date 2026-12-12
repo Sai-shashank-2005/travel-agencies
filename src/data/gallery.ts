@@ -4,119 +4,128 @@ import { siteImages } from './images';
 export type GalleryCategory = 'all' | 'destinations' | 'fleet' | 'experiences';
 
 export interface GalleryItem {
-  id: string;
-  category: Exclude<GalleryCategory, 'all'>;
-  caption: string;
-  locationLabel: string;
-  aspectClass: string;
-  colSpanClass: string;
-  image: ImageAsset;
+  readonly id: string;
+  readonly category: Exclude<GalleryCategory, 'all'>;
+  readonly caption: string;
+  readonly locationLabel: string;
+  readonly aspectClass: string;
+  readonly colSpanClass: string;
+  readonly image: ImageAsset;
 }
 
 export const galleryFilters: readonly { id: GalleryCategory; label: string }[] = [
-  { id: 'all', label: 'All Frames' },
+  { id: 'all', label: 'All Photos' },
   { id: 'destinations', label: 'Destinations' },
-  { id: 'fleet', label: 'Vehicles' },
-  { id: 'experiences', label: 'Travel Moments' },
+  { id: 'fleet', label: 'Our Fleet' },
+  { id: 'experiences', label: 'Travel Services' },
 ];
 
 export const galleryItems: readonly GalleryItem[] = [
+  // Row 1: Two matched 16:9 landscape frames
   {
-    id: 'western-ghats-dawn',
+    id: 'outstation-highway',
     category: 'destinations',
-    caption: 'Golden-hour climb along mist-softened Western Ghats tea slopes.',
-    locationLabel: 'WESTERN GHATS · DAWN ASCENT',
+    caption: 'Scenic mountain road travel for outstation trips and family holidays.',
+    locationLabel: 'OUTSTATION TRIPS · MOUNTAIN HIGHWAY',
     aspectClass: 'aspect-[16/9]',
-    colSpanClass: 'md:col-span-8',
+    colSpanClass: 'md:col-span-6',
     image: siteImages.heroGhats,
   },
   {
-    id: 'chauffeur-arrival',
-    category: 'experiences',
-    caption: 'Attentive door-side hospitality beneath a sunlit heritage portico.',
-    locationLabel: 'HERITAGE ARRIVAL · CHAUFFEUR SERVICE',
-    aspectClass: 'aspect-[9/10]',
-    colSpanClass: 'md:col-span-4',
-    image: siteImages.chauffeurService,
-  },
-  {
-    id: 'innova-coorg',
+    id: 'sedan-departure',
     category: 'fleet',
-    caption: 'Toyota Innova Crysta poised on a shaded Kodagu coffee estate road.',
-    locationLabel: 'COORG ESTATE · INNOVA CRYSTA',
-    aspectClass: 'aspect-[16/10]',
-    colSpanClass: 'md:col-span-4',
-    image: siteImages.innovaCrysta,
-  },
-  {
-    id: 'alleppey-sunrise',
-    category: 'destinations',
-    caption: 'Quiet wooden kettuvallam gliding across calm morning backwaters.',
-    locationLabel: 'KERALA · BACKWATER DAWN',
-    aspectClass: 'aspect-[16/10]',
-    colSpanClass: 'md:col-span-4',
-    image: siteImages.keralaBackwaters,
-  },
-  {
-    id: 'rameswaram-corridor',
-    category: 'destinations',
-    caption: 'Warm morning light across carved sandstone temple colonnades.',
-    locationLabel: 'RAMESWARAM · SACRED CORRIDOR',
-    aspectClass: 'aspect-[16/10]',
-    colSpanClass: 'md:col-span-4',
-    image: siteImages.rameswaram,
-  },
-  {
-    id: 'sedan-courtyard',
-    category: 'fleet',
-    caption: 'Executive sedan awaiting departure in a sunlit heritage courtyard.',
-    locationLabel: 'CHETTINAD COURTYARD · SEDAN',
+    caption: '4 Seater Sedan ready for airport transfers and small-family travel.',
+    locationLabel: '04 PASSENGERS · 4 SEATER SEDAN',
     aspectClass: 'aspect-[16/9]',
     colSpanClass: 'md:col-span-6',
     image: siteImages.sedan,
   },
+
+  // Row 2: Three matched 3:4 portrait frames (all natural portrait photos!)
   {
-    id: 'coach-coastal',
-    category: 'fleet',
-    caption: 'Luxury tourist coach crossing sunlit coastal waters for group tours.',
-    locationLabel: 'COASTAL CORRIDOR · TOURIST COACH',
-    aspectClass: 'aspect-[16/9]',
-    colSpanClass: 'md:col-span-6',
-    image: siteImages.touristCoach,
+    id: 'pickup-service',
+    category: 'experiences',
+    caption: 'Friendly driver pickup for airport, home, and hotel departures.',
+    locationLabel: 'AIRPORT & PICKUP SERVICE',
+    aspectClass: 'aspect-[3/4]',
+    colSpanClass: 'md:col-span-4',
+    image: siteImages.chauffeurService,
   },
   {
-    id: 'munnar-mist',
+    id: 'munnar-hills',
     category: 'destinations',
-    caption: 'Layered green tea ridges wrapped in high-range morning cloud.',
-    locationLabel: 'MUNNAR · HIGH RANGE MIST',
-    aspectClass: 'aspect-[4/5]',
+    caption: 'Green tea hills in Munnar for family and customized tour packages.',
+    locationLabel: 'MUNNAR · FAMILY TOUR',
+    aspectClass: 'aspect-[3/4]',
     colSpanClass: 'md:col-span-4',
     image: siteImages.munnar,
   },
   {
-    id: 'premium-sedan-portico',
-    category: 'experiences',
-    caption: 'Evening portico arrival in a dark charcoal flagship executive sedan.',
-    locationLabel: 'CITY PROTOCOL · PREMIUM SEDAN',
-    aspectClass: 'aspect-[16/10]',
-    colSpanClass: 'md:col-span-8',
-    image: siteImages.premiumSedan,
+    id: 'rameswaram-pilgrimage',
+    category: 'destinations',
+    caption: 'Temple corridors in Rameswaram along our pilgrimage tour routes.',
+    locationLabel: 'RAMESWARAM · PILGRIMAGE TOUR',
+    aspectClass: 'aspect-[3/4]',
+    colSpanClass: 'md:col-span-4',
+    image: siteImages.rameswaram,
+  },
+
+  // Row 3: Two matched 16:9 vehicle frames
+  {
+    id: 'tavera-viewpoint',
+    category: 'fleet',
+    caption: '9 Seater family and group vehicle parked at a scenic hill overlook.',
+    locationLabel: '09 PASSENGERS · 9 SEATER TAVERA',
+    aspectClass: 'aspect-[16/9]',
+    colSpanClass: 'md:col-span-6',
+    image: siteImages.tavera,
   },
   {
-    id: 'tempo-kerala',
+    id: 'high-tech-coach',
     category: 'fleet',
-    caption: 'Luxury Tempo Traveller prepared for extended family journeys.',
-    locationLabel: 'KERALA RESORT · TEMPO TRAVELLER',
-    aspectClass: 'aspect-[16/10]',
+    caption: '21 Seater High Tech Coach for larger group tours and highway trips.',
+    locationLabel: '21 PASSENGERS · HIGH TECH COACH',
+    aspectClass: 'aspect-[16/9]',
+    colSpanClass: 'md:col-span-6',
+    image: siteImages.highTechCoach,
+  },
+
+  // Row 4: Two matched 16:9 group vehicle frames
+  {
+    id: 'mahindra-tourister-highway',
+    category: 'fleet',
+    caption: 'Mahindra Tourister group minibus for family and pilgrimage tours.',
+    locationLabel: 'GROUP MINIBUS · MAHINDRA TOURISTER',
+    aspectClass: 'aspect-[16/9]',
+    colSpanClass: 'md:col-span-6',
+    image: siteImages.mahindraTourister,
+  },
+  {
+    id: 'tempo-traveller-drive',
+    category: 'fleet',
+    caption: '14 Seater Tempo Traveller for larger families and group journeys.',
+    locationLabel: '14 PASSENGERS · TEMPO TRAVELLER',
+    aspectClass: 'aspect-[16/9]',
     colSpanClass: 'md:col-span-6',
     image: siteImages.tempoTraveller,
   },
+
+  // Row 5: Two matched 4:3 destination frames
   {
-    id: 'mysore-dusk',
+    id: 'kerala-backwaters',
     category: 'destinations',
-    caption: 'Royal sandstone silhouettes and lantern-lit boulevards at twilight.',
-    locationLabel: 'MYSURU · ROYAL TWILIGHT',
-    aspectClass: 'aspect-[16/10]',
+    caption: 'Calm Kerala backwaters visited on family and custom tour packages.',
+    locationLabel: 'KERALA · BACKWATERS',
+    aspectClass: 'aspect-[4/3]',
+    colSpanClass: 'md:col-span-6',
+    image: siteImages.keralaBackwaters,
+  },
+  {
+    id: 'mysore-palace',
+    category: 'destinations',
+    caption: 'Illuminated palace in Mysore on family and group road trips.',
+    locationLabel: 'MYSORE · FAMILY & GROUP TOURS',
+    aspectClass: 'aspect-[4/3]',
     colSpanClass: 'md:col-span-6',
     image: siteImages.mysore,
   },

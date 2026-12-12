@@ -1,0 +1,187 @@
+---
+import { MapPin, ArrowUpRight, Navigation, Phone, MessageCircle, Info } from '@lucide/astro';
+import { siteConfig } from '../../data/site';
+import { buildWhatsAppUrl } from '../../utils/whatsapp';
+
+interface Props {
+  isStandalonePage?: boolean;
+}
+
+const { isStandalonePage = false } = Astro.props;
+const { location } = siteConfig;
+const whatsappHref = buildWhatsAppUrl({
+  subject: 'Office Location & Trip Enquiry',
+});
+---
+
+<section
+  id="find-us"
+  class:list={[
+    'py-16 md:py-section border-t border-light-outline-variant',
+    isStandalonePage ? 'bg-light-surface' : 'bg-white',
+  ]}
+>
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+        <span class="text-label-md uppercase text-brand-deep">Business Location</span>
+        {
+          isStandalonePage ? (
+            <h1 class="text-display-xl text-charcoal text-balance">Find Us</h1>
+          ) : (
+            <h2 class="text-display-lg text-charcoal text-balance">Find Us</h2>
+          )
+        }
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-body-md text-light-on-surface-variant text-pretty">
+          Reach MD HOLIDAYS — TOURS AND TRAVELS for vehicle bookings, AC/Non-AC tariffs, and trip enquiries.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+      <!-- Address & Direct Actions Card -->
+      <div class="lg:col-span-5 bg-charcoal text-on-charcoal rounded-sm p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-2 text-brand-tint">
+            <MapPin class="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span class="text-label-md uppercase">{location.listingName}</span>
+          </div>
+
+          {
+            location.address ? (
+              <p class="text-headline-sm text-on-charcoal text-pretty">{location.address}</p>
+            ) : (
+              <div class="p-4 rounded-sm border border-brand/40 bg-brand/15 flex items-start gap-3">
+                <Info class="w-4 h-4 text-brand-tint shrink-0 mt-0.5" aria-hidden="true" />
+                <div class="flex flex-col gap-1">
+                  <p class="text-title-md text-on-charcoal">
+                    Office Address — Confirmation Pending
+                  </p>
+                  <p class="text-body-sm text-on-charcoal/80">
+                    {location.verificationNote}
+                  </p>
+                </div>
+              </div>
+            )
+          }
+
+          {
+            siteConfig.openingHours && (
+              <p class="text-body-sm text-on-charcoal/80">
+                <strong class="text-brand-tint">Hours:</strong> {siteConfig.openingHours}
+              </p>
+            )
+          }
+
+          {
+            siteConfig.phoneDisplay && siteConfig.phoneHref && (
+              <a
+                href={`tel:${siteConfig.phoneHref}`}
+                class="inline-flex items-center gap-2 text-body-md text-on-charcoal hover:text-brand-tint tabular-nums w-fit"
+              >
+                <Phone class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
+                <span>{siteConfig.phoneDisplay}</span>
+              </a>
+            )
+          }
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 border-t border-white/15 pt-gutter-lg">
+          {
+            location.googleMapsUrl && (
+              <>
+                <a
+                  href={location.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
+                >
+                  <span>Open Google Maps</span>
+                  <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={location.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 border border-white/30 text-on-charcoal rounded-sm text-label-md uppercase tracking-wider hover:border-brand-tint hover:text-brand-tint transition-colors"
+                >
+                  <Navigation class="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Get Directions</span>
+                </a>
+              </>
+            )
+          }
+
+          {
+            !isStandalonePage && (
+              <a
+                href="/location"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
+              >
+                <MapPin class="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Find Our Location</span>
+              </a>
+            )
+          }
+
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white text-charcoal rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-tint transition-colors"
+          >
+            <span>Contact Us</span>
+          </a>
+
+          {
+            whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2.5 border border-brand-tint/60 text-brand-tint rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-tint hover:text-charcoal transition-colors"
+              >
+                <MessageCircle class="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Enquire on WhatsApp</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Map Embed or Honest Verification Panel -->
+      <div class="lg:col-span-7 rounded-sm border border-light-outline-variant bg-brand-soft overflow-hidden min-h-[300px] flex flex-col justify-center">
+        {
+          location.googleMapsEmbedUrl ? (
+            <iframe
+              title="MD HOLIDAYS Google Maps Location"
+              src={location.googleMapsEmbedUrl}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full min-h-[340px] border-0"
+            />
+          ) : (
+            <div class="p-gutter-xl flex flex-col items-start gap-4 max-w-xl">
+              <span class="px-3 py-1 bg-brand-tint text-brand-deep rounded-sm text-label-sm uppercase">
+                Location Details Pending Confirmation
+              </span>
+              <h2 class="text-headline-sm text-charcoal">
+                Office Address &amp; Map Directions Will Appear Here Once Confirmed.
+              </h2>
+              <p class="text-body-md text-light-on-surface-variant">
+                Several travel businesses share similar names online. We will display our verified office address, map pin, and driving directions here once confirmed directly by MD HOLIDAYS.
+              </p>
+              <a
+                href="/contact"
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
+              >
+                <span>Enquire Online Now</span>
+                <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

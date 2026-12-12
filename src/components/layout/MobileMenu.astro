@@ -1,5 +1,6 @@
 ---
 import { primaryNavLinks } from '../../data/navigation';
+import BrandLogo from '../shared/BrandLogo.astro';
 
 interface Props {
   currentPath: string;
@@ -16,9 +17,13 @@ function isCurrent(href: string): boolean {
 <div
   id="mobile-menu"
   hidden
-  class="lg:hidden bg-light-surface-container-low border-t border-light-outline-variant px-5 py-gutter-lg"
+  class="xl:hidden bg-brand-soft border-t border-brand-border px-5 py-gutter-lg"
 >
-  <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-md">
+  <div class="pb-gutter-md mb-gutter-md border-b border-brand-border">
+    <BrandLogo surface="light" size="sm" />
+  </div>
+
+  <nav aria-label="Mobile navigation" class="flex flex-col gap-2">
     {
       primaryNavLinks.map((link) => {
         const active = isCurrent(link.href);
@@ -27,8 +32,10 @@ function isCurrent(href: string): boolean {
             href={link.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'text-label-lg uppercase py-gutter-xs transition-colors duration-150',
-              active ? 'text-light-primary' : 'text-light-on-surface-variant hover:text-light-primary',
+              'text-label-lg uppercase py-2 px-2 rounded-sm transition-colors duration-150',
+              active
+                ? 'bg-brand-tint text-brand-deep'
+                : 'text-charcoal hover:text-brand-deep hover:bg-white/70',
             ]}
           >
             {link.mobileLabel || link.label}
@@ -38,7 +45,7 @@ function isCurrent(href: string): boolean {
     }
     <a
       href="/contact"
-      class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary rounded-sm text-label-lg uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150"
+      class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-widest hover:bg-brand-dark transition-colors duration-150"
     >
       Enquire Now
     </a>

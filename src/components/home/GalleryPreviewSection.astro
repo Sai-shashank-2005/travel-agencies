@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight } from '@lucide/astro';
+import { galleryItems } from '../../data/gallery';
+
+const previewIds = ['outstation-highway', 'sedan-departure', 'tavera-viewpoint', 'kerala-backwaters'];
+const previewFrames = galleryItems.filter((item) => previewIds.includes(item.id));
+---
+
+<section class="bg-light-surface py-16 md:py-section border-t border-light-outline-variant">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="text-label-md uppercase text-brand-deep">Gallery</span>
+        <h2 class="text-display-lg text-charcoal text-balance">Our Vehicles &amp; Destinations</h2>
+      </div>
+      <a
+        href="/gallery"
+        class="inline-flex items-center gap-gutter-sm text-brand-deep hover:text-charcoal text-label-lg uppercase"
+      >
+        <span>View Gallery</span>
+        <ArrowRight class="w-4 h-4" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+      {
+        previewFrames.map((item) => (
+          <a
+            href="/gallery"
+            class="group flex flex-col gap-2 bg-white border border-light-outline-variant rounded-sm overflow-hidden hover:border-brand transition-colors"
+          >
+            <div class="aspect-[16/10] overflow-hidden">
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                widths={[360, 560]}
+                sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+                format="webp"
+                quality={75}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
+              />
+            </div>
+            <div class="px-3.5 pb-3.5 pt-1">
+              <p class="text-label-sm uppercase text-brand-deep">{item.locationLabel}</p>
+              <p class="text-body-sm text-light-on-surface-variant mt-1">{item.caption}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

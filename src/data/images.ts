@@ -27,74 +27,74 @@ export interface ImageAsset {
 export const siteImages = {
   heroGhats: {
     src: heroGhats,
-    alt: 'Dark forest-green luxury SUV ascending a misty Western Ghats mountain road at golden hour',
+    alt: 'Passenger tour vehicle ascending a scenic mountain highway at golden hour for MD Holidays outstation travel',
   },
   chauffeurService: {
     src: expChauffeurService,
-    alt: 'Uniformed Aaroha chauffeur opening the rear door of a dark luxury sedan beneath a sunlit heritage portico',
-  },
-  innovaCrysta: {
-    src: fleetInnovaCrysta,
-    alt: 'Metallic silver Toyota Innova Crysta parked along a mist-draped Coorg coffee estate avenue',
+    alt: 'Driver welcoming passengers beside a parked sedan under a sunlit portico for MD Holidays',
   },
   sedan: {
     src: fleetSedan,
-    alt: 'Pearl-white executive sedan parked inside a sunlit South Indian heritage courtyard',
+    alt: 'White 4 Seater Sedan parked in a sunlit courtyard for private and airport travel',
   },
-  premiumSedan: {
-    src: fleetPremiumSedan,
-    alt: 'Dark charcoal flagship luxury sedan arriving under a carved stone heritage hotel portico at golden hour',
-  },
-  suv: {
+  tavera: {
     src: fleetSuv,
-    alt: 'Dark charcoal luxury SUV parked at a misty Kodaikanal mountain ridge overlook',
+    alt: 'Spacious 9 Seater family and group MUV parked along a scenic hill viewpoint',
   },
   tempoTraveller: {
     src: fleetTempoTraveller,
-    alt: 'Champagne-silver luxury Tempo Traveller on a shaded Kerala resort driveway framed by palms',
+    alt: '14 Seater Tempo Traveller parked on a palm-lined driveway for group and family tours',
   },
-  miniBus: {
+  mahindraTourister: {
     src: fleetMinibus,
-    alt: 'Modern executive mini bus cruising along a palm-lined South Indian coastal highway at dusk',
+    alt: 'Mahindra Tourister group minibus travelling along a palm-lined highway at dusk',
   },
-  touristCoach: {
+  highTechCoach: {
     src: fleetTouristCoach,
-    alt: 'Pearl-champagne luxury tourist coach crossing a sweeping arched coastal sea bridge at golden hour',
+    alt: '21 Seater High Tech Coach crossing a scenic coastal bridge for group tour charters',
+  },
+  airportSedan: {
+    src: fleetPremiumSedan,
+    alt: 'Sedan arriving under a stone hotel portico for airport pickup and drop service',
+  },
+  outstationTourer: {
+    src: fleetInnovaCrysta,
+    alt: 'Touring passenger vehicle along a tree-lined estate avenue for outstation family trips',
   },
   keralaBackwaters: {
     src: destKeralaBackwaters,
-    alt: 'Handcrafted wooden kettuvallam houseboat gliding across calm Kerala backwaters at sunrise',
+    alt: 'Traditional wooden houseboat gliding across calm Kerala backwaters at sunrise',
   },
   munnar: {
     src: destMunnar,
-    alt: 'Terraced emerald tea plantations in Munnar enveloped in gentle morning valley mist',
+    alt: 'Terraced tea plantations in Munnar enveloped in morning valley mist',
   },
   ooty: {
     src: destOoty,
-    alt: 'Rolling Nilgiri mountain slopes and winding hillside lanes near Ooty',
+    alt: 'Rolling Nilgiri hills and winding hillside roads near Ooty',
   },
   coonoor: {
     src: destCoonoor,
-    alt: 'Lush manicured tea estates on the hillside slopes near Coonoor in the Nilgiris',
+    alt: 'Green tea estates on the hillside slopes near Coonoor in the Nilgiris',
   },
   kodaikanal: {
     src: destKodaikanal,
-    alt: 'Misty forest valleys and monsoon-washed Palani hills around Vattakanal, Kodaikanal',
+    alt: 'Misty forest valleys and Palani hills around Kodaikanal',
   },
   rameswaram: {
     src: destRameswaram,
-    alt: 'Sunlit carved sandstone pillared temple corridor in Rameswaram',
+    alt: 'Carved sandstone pillared temple corridor in Rameswaram',
   },
   thanjavur: {
     src: destThanjavur,
-    alt: 'Golden sandstone gopuram and temple courtyard of Brihadisvara Temple in Thanjavur',
+    alt: 'Sandstone temple gopuram and courtyard in Thanjavur',
   },
   coorg: {
     src: destCoorg,
-    alt: 'Shade-grown coffee slopes and mist-wrapped valley terraces in Kodagu (Coorg)',
+    alt: 'Coffee slopes and mist-wrapped valley terraces in Coorg',
   },
   mysore: {
     src: destMysore,
-    alt: 'Indo-Saracenic palace domes glowing softly along a tree-lined avenue in Mysuru at dusk',
+    alt: 'Illuminated palace domes along a tree-lined avenue in Mysore at dusk',
   },
 } satisfies Record<string, ImageAsset>;

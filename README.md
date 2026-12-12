@@ -1,120 +1,73 @@
-# Aaroha Journeys — Static Marketing Website
+# MD HOLIDAYS — Tours and Travels Website
 
-Editorial luxury travel and chauffeur-driven mobility website for **Aaroha Journeys**, built with Astro, strict TypeScript, Tailwind CSS v4, and Lucide icons.
+Official static marketing website for **MD HOLIDAYS — TOURS AND TRAVELS**, built with **Astro**, **Strict TypeScript**, **Tailwind CSS v4**, and **Lucide Icons**.
 
 ## Overview
 
-This is a static marketing website showcasing:
-- **8 complete pages**: Home (`/`), About Us (`/about`), Our Fleet (`/fleet`), Tour Packages (`/packages`), Destinations (`/destinations`), Services (`/services`), Gallery (`/gallery`), and Contact (`/contact`).
-- **Fleet categories**: Sedan, Premium Sedan, SUV, Innova & Innova Crysta, Tempo Traveller, Mini Bus, and Tourist Coach.
-- **Travel offerings**: Chauffeur-driven rentals, airport transfers, outstation journeys, domestic tours, family holidays, weekend getaways, pilgrimage tours, corporate travel, wedding transportation, group travel, and customized experiences.
-- **Static enquiry workflow**: Client-side validated enquiry forms that format structured WhatsApp (`wa.me`) and `mailto:` enquiries without requiring a backend database.
+- **10 Complete Pages**:
+  - Home (`/`)
+  - About Us (`/about`)
+  - Our Fleet (`/fleet`)
+  - Transparent Travel Tariffs (`/tariff`)
+  - Tour Packages (`/packages`)
+  - Destinations (`/destinations`)
+  - Services (`/services`)
+  - Gallery (`/gallery`)
+  - Contact (`/contact`)
+  - Location — Find Us (`/location`)
+- **Official Brand Asset**: Uses the supplied MD HOLIDAYS pink logo (`src/assets/brand/md-holidays-logo.jpg`, `#dc3e78`) across header, mobile navigation, and footer while preserving its 1:1 aspect ratio.
+- **Official Fleet (04–21 Passengers)**:
+  - `4 Seater Sedan` (`04 PASSENGERS`)
+  - `9 Seater Tavera` (`09 PASSENGERS`)
+  - `14 Seater Tempo Traveller` (`14 PASSENGERS`)
+  - `14 Seater Mahindra Tourister` (`14 PASSENGERS` — flagged for confirmation against the 17-seater tariff row)
+  - `21 Seater High Tech Coach` (`21 PASSENGERS`)
+- **Centralized Tariff Data (`src/data/tariffs.ts`)**:
+  - Exact AC and Non-AC per-km rates and daily driver allowances, plus explicit customer notice: *"Important: Toll charges and parking fees are payable by the customer."*
+- **Static Enquiry & WhatsApp Workflow**: Validates all 9 customer fields client-side (`src/utils/validation.ts`) and generates encoded WhatsApp (`wa.me`) and optional `mailto:` handoff messages (`src/utils/whatsapp.ts`) without requiring a backend database.
 
-> Note: The original Google Stitch reference files in `stitch_aura_chauffeur_travel_atelier/` and `aaroha_journeys_design_system.md` are preserved intact.
+> Note: Historical reference files (`stitch_aura_chauffeur_travel_atelier/`, `aaroha_journeys_design_system.md`) remain in the repository strictly as reference and are excluded from production pages and `tsconfig.json`.
 
 ## Technology Stack
 
-- **Framework**: Astro (`astro`) — static site generation (`output: 'static'`)
+- **Framework**: Astro (`astro` v7, `output: 'static'`)
 - **Language**: TypeScript (`astro/tsconfigs/strict`)
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`, `tailwindcss`) + CSS design tokens (`src/styles/tokens.css`, `src/styles/global.css`)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) + CSS design tokens (`src/styles/tokens.css`, `src/styles/global.css`)
 - **Icons**: Lucide (`@lucide/astro`)
-- **Image Optimization**: Astro Assets (`astro:assets`) + `sharp` (automated WebP generation and responsive `srcset`)
+- **Image Optimization**: Astro Assets (`astro:assets`) + `sharp` (automated WebP responsive `srcset`)
 - **SEO**: `@astrojs/sitemap`, canonical URLs, Open Graph metadata, JSON-LD `TravelAgency` schema, and `public/robots.txt`
 
 ## Getting Started
 
-### Installation
-
 ```bash
 npm install
+npm run dev      # Start local dev server
+npm run check    # Run astro check
+npm run build    # Run astro check && astro build (outputs dist/)
+npm run preview  # Preview production build
 ```
 
-### Development
+## Business & Environment Configuration
 
-```bash
-npm run dev
-```
+All unverified contact and location details default cleanly to unconfirmed (`null`) in `src/data/site.ts` and can be populated via `.env` (see `.env.example`) without fabricating placeholders:
 
-### TypeScript & Astro Diagnostics
+- `SITE_URL`: Verified canonical production URL (e.g. `https://mdholidays.example`)
+- `PUBLIC_CONTACT_PHONE`: Verified display telephone number
+- `PUBLIC_CONTACT_PHONE_HREF`: Digits/E.164 value for `tel:` links
+- `PUBLIC_WHATSAPP_NUMBER`: International digits without `+` for `wa.me` links (e.g. `9198XXXXXXXX`)
+- `PUBLIC_CONTACT_EMAIL`: Verified enquiry email address
+- `PUBLIC_OPENING_HOURS`: Verified business hours (omitted when unset)
+- `PUBLIC_OFFICE_ADDRESS`: Verified street address for `"Find Us"` (`/location`, `/contact`, Footer)
+- `PUBLIC_GOOGLE_MAPS_URL`: Verified Google Maps listing URL for `"Open Google Maps"` and `"Get Directions"`
+- `PUBLIC_GOOGLE_MAPS_EMBED_URL`: Verified Google Maps `<iframe>` embed URL
 
-```bash
-npm run check
-```
+## Important Business Data Verification Pending
 
-### Production Build
-
-```bash
-npm run build
-```
-
-This runs `astro check && astro build` and outputs the static site to `dist/`.
-
-### Local Preview
-
-```bash
-npm run preview
-```
-
-## Project Architecture
-
-```text
-src/
-  assets/
-    images/              # Local high-resolution travel & fleet photography
-  components/
-    home/                # Homepage editorial sections
-    layout/              # Header, MobileMenu, Footer
-    shared/              # SectionHeading, EnquiryCTA
-  data/
-    site.ts              # Centralized brand & configurable contact details
-    navigation.ts        # Header & footer navigation links
-    images.ts            # Typed Astro ImageMetadata registry
-    vehicles.ts          # 7 fleet classes & category filters
-    packages.ts          # Tour package categories & itineraries
-    destinations.ts      # South India destination chapters
-    services.ts          # 7 core mobility & concierge services
-    testimonials.ts      # Editorial testimonial entries (marked placeholder until verified)
-    gallery.ts           # Gallery frames & category metadata
-  layouts/
-    BaseLayout.astro     # Shared HTML shell, fonts, SEO meta, reveal observer
-  pages/
-    index.astro          # /
-    about.astro          # /about
-    fleet.astro          # /fleet
-    packages.astro       # /packages
-    destinations.astro   # /destinations
-    services.astro       # /services
-    gallery.astro        # /gallery
-    contact.astro        # /contact
-  styles/
-    tokens.css           # Design system CSS variables
-    global.css           # Tailwind theme tokens, typography & motion rules
-  utils/
-    whatsapp.ts          # Centralized WhatsApp & mailto enquiry message builder
-    validation.ts        # Client-side contact form validation
-public/
-  robots.txt             # Search crawler directives
-```
-
-## Contact & Business Configuration
-
-Placeholder contact details are centralized in `src/data/site.ts` and support `PUBLIC_*` environment variables (see `.env.example`):
-
-- `PUBLIC_CONTACT_PHONE`: Display phone number (e.g. `+91 80 0000 0000`)
-- `PUBLIC_CONTACT_PHONE_HREF`: `tel:` link digits (e.g. `+918000000000`)
-- `PUBLIC_WHATSAPP_NUMBER`: Digits without `+` for `wa.me` links (e.g. `919800000000`)
-- `PUBLIC_CONTACT_EMAIL`: Official enquiry email address
-- `PUBLIC_CONTACT_ADDRESS`: Registered office / dispatch address
-- `SITE_URL`: Canonical production domain (used in `astro.config.mjs` for canonical URLs and sitemap)
-
-Before publishing:
-1. Update contact values in `.env` or directly in `src/data/site.ts`.
-2. Replace sample editorial reflections in `src/data/testimonials.ts` with verified, permissioned guest reviews.
+1. **14-Seater vs 17-Seater Mahindra Tourister Discrepancy**: Fleet notes list **14 Seater Mahindra Tourister**, while tariff notes list **17 Seater Mahindra Tourister** (`₹23` AC / `₹22` Non-AC / `₹700` driver allowance). Both are preserved transparently on `/fleet` and `/tariff` pending confirmation.
+2. **Google Maps Listing & Street Address**: Configure `PUBLIC_OFFICE_ADDRESS`, `PUBLIC_GOOGLE_MAPS_URL`, and `PUBLIC_GOOGLE_MAPS_EMBED_URL` once the exact MD HOLIDAYS listing is confirmed.
+3. **Contact Channels**: Configure `PUBLIC_CONTACT_PHONE`, `PUBLIC_WHATSAPP_NUMBER`, and `PUBLIC_CONTACT_EMAIL`.
 
 ## Deployment (Vercel Static)
 
-1. Connect the repository to Vercel (or deploy the static `dist/` output).
-2. Use the default Astro static settings:
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-3. Configure `SITE_URL` and `PUBLIC_*` environment variables in your Vercel project settings.
+1. Connect the repository to Vercel (`Framework Preset: Astro`, `Build Command: npm run build`, `Output Directory: dist`).
+2. Configure `SITE_URL` and verified `PUBLIC_*` environment variables in Vercel Project Settings.

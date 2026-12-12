@@ -4,68 +4,70 @@ import { siteImages } from '../../data/images';
 
 const pillars = [
   {
-    title: 'Attentive Chauffeurs',
+    title: '04 to 21 Passenger Vehicles',
     description:
-      'Courteous, route-familiar chauffeurs trained in patient hill driving, quiet hospitality, and respectful care for senior guests.',
+      'Pick the right size: 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, Mahindra Tourister, or 21 Seater High Tech Coach.',
   },
   {
-    title: 'Prepared Cabins',
+    title: 'Clear AC & Non-AC Pricing',
     description:
-      'Clean interiors, fresh seating presentation, and thoughtful pre-trip readiness before every airport pickup or highway departure.',
+      'Compare AC and Non-AC running-kilometre rates and daily driver allowances upfront before booking.',
   },
   {
-    title: 'Right-Sized Fleet',
+    title: 'No Surprise Toll & Parking Rules',
     description:
-      'From executive sedans and Innova Crystas to Tempo Travellers, mini buses, and coaches matched carefully to passenger and luggage needs.',
+      'We state clearly that toll charges and parking fees are payable by the customer.',
   },
   {
-    title: 'Transparent Quotes',
+    title: 'Built for Family & Group Trips',
     description:
-      'Clear written enquiry quotes outlining vehicle class, route assumptions, and applicable tolls or permits ahead of confirmation.',
+      'Ideal for airport pickups, outstation holidays, pilgrimage circuits, and customized tour packages.',
   },
   {
-    title: 'Unhurried Pacing',
+    title: 'Honest Vehicle Specs',
     description:
-      'Flexible pauses for scenic viewpoints, heritage stops, and regional meals—travelling at your cadence rather than a rushed schedule.',
+      'Where records list both 14-seater and 17-seater Mahindra Tourister, we confirm your exact vehicle seating before booking.',
   },
   {
-    title: 'Direct Enquiry Desk',
+    title: 'Easy Enquiry & WhatsApp',
     description:
-      'Direct conversation via WhatsApp, phone, or email so route adjustments and special requests stay straightforward.',
+      'Send your pickup point, destination, date, vehicle choice, and AC preference directly from our Contact page.',
   },
 ];
 ---
 
-<section class="bg-light-primary text-light-on-primary py-16 md:py-section reveal-section">
+<section class="bg-brand-deep text-white py-16 md:py-section">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
     <div class="lg:col-span-5">
-      <div class="aspect-[3/4] overflow-hidden rounded-sm">
+      <div class="aspect-[3/4] overflow-hidden rounded-sm border border-white/15">
         <Image
           src={siteImages.chauffeurService.src}
           alt={siteImages.chauffeurService.alt}
-          widths={[480, 768]}
+          widths={[400, 640]}
           sizes="(min-width: 1024px) 40vw, 100vw"
           format="webp"
-          loading="eager"
-          class="w-full h-full object-cover"
+          quality={76}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover object-top"
         />
       </div>
     </div>
 
     <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
       <div class="flex flex-col gap-gutter-sm">
-        <span class="text-label-md uppercase text-accent">The Aaroha Standard</span>
-        <h2 class="text-display-lg text-light-on-primary text-balance">
-          Why Discerning Travellers Trust Our Wheel
+        <span class="text-label-md uppercase text-brand-tint">Why Choose MD HOLIDAYS</span>
+        <h2 class="text-display-lg text-white text-balance">
+          Travel Comfortably. We Take Care of the Journey.
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl border-t border-light-on-primary/20 pt-gutter-xl">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl border-t border-white/20 pt-gutter-xl">
         {
           pillars.map((pillar) => (
             <div class="flex flex-col gap-gutter-xs">
-              <h3 class="text-title-lg text-accent">{pillar.title}</h3>
-              <p class="text-body-md text-light-on-primary/85 text-pretty">
+              <h3 class="text-title-lg text-brand-tint">{pillar.title}</h3>
+              <p class="text-body-md text-white/95 text-pretty">
                 {pillar.description}
               </p>
             </div>
