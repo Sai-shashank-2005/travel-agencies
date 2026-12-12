@@ -1,8 +1,8 @@
 export interface ContactFormData {
   fullName: string;
   phone: string;
-  email: string;
-  requirement: string;
+  vehicle: string;
+  acPreference: string;
   pickup: string;
   destination: string;
   travelDate: string;
@@ -15,41 +15,44 @@ export type ContactFieldErrors = Partial<Record<keyof ContactFormData, string>>;
 export function validateContactForm(data: ContactFormData): ContactFieldErrors {
   const errors: ContactFieldErrors = {};
 
-  const fullName = data.fullName.trim();
-  if (fullName.length < 2) {
-    errors.fullName = 'Please enter your full name (at least 2 characters).';
+  if (data.fullName.trim().length < 2) {
+    errors.fullName = 'Please enter your name (at least 2 characters).';
   }
 
-  const phoneDigits = data.phone.replace(/[^\d+]/g, '');
-  if (phoneDigits.replace(/\D/g, '').length < 8) {
-    errors.phone = 'Please enter a valid phone or WhatsApp number.';
+  const phoneDigits = data.phone.replace(/\D/g, '');
+  if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+    errors.phone = 'Please enter a valid 8 to 15 digit phone or WhatsApp number.';
   }
 
-  const email = data.email.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email)) {
-    errors.email = 'Please enter a valid email address.';
+  if (!data.vehicle.trim()) {
+    errors.vehicle = 'Please select a vehicle option.';
   }
 
-  if (!data.requirement.trim()) {
-    errors.requirement = 'Please select a travel requirement.';
+  if (!data.acPreference.trim()) {
+    errors.acPreference = 'Please choose AC or Non-AC preference.';
   }
 
   if (data.pickup.trim().length < 2) {
-    errors.pickup = 'Please specify a pickup city or airport.';
+    errors.pickup = 'Please enter your pickup location.';
   }
 
   if (data.destination.trim().length < 2) {
-    errors.destination = 'Please enter your destination or circuit.';
+    errors.destination = 'Please enter your destination.';
   }
 
   if (!data.travelDate.trim()) {
-    errors.travelDate = 'Please select an intended travel date.';
+    errors.travelDate = 'Please select your journey date.';
   }
 
   const passengerCount = Number(data.passengers);
-  if (!data.passengers.trim() || Number.isNaN(passengerCount) || passengerCount < 1 || passengerCount > 100) {
-    errors.passengers = 'Please enter a passenger count between 1 and 100.';
+  if (
+    !data.passengers.trim() ||
+    Number.isNaN(passengerCount) ||
+    !Number.isInteger(passengerCount) ||
+    passengerCount < 1 ||
+    passengerCount > 100
+  ) {
+    errors.passengers = 'Please enter a valid passenger count between 1 and 100.';
   }
 
   return errors;

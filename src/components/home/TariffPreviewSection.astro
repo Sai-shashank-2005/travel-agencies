@@ -1,0 +1,23 @@
+---
+import TariffTable from '../shared/TariffTable.astro';
+---
+
+<section id="tariff-preview" class="bg-light-surface py-16 md:py-section border-b border-light-outline-variant">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+        <span class="text-label-md uppercase text-brand-deep">Per-Kilometre Rates</span>
+        <h2 class="text-display-lg text-charcoal text-balance">
+          Transparent Travel Tariffs
+        </h2>
+      </div>
+      <div class="lg:col-span-5">
+        <p class="text-body-md text-light-on-surface-variant text-pretty">
+          Compare AC rates, Non-AC rates, and daily driver allowances across all vehicle categories.
+        </p>
+      </div>
+    </div>
+
+    <TariffTable showAllNotes={false} compactPreview={true} />
+  </div>
+</section>

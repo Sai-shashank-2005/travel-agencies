@@ -2,46 +2,40 @@
 @import "./tokens.css";
 
 @theme {
-  --color-accent: #C59B43;
-  --color-on-accent: #1C2120;
-  --color-charcoal: #1C2120;
-  --color-on-charcoal: #F7F4EE;
+  --color-brand: #dc3e78;
+  --color-brand-deep: #a82256;
+  --color-brand-dark: #851843;
+  --color-brand-soft: #fdf2f6;
+  --color-brand-tint: #fce7ef;
+  --color-brand-border: #f4c6d7;
+  --color-on-brand: #ffffff;
 
-  --color-light-primary: #003630;
-  --color-light-on-primary: #FFFFFF;
-  --color-light-primary-container: #004F46;
-  --color-light-on-primary-container: #80BFB3;
+  --color-charcoal: #1c191b;
+  --color-charcoal-soft: #2c2629;
+  --color-on-charcoal: #fbf9fa;
 
-  --color-light-secondary: #6E5C35;
-  --color-light-on-secondary: #FFFFFF;
-  --color-light-secondary-container: #F8E0AE;
-  --color-light-on-secondary-container: #74623A;
+  --color-light-background: #fdfbfc;
+  --color-light-surface: #fdfbfc;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #fdf2f6;
+  --color-light-surface-container: #f7f3f5;
+  --color-light-surface-container-high: #fce7ef;
+  --color-light-on-surface: #1c191b;
+  --color-light-on-surface-variant: #52484d;
+  --color-light-primary: #a82256;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #851843;
+  --color-light-secondary: #a82256;
+  --color-light-secondary-container: #fce7ef;
+  --color-light-outline: #7c6f75;
+  --color-light-outline-variant: #e6dde1;
 
-  --color-light-tertiary: #502113;
-  --color-light-on-tertiary: #FFFFFF;
-  --color-light-tertiary-container: #6B3727;
-  --color-light-on-tertiary-container: #EAA28C;
+  --color-accent: #dc3e78;
+  --color-on-accent: #ffffff;
 
-  --color-light-error: #BA1A1A;
-  --color-light-on-error: #FFFFFF;
-  --color-light-error-container: #FFDAD6;
-  --color-light-on-error-container: #93000A;
-
-  --color-light-background: #FFF8F2;
-  --color-light-on-background: #251A00;
-  --color-light-surface: #FFF8F2;
-  --color-light-surface-dim: #F0D7A6;
-  --color-light-surface-bright: #FFF8F2;
-  --color-light-surface-container-lowest: #FFFFFF;
-  --color-light-surface-container-low: #FFF2DD;
-  --color-light-surface-container: #FFECC8;
-  --color-light-surface-container-high: #FEE5B3;
-  --color-light-surface-container-highest: #F8E0AE;
-  --color-light-on-surface: #251A00;
-  --color-light-surface-variant: #DBE5E1;
-  --color-light-on-surface-variant: #3F4946;
-  --color-light-outline: #6F7976;
-  --color-light-outline-variant: #BFC9C5;
+  --color-light-error: #ba1a1a;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
 
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-headline: "Bodoni Moda", Georgia, serif;
@@ -51,8 +45,8 @@
   --font-mono: "Source Code Pro", ui-monospace, monospace;
 
   --radius-none: 0px;
-  --radius-sm: 2px;
-  --radius-DEFAULT: 4px;
+  --radius-sm: 4px;
+  --radius-DEFAULT: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-full: 9999px;
@@ -62,7 +56,7 @@
   --spacing-gutter-md: 16px;
   --spacing-gutter-lg: 24px;
   --spacing-gutter-xl: 32px;
-  --spacing-section: 96px;
+  --spacing-section: 88px;
   --spacing-page-margin: 32px;
 }
 
@@ -83,7 +77,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-brand-pink-deep);
     outline-offset: 2px;
   }
 }
@@ -91,23 +85,23 @@
 /* Editorial typography tokens */
 .text-display-xl {
   font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 38px;
+  font-size: 34px;
+  line-height: 40px;
   letter-spacing: -0.5px;
-  font-weight: 500;
+  font-weight: 600;
 }
 @media (min-width: 768px) {
   .text-display-xl {
-    font-size: 56px;
-    line-height: 62px;
+    font-size: 54px;
+    line-height: 60px;
     letter-spacing: -1px;
   }
 }
 @media (min-width: 1024px) {
   .text-display-xl {
-    font-size: 72px;
-    line-height: 76px;
-    letter-spacing: -1.5px;
+    font-size: 68px;
+    line-height: 74px;
+    letter-spacing: -1.4px;
   }
 }
 
@@ -116,13 +110,13 @@
   font-size: 30px;
   line-height: 36px;
   letter-spacing: -0.5px;
-  font-weight: 500;
+  font-weight: 600;
 }
 @media (min-width: 768px) {
   .text-display-lg {
-    font-size: 56px;
-    line-height: 62px;
-    letter-spacing: -1px;
+    font-size: 48px;
+    line-height: 54px;
+    letter-spacing: -0.8px;
   }
 }
 
@@ -131,22 +125,22 @@
   font-size: 28px;
   line-height: 34px;
   letter-spacing: -0.25px;
-  font-weight: 500;
+  font-weight: 600;
 }
 @media (min-width: 768px) {
   .text-headline-lg {
-    font-size: 40px;
-    line-height: 46px;
-    letter-spacing: -0.5px;
+    font-size: 38px;
+    line-height: 44px;
+    letter-spacing: -0.4px;
   }
 }
 
 .text-headline-md {
   font-family: var(--font-headline);
-  font-size: 28px;
-  line-height: 34px;
-  letter-spacing: -0.25px;
-  font-weight: 500;
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
 }
 
 .text-headline-sm {
@@ -154,7 +148,7 @@
   font-size: 22px;
   line-height: 28px;
   letter-spacing: 0px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .text-title-lg {
@@ -201,7 +195,7 @@
   font-family: var(--font-label);
   font-size: 13px;
   line-height: 18px;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.1px;
   font-weight: 600;
 }
 
@@ -209,8 +203,8 @@
   font-family: var(--font-label);
   font-size: 11px;
   line-height: 16px;
-  letter-spacing: 1.4px;
-  font-weight: 600;
+  letter-spacing: 1.3px;
+  font-weight: 700;
 }
 
 .text-label-sm {
@@ -221,51 +215,11 @@
   font-weight: 500;
 }
 
-/* Lightweight scroll-reveal & entrance animations */
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-.animate-hero-in {
-  animation: heroFadeUp 600ms var(--ease-image-reveal) both;
-}
-
-.reveal-section {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity var(--duration-surface-enter) var(--ease-surface-enter),
-    transform var(--duration-image-reveal) var(--ease-image-reveal);
-}
-
-.has-reveal-js .reveal-section:not(.is-visible) {
-  opacity: 0.96;
-  transform: translateY(10px);
-}
-
-.has-reveal-js .reveal-section.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .animate-hero-in {
-    animation: none;
-  }
-  .reveal-section {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   *,
   *::before,

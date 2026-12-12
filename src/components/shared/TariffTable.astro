@@ -1,0 +1,275 @@
+---
+import { ArrowRight, MessageCircle, CircleAlert, Info } from '@lucide/astro';
+import { tariffData, tariffConditions } from '../../data/tariffs';
+import { buildWhatsAppUrl } from '../../utils/whatsapp';
+
+interface Props {
+  showAllNotes?: boolean;
+  compactPreview?: boolean;
+}
+
+const { showAllNotes = true, compactPreview = false } = Astro.props;
+---
+
+<div class="flex flex-col gap-gutter-lg">
+  <!-- Important Customer Notice: Toll & Parking -->
+  <div
+    role="note"
+    class="flex items-start gap-gutter-md p-gutter-lg rounded-sm border border-brand-border bg-brand-soft text-charcoal"
+  >
+    <Info class="w-5 h-5 text-brand-deep shrink-0 mt-0.5" aria-hidden="true" />
+    <div class="flex flex-col gap-1">
+      <p class="text-title-md text-brand-deep">
+        {tariffConditions.tollAndParkingNotice}
+      </p>
+      <p class="text-body-sm text-light-on-surface-variant">
+        Running kilometre rates apply per vehicle category. AC and Non-AC pricing is different, and driver allowance is charged per day.
+      </p>
+    </div>
+  </div>
+
+  <!-- Desktop Structured Pricing Table -->
+  <div class="hidden md:block overflow-hidden rounded-sm border border-light-outline-variant bg-white shadow-xs">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-charcoal text-on-charcoal border-b border-white/10">
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Vehicle Category</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Vehicle / Fleet</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">AC Rate / km</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Non-AC Rate / km</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Driver Allowance / day</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider text-right">Enquire</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {
+          tariffData.map((row) => {
+            const waAcHref = buildWhatsAppUrl({
+              subject: `${row.seatCategoryLabel} Tariff Enquiry (AC)`,
+              vehicle: row.associatedVehicle,
+              acPreference: 'AC',
+              tariffNote: `AC ₹${row.acRatePerKm}/km | Driver Allowance ₹${row.driverAllowancePerDay}/day`,
+            });
+            const contactHref = `/contact?vehicle=${encodeURIComponent(
+              row.isDiscrepancyPending
+                ? '17 Seater Mahindra Tourister (Capacity Confirmation Pending)'
+                : row.associatedVehicle.split(' / ')[0]!
+            )}`;
+
+            return (
+              <tr class:list={[row.isDiscrepancyPending ? 'bg-brand-soft/65' : 'bg-white hover:bg-brand-soft/30 transition-colors']}>
+                <td class="py-5 px-5 align-top">
+                  <div class="flex items-baseline gap-2.5">
+                    <span class="font-display text-3xl leading-none text-brand-deep tabular-nums">
+                      {row.capacityNumber}
+                    </span>
+                    <span class="text-label-md uppercase text-charcoal">
+                      PASSENGERS
+                    </span>
+                  </div>
+                  <p class="text-body-sm font-semibold text-charcoal mt-1">{row.seatCategoryLabel}</p>
+                </td>
+                <td class="py-5 px-5 align-top max-w-xs">
+                  <p class="text-body-md font-medium text-charcoal">{row.associatedVehicle}</p>
+                  {row.clarificationNote && (
+                    <p class="text-body-sm text-brand-deep mt-1 leading-snug">{row.clarificationNote}</p>
+                  )}
+                </td>
+                <td class="py-5 px-5 align-top">
+                  <span class="text-headline-sm text-charcoal tabular-nums">₹{row.acRatePerKm}</span>
+                  <span class="text-body-sm text-light-on-surface-variant block">per km (AC)</span>
+                </td>
+                <td class="py-5 px-5 align-top">
+                  <span class="text-headline-sm text-charcoal tabular-nums">₹{row.nonAcRatePerKm}</span>
+                  <span class="text-body-sm text-light-on-surface-variant block">per km (Non-AC)</span>
+                </td>
+                <td class="py-5 px-5 align-top">
+                  <span class="text-headline-sm text-charcoal tabular-nums">₹{row.driverAllowancePerDay}</span>
+                  <span class="text-body-sm text-light-on-surface-variant block">per day</span>
+                </td>
+                <td class="py-5 px-5 align-top text-right">
+                  <div class="inline-flex flex-col items-end gap-2">
+                    <a
+                      href={contactHref}
+                      class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
+                    >
+                      <span>Contact Us</span>
+                      <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                    {
+                      waAcHref && (
+                        <a
+                          href={waAcHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 text-label-sm uppercase text-brand-deep hover:underline"
+                        >
+                          <MessageCircle class="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Enquire on WhatsApp</span>
+                        </a>
+                      )
+                    }
+                  </div>
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile Readable Pricing Cards -->
+  <div class="grid grid-cols-1 gap-gutter-md md:hidden">
+    {
+      tariffData.map((row) => {
+        const waAcHref = buildWhatsAppUrl({
+          subject: `${row.seatCategoryLabel} Tariff Enquiry (AC)`,
+          vehicle: row.associatedVehicle,
+          acPreference: 'AC',
+          tariffNote: `AC ₹${row.acRatePerKm}/km | Driver Allowance ₹${row.driverAllowancePerDay}/day`,
+        });
+        const waNonAcHref = buildWhatsAppUrl({
+          subject: `${row.seatCategoryLabel} Tariff Enquiry (Non-AC)`,
+          vehicle: row.associatedVehicle,
+          acPreference: 'Non-AC',
+          tariffNote: `Non-AC ₹${row.nonAcRatePerKm}/km | Driver Allowance ₹${row.driverAllowancePerDay}/day`,
+        });
+        const contactHref = `/contact?vehicle=${encodeURIComponent(
+          row.isDiscrepancyPending
+            ? '17 Seater Mahindra Tourister (Capacity Confirmation Pending)'
+            : row.associatedVehicle.split(' / ')[0]!
+        )}`;
+
+        return (
+          <article
+            class:list={[
+              'rounded-sm border p-5 flex flex-col gap-4',
+              row.isDiscrepancyPending
+                ? 'border-brand bg-brand-soft/65'
+                : 'border-light-outline-variant bg-white',
+            ]}
+          >
+            <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span class="font-display text-3xl leading-none text-brand-deep tabular-nums">
+                    {row.capacityNumber}
+                  </span>
+                  <span class="text-label-md uppercase text-charcoal">PASSENGERS</span>
+                </div>
+                <h2 class="text-title-md text-charcoal mt-1">{row.seatCategoryLabel}</h2>
+                <p class="text-body-sm text-light-on-surface-variant">{row.associatedVehicle}</p>
+              </div>
+            </div>
+
+            <dl class="grid grid-cols-3 gap-2 text-center bg-light-surface rounded-sm p-3 border border-light-outline-variant">
+              <div>
+                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant">
+                  AC / km
+                </dt>
+                <dd class="text-title-lg text-charcoal tabular-nums mt-0.5">₹{row.acRatePerKm}</dd>
+              </div>
+              <div class="border-x border-light-outline-variant px-1">
+                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant">
+                  Non-AC / km
+                </dt>
+                <dd class="text-title-lg text-charcoal tabular-nums mt-0.5">₹{row.nonAcRatePerKm}</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant">
+                  Driver / day
+                </dt>
+                <dd class="text-title-lg text-charcoal tabular-nums mt-0.5">
+                  ₹{row.driverAllowancePerDay}
+                </dd>
+              </div>
+            </dl>
+
+            {row.clarificationNote && (
+              <p class="text-body-sm text-brand-deep leading-snug">{row.clarificationNote}</p>
+            )}
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                href={contactHref}
+                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider"
+              >
+                <span>Contact Us</span>
+                <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              {
+                waAcHref && (
+                  <a
+                    href={waAcHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border border-brand-deep text-brand-deep rounded-sm text-label-md uppercase"
+                  >
+                    <MessageCircle class="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>AC WhatsApp</span>
+                  </a>
+                )
+              }
+              {
+                waNonAcHref && (
+                  <a
+                    href={waNonAcHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border border-light-outline-variant text-charcoal rounded-sm text-label-md uppercase"
+                  >
+                    <span>Non-AC WhatsApp</span>
+                  </a>
+                )
+              }
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <!-- Discrepancy Transparency & General Conditions -->
+  {
+    showAllNotes && (
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-sm border border-light-outline-variant bg-white flex flex-col gap-3">
+          <h2 class="text-title-lg text-charcoal">Tariff Rules &amp; Additional Charges</h2>
+          <ul class="space-y-2">
+            {tariffConditions.generalTerms.map((term) => (
+              <li class="text-body-sm text-light-on-surface-variant flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand mt-2 shrink-0" aria-hidden="true" />
+                <span>{term}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="p-gutter-lg rounded-sm border border-brand-border bg-brand-soft flex flex-col gap-3">
+          <div class="flex items-center gap-2 text-brand-deep">
+            <CircleAlert class="w-4 h-4 shrink-0" aria-hidden="true" />
+            <h2 class="text-title-lg">14-Seater vs 17-Seater Mahindra Tourister Note</h2>
+          </div>
+          <p class="text-body-sm text-charcoal leading-relaxed">
+            {tariffConditions.discrepancySummary}
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    compactPreview && (
+      <div class="flex justify-end">
+        <a
+          href="/tariff"
+          class="inline-flex items-center gap-2 text-label-lg uppercase text-brand-deep hover:underline"
+        >
+          <span>Check Tariff &amp; Conditions</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
+      </div>
+    )
+  }
+</div>

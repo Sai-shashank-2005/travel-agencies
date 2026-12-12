@@ -3,27 +3,27 @@ import { MessageCircle, ArrowRight } from '@lucide/astro';
 import { siteConfig } from '../../data/site';
 
 const journeyModes = [
-  { id: 'Round Trip', label: 'Round Trips', sampleDest: 'Coorg & Mysore (4 Days)' },
-  { id: 'One-Way Drop', label: 'One-Way Drops', sampleDest: 'Bengaluru to Mysore' },
-  { id: 'Outstation Circuit', label: 'Outstation Circuits', sampleDest: 'Munnar & Kerala Backwaters' },
-  { id: 'Airport Transfer', label: 'Airport Transfers', sampleDest: 'City Hotel / Residence Drop' },
-  { id: 'Group Coach', label: 'Group Coaches', sampleDest: 'Ooty & Coonoor Group Retreat' },
+  { id: 'Outstation Trip', label: 'Outstation Trips', sampleDest: 'Coorg & Mysore' },
+  { id: 'Family Trip', label: 'Family Trips', sampleDest: 'Ooty & Coonoor' },
+  { id: 'Pilgrimage Tour', label: 'Pilgrimage Tours', sampleDest: 'Rameswaram & Thanjavur' },
+  { id: 'Airport Transportation', label: 'Airport Pickup / Drop', sampleDest: 'Airport Transfer' },
+  { id: 'Customized Tour Package', label: 'Customized Package', sampleDest: 'Munnar & Kerala Backwaters' },
 ];
 ---
 
 <section
   id="journey-discovery"
-  class="bg-light-surface-container-low border-b border-light-outline-variant py-16 md:py-section reveal-section"
+  class="bg-brand-soft border-b border-brand-border py-16 md:py-section"
 >
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
       <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
-        <span class="text-label-md uppercase text-light-secondary">Journey Discovery</span>
-        <h2 class="text-display-lg text-light-on-surface text-balance">Compose Your Road Story</h2>
+        <span class="text-label-md uppercase text-brand-deep">Quick Trip Enquiry</span>
+        <h2 class="text-display-lg text-charcoal text-balance">Plan Your Journey</h2>
       </div>
       <div class="lg:col-span-5">
         <p class="text-body-md text-light-on-surface-variant text-pretty">
-          Select a journey format and draft your route outline. Carry your details straight to our enquiry form or start a WhatsApp message with our travel desk.
+          Pick your trip type, pickup location, vehicle, and AC or Non-AC option to prepare your enquiry in seconds.
         </p>
       </div>
     </div>
@@ -31,8 +31,8 @@ const journeyModes = [
     <div class="flex flex-col gap-gutter-lg">
       <div
         role="tablist"
-        aria-label="Journey formats"
-        class="flex flex-wrap items-center gap-gutter-lg border-b border-light-outline-variant"
+        aria-label="Trip categories"
+        class="flex flex-wrap items-center gap-gutter-lg border-b border-brand-border"
       >
         {
           journeyModes.map((mode, idx) => (
@@ -45,11 +45,11 @@ const journeyModes = [
               class:list={[
                 'journey-tab pb-gutter-sm border-b-2 uppercase tracking-widest transition-colors duration-150 cursor-pointer',
                 idx === 0
-                  ? 'border-light-primary text-light-primary'
-                  : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface',
+                  ? 'border-brand-deep text-brand-deep'
+                  : 'border-transparent text-light-on-surface-variant hover:text-charcoal',
               ]}
             >
-              <span class="text-label-lg">{mode.label}</span>
+              <span class="text-label-md">{mode.label}</span>
             </button>
           ))
         }
@@ -57,65 +57,76 @@ const journeyModes = [
 
       <form
         id="journey-form"
-        data-whatsapp={siteConfig.whatsappNumber}
-        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-lg items-end"
+        data-whatsapp={siteConfig.whatsappNumber ?? ''}
+        class="bg-white border border-light-outline-variant rounded-sm p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-gutter-md items-end"
       >
         <label class="flex flex-col gap-gutter-xs">
-          <span class="text-label-md uppercase text-light-on-surface-variant">Pickup Origin</span>
+          <span class="text-label-md uppercase text-light-on-surface-variant">Pickup Location</span>
           <input
             id="journey-pickup-input"
             name="pickup"
             type="text"
-            value="Bengaluru"
+            placeholder="City or airport"
             required
-            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            class="w-full px-3.5 py-2.5 bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
           />
         </label>
 
         <label class="flex flex-col gap-gutter-xs">
-          <span class="text-label-md uppercase text-light-on-surface-variant">Destination / Circuit</span>
+          <span class="text-label-md uppercase text-light-on-surface-variant">Destination</span>
           <input
             id="journey-dest-input"
             name="destination"
             type="text"
-            value="Coorg & Mysore (4 Days)"
+            value="Coorg & Mysore"
             required
-            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            class="w-full px-3.5 py-2.5 bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
           />
         </label>
 
         <label class="flex flex-col gap-gutter-xs">
-          <span class="text-label-md uppercase text-light-on-surface-variant">Preferred Date</span>
+          <span class="text-label-md uppercase text-light-on-surface-variant">Journey Date</span>
           <input
             id="journey-date-input"
             name="travelDate"
             type="date"
-            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            class="w-full px-3.5 py-2.5 bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
           />
         </label>
 
         <label class="flex flex-col gap-gutter-xs">
-          <span class="text-label-md uppercase text-light-on-surface-variant">Preferred Fleet</span>
+          <span class="text-label-md uppercase text-light-on-surface-variant">Vehicle</span>
           <select
             id="journey-vehicle-input"
             name="vehicle"
-            class="w-full px-gutter-md py-gutter-sm bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary outline-none"
+            class="w-full px-3.5 py-2.5 bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
           >
-            <option value="Innova & Innova Crysta">Innova &amp; Innova Crysta</option>
-            <option value="Sedan">Sedan</option>
-            <option value="Premium Sedan">Premium Sedan</option>
-            <option value="SUV">SUV</option>
-            <option value="Tempo Traveller">Tempo Traveller</option>
-            <option value="Mini Bus">Mini Bus</option>
-            <option value="Tourist Coach">Tourist Coach</option>
+            <option value="4 Seater Sedan">4 Seater Sedan (AC ₹14 / Non-AC ₹13)</option>
+            <option value="9 Seater Tavera">9 Seater Tavera (AC ₹17 / Non-AC ₹16)</option>
+            <option value="14 Seater Tempo Traveller">14 Seater Tempo Traveller (AC ₹24 / Non-AC ₹23)</option>
+            <option value="14 Seater Mahindra Tourister">14 Seater Mahindra Tourister (AC ₹24 / Non-AC ₹23)</option>
+            <option value="17 Seater Mahindra Tourister (Capacity Confirmation Pending)">17 Seater Tourister* (AC ₹23 / Non-AC ₹22)</option>
+            <option value="21 Seater High Tech Coach">21 Seater High Tech Coach (AC ₹30 / Non-AC ₹26)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-light-on-surface-variant">AC / Non-AC</span>
+          <select
+            id="journey-ac-input"
+            name="acPreference"
+            class="w-full px-3.5 py-2.5 bg-light-surface border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+          >
+            <option value="AC">AC</option>
+            <option value="Non-AC">Non-AC</option>
           </select>
         </label>
 
         <button
           type="submit"
-          class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-150 h-[42px] cursor-pointer"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-deep text-white rounded-sm uppercase tracking-widest hover:bg-brand-dark transition-colors duration-150 h-[44px] cursor-pointer"
         >
-          <span class="text-label-lg">Prepare Enquiry</span>
+          <span class="text-label-md">Continue</span>
           <ArrowRight class="w-4 h-4" aria-hidden="true" />
         </button>
       </form>
@@ -125,29 +136,34 @@ const journeyModes = [
         hidden
         role="status"
         aria-live="polite"
-        class="p-gutter-lg bg-light-primary text-light-on-primary rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md"
+        class="p-gutter-lg bg-charcoal text-on-charcoal rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md"
       >
-        <p class="text-body-md text-light-on-primary/95">
-          Route brief ready for <strong id="journey-mode-label">Round Trip</strong>:
-          <span id="journey-summary-text" class="text-light-secondary-container"></span>
+        <p class="text-body-md text-on-charcoal">
+          Trip brief ready for <strong id="journey-mode-label" class="text-brand-tint">Outstation Trip</strong>:
+          <span id="journey-summary-text" class="text-white/90"></span>
         </p>
         <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
-          <a
-            id="journey-whatsapp-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent rounded-sm text-label-lg uppercase tracking-wider hover:bg-light-secondary-container transition-colors duration-150"
-          >
-            <MessageCircle class="w-4 h-4" aria-hidden="true" />
-            <span>Send on WhatsApp</span>
-          </a>
+          {
+            siteConfig.whatsappNumber && (
+              <a
+                id="journey-whatsapp-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
+              >
+                <MessageCircle class="w-4 h-4" aria-hidden="true" />
+                <span>Enquire on WhatsApp</span>
+              </a>
+            )
+          }
           <a
             id="journey-contact-link"
             href="/contact"
-            class="text-label-lg uppercase text-light-on-primary underline underline-offset-4 hover:text-accent transition-colors duration-150"
+            class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm bg-white text-charcoal rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-tint transition-colors duration-150"
           >
-            Complete Full Form
+            <span>Contact Us</span>
+            <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -163,32 +179,33 @@ const journeyModes = [
     const destInput = document.getElementById('journey-dest-input') as HTMLInputElement | null;
     const dateInput = document.getElementById('journey-date-input') as HTMLInputElement | null;
     const vehicleInput = document.getElementById('journey-vehicle-input') as HTMLSelectElement | null;
+    const acInput = document.getElementById('journey-ac-input') as HTMLSelectElement | null;
     const feedback = document.getElementById('journey-feedback');
     const modeLabel = document.getElementById('journey-mode-label');
     const summaryText = document.getElementById('journey-summary-text');
     const waLink = document.getElementById('journey-whatsapp-link') as HTMLAnchorElement | null;
     const contactLink = document.getElementById('journey-contact-link') as HTMLAnchorElement | null;
 
-    let activeMode = 'Round Trip';
+    let activeMode = 'Outstation Trip';
 
     if (dateInput && !dateInput.value) {
       const d = new Date();
       d.setDate(d.getDate() + 7);
-      dateInput.value = d.toISOString().split('T')[0];
+      dateInput.value = d.toISOString().split('T')[0] ?? '';
     }
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         tabs.forEach((t) => {
           t.setAttribute('aria-selected', 'false');
-          t.classList.remove('border-light-primary', 'text-light-primary');
+          t.classList.remove('border-brand-deep', 'text-brand-deep');
           t.classList.add('border-transparent', 'text-light-on-surface-variant');
         });
         tab.setAttribute('aria-selected', 'true');
-        tab.classList.add('border-light-primary', 'text-light-primary');
+        tab.classList.add('border-brand-deep', 'text-brand-deep');
         tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
 
-        activeMode = tab.getAttribute('data-journey-tab') || 'Round Trip';
+        activeMode = tab.getAttribute('data-journey-tab') || 'Outstation Trip';
         const sample = tab.getAttribute('data-sample-dest');
         if (destInput && sample) {
           destInput.value = sample;
@@ -199,26 +216,31 @@ const journeyModes = [
     if (form && feedback) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const pickup = pickupInput?.value.trim() || 'Origin TBD';
+        const pickup = pickupInput?.value.trim() || 'Pickup TBD';
         const dest = destInput?.value.trim() || 'Destination TBD';
         const date = dateInput?.value || 'Flexible Dates';
-        const vehicle = vehicleInput?.value || 'Innova & Innova Crysta';
-        const waNum = (form.getAttribute('data-whatsapp') || '910000000000').replace(/\D/g, '');
+        const vehicle = vehicleInput?.value || '4 Seater Sedan';
+        const acPreference = acInput?.value || 'AC';
+        const waNum = (form.getAttribute('data-whatsapp') || '').replace(/\D/g, '');
 
         if (modeLabel) modeLabel.textContent = activeMode;
-        if (summaryText) summaryText.textContent = `${pickup} → ${dest} · ${vehicle} (${date})`;
+        if (summaryText) {
+          summaryText.textContent = `${pickup} -> ${dest} · ${vehicle} (${acPreference}) · ${date}`;
+        }
 
-        const msg = encodeURIComponent(
-          `Hello Aaroha Journeys, I would like to enquire about a ${activeMode}.\nPickup: ${pickup}\nDestination: ${dest}\nDate: ${date}\nPreferred Fleet: ${vehicle}`
-        );
-        if (waLink) waLink.href = `https://wa.me/${waNum}?text=${msg}`;
+        if (waLink && waNum) {
+          const msg = encodeURIComponent(
+            `Hello MD HOLIDAYS (Tours and Travels), I would like to enquire about ${activeMode}.\nPickup: ${pickup}\nDestination: ${dest}\nDate: ${date}\nVehicle: ${vehicle}\nAC/Non-AC: ${acPreference}`
+          );
+          waLink.href = `https://wa.me/${waNum}?text=${msg}`;
+        }
 
         const params = new URLSearchParams({
-          requirement: activeMode,
           pickup,
           destination: dest,
           travelDate: date,
           vehicle,
+          acPreference,
         });
         if (contactLink) contactLink.href = `/contact?${params.toString()}`;
 

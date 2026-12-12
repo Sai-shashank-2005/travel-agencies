@@ -3,57 +3,26 @@ interface Props {
   eyebrow: string;
   title: string;
   description?: string;
-  tone?: 'light' | 'dark' | 'forest';
-  as?: 'h1' | 'h2';
-  size?: 'xl' | 'lg' | 'headline';
+  align?: 'left' | 'center';
+  theme?: 'light' | 'dark';
 }
 
 const {
   eyebrow,
   title,
   description,
-  tone = 'light',
-  as = 'h2',
-  size = 'lg',
+  align = 'left',
+  theme = 'light',
 } = Astro.props;
 
-const HeadingTag = as;
-
-const eyebrowColor =
-  tone === 'light' ? 'text-light-secondary' : 'text-accent';
-
-const titleColor =
-  tone === 'light'
-    ? 'text-light-on-surface'
-    : tone === 'dark'
-      ? 'text-on-charcoal'
-      : 'text-light-on-primary';
-
-const descColor =
-  tone === 'light'
-    ? 'text-light-on-surface-variant'
-    : tone === 'dark'
-      ? 'text-on-charcoal/80'
-      : 'text-light-on-primary/85';
-
-const sizeClass =
-  size === 'xl'
-    ? 'text-display-xl'
-    : size === 'headline'
-      ? 'text-headline-lg'
-      : 'text-display-lg';
+const eyebrowColor = theme === 'dark' ? 'text-brand-tint' : 'text-brand-deep';
+const titleColor = theme === 'dark' ? 'text-on-charcoal' : 'text-charcoal';
+const bodyColor = theme === 'dark' ? 'text-on-charcoal/80' : 'text-light-on-surface-variant';
+const alignClass = align === 'center' ? 'text-center items-center mx-auto' : 'text-left items-start';
 ---
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
-  <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
-    <span class:list={['text-label-md uppercase', eyebrowColor]}>{eyebrow}</span>
-    <HeadingTag class:list={[sizeClass, titleColor, 'text-balance']}>{title}</HeadingTag>
-  </div>
-  {
-    description && (
-      <div class="lg:col-span-4">
-        <p class:list={['text-body-md text-pretty', descColor]}>{description}</p>
-      </div>
-    )
-  }
+<div class:list={['flex flex-col gap-gutter-sm max-w-2xl', alignClass]}>
+  <span class:list={['text-label-md uppercase', eyebrowColor]}>{eyebrow}</span>
+  <h2 class:list={['text-display-lg text-balance', titleColor]}>{title}</h2>
+  {description && <p class:list={['text-body-lg text-pretty', bodyColor]}>{description}</p>}
 </div>

@@ -8,26 +8,25 @@ import { galleryFilters, galleryItems } from '../data/gallery';
 
 <BaseLayout
   title="Gallery"
-  description="Photographic journal of Aaroha Journeys — South Indian destinations, chauffeur-driven vehicles, and serene travel moments."
+  description="Travel gallery for MD HOLIDAYS — Tours and Travels: vehicle fleet, scenic outstation highways, hill stations, backwaters, and pilgrimage routes."
 >
-  <!-- Header + Filters -->
-  <section class="py-16 md:py-section border-b border-light-outline-variant">
+  <section class="py-16 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end animate-hero-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
-          <span class="text-label-md uppercase text-light-secondary">Visual Journal</span>
-          <h1 class="text-display-xl text-light-on-surface text-balance">
-            Moments Along the Open Road
+          <span class="text-label-md uppercase text-brand-deep">Travel Gallery</span>
+          <h1 class="text-display-xl text-charcoal text-balance">
+            Our Fleet &amp; Road Destinations
           </h1>
         </div>
         <div class="lg:col-span-4">
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            Select a category to filter frames, or open any photograph to inspect it in full detail.
+            Browse photos of our vehicles and popular destinations, and click any image to view it full size.
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter gallery frames">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter gallery photos">
         {
           galleryFilters.map((filter, idx) => (
             <button
@@ -36,10 +35,10 @@ import { galleryFilters, galleryItems } from '../data/gallery';
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-gal-filter={filter.id}
               class:list={[
-                'gal-filter px-gutter-lg py-gutter-sm rounded-sm text-label-lg uppercase tracking-wider transition-colors duration-150 cursor-pointer',
+                'gal-filter px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider transition-colors duration-150 cursor-pointer',
                 idx === 0
-                  ? 'bg-light-primary text-light-on-primary'
-                  : 'border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary',
+                  ? 'bg-brand-deep text-white'
+                  : 'border border-light-outline-variant text-charcoal hover:border-brand-deep',
               ]}
             >
               {filter.label}
@@ -50,8 +49,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
     </div>
   </section>
 
-  <!-- Asymmetric Photographic Grid -->
-  <section class="py-16 md:py-section">
+  <section class="py-16 md:py-section bg-light-surface">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
       {
         galleryItems.map((item, idx) => (
@@ -66,27 +64,32 @@ import { galleryFilters, galleryItems } from '../data/gallery';
               data-location={item.locationLabel}
               aria-label={`Open full view: ${item.locationLabel}`}
               class:list={[
-                'gal-trigger group relative w-full overflow-hidden rounded-sm bg-light-surface-container-low text-left cursor-pointer focus-visible:outline-accent',
+                'gal-trigger group relative w-full overflow-hidden rounded-sm bg-brand-soft text-left cursor-pointer focus-visible:outline-brand-deep',
                 item.aspectClass,
               ]}
             >
               <Image
                 src={item.image.src}
                 alt={item.image.alt}
-                widths={[480, 768, 1200]}
+                widths={[480, 768]}
                 sizes="(min-width: 768px) 50vw, 100vw"
                 format="webp"
-                loading={idx < 3 ? 'eager' : 'lazy'}
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+                quality={76}
+                loading={idx < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                class:list={[
+                  'w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out',
+                  item.id === 'pickup-service' ? 'object-top' : 'object-center',
+                ]}
               />
               <span
                 aria-hidden="true"
-                class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 bg-charcoal/80 text-on-charcoal rounded-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150"
+                class="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 bg-charcoal/85 text-white rounded-sm opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150"
               >
                 <Maximize2 class="w-4 h-4" />
               </span>
             </button>
-            <figcaption class="text-label-sm text-light-on-surface-variant uppercase pt-1">
+            <figcaption class="text-label-sm text-brand-deep uppercase pt-1">
               {item.locationLabel}
             </figcaption>
           </figure>
@@ -95,7 +98,6 @@ import { galleryFilters, galleryItems } from '../data/gallery';
     </div>
   </section>
 
-  <!-- Accessible Image Lightbox -->
   <div
     id="gallery-lightbox"
     hidden
@@ -105,12 +107,12 @@ import { galleryFilters, galleryItems } from '../data/gallery';
     class="fixed inset-0 z-50 bg-charcoal/95 text-on-charcoal flex flex-col justify-between p-5 md:p-8"
   >
     <div class="flex items-center justify-between gap-gutter-md max-w-[1360px] w-full mx-auto">
-      <span id="lightbox-location" class="text-label-md uppercase text-accent"></span>
+      <span id="lightbox-location" class="text-label-md uppercase text-brand-tint"></span>
       <button
         id="lightbox-close"
         type="button"
         aria-label="Close lightbox"
-        class="inline-flex items-center justify-center w-11 h-11 border border-on-charcoal/30 rounded-sm text-on-charcoal hover:border-accent hover:text-accent transition-colors duration-150 cursor-pointer"
+        class="inline-flex items-center justify-center w-11 h-11 border border-white/30 rounded-sm text-white hover:border-brand-tint hover:text-brand-tint transition-colors duration-150 cursor-pointer"
       >
         <X class="w-5 h-5" aria-hidden="true" />
       </button>
@@ -121,7 +123,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
         id="lightbox-prev"
         type="button"
         aria-label="Previous photograph"
-        class="inline-flex items-center justify-center w-11 h-11 border border-on-charcoal/30 bg-charcoal/70 rounded-sm text-on-charcoal hover:border-accent hover:text-accent transition-colors duration-150 mr-2 md:mr-4 shrink-0 cursor-pointer"
+        class="inline-flex items-center justify-center w-11 h-11 border border-white/30 bg-charcoal/70 rounded-sm text-white hover:border-brand-tint hover:text-brand-tint transition-colors duration-150 mr-2 md:mr-4 shrink-0 cursor-pointer"
       >
         <ChevronLeft class="w-5 h-5" aria-hidden="true" />
       </button>
@@ -138,23 +140,23 @@ import { galleryFilters, galleryItems } from '../data/gallery';
         id="lightbox-next"
         type="button"
         aria-label="Next photograph"
-        class="inline-flex items-center justify-center w-11 h-11 border border-on-charcoal/30 bg-charcoal/70 rounded-sm text-on-charcoal hover:border-accent hover:text-accent transition-colors duration-150 ml-2 md:ml-4 shrink-0 cursor-pointer"
+        class="inline-flex items-center justify-center w-11 h-11 border border-white/30 bg-charcoal/70 rounded-sm text-white hover:border-brand-tint hover:text-brand-tint transition-colors duration-150 ml-2 md:ml-4 shrink-0 cursor-pointer"
       >
         <ChevronRight class="w-5 h-5" aria-hidden="true" />
       </button>
     </div>
 
-    <div class="max-w-[1360px] w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-t border-on-charcoal/15 pt-4">
-      <p id="lightbox-caption" class="text-body-md text-on-charcoal/90"></p>
-      <span id="lightbox-counter" class="text-label-sm text-on-charcoal/60 tabular-nums"></span>
+    <div class="max-w-[1360px] w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-t border-white/15 pt-4">
+      <p id="lightbox-caption" class="text-body-md text-white/90"></p>
+      <span id="lightbox-counter" class="text-label-sm text-white/65 tabular-nums"></span>
     </div>
   </div>
 
   <EnquiryCTA
-    eyebrow="Travel With Us"
-    title="Inspired to See These Roads in Person?"
-    description="Enquire about a private vehicle or curated multi-day route tailored to your dates."
-    subject="Gallery Inspiration Enquiry"
+    eyebrow="Book Your Vehicle"
+    title="Plan Your Road Trip With MD HOLIDAYS"
+    description="Select your preferred vehicle class and AC/Non-AC option to start an enquiry."
+    subject="Gallery Trip Enquiry"
   />
 </BaseLayout>
 
@@ -193,11 +195,11 @@ import { galleryFilters, galleryItems } from '../data/gallery';
           const active = b === btn;
           b.setAttribute('aria-selected', active ? 'true' : 'false');
           if (active) {
-            b.classList.add('bg-light-primary', 'text-light-on-primary');
-            b.classList.remove('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+            b.classList.add('bg-brand-deep', 'text-white');
+            b.classList.remove('border', 'border-light-outline-variant', 'text-charcoal');
           } else {
-            b.classList.remove('bg-light-primary', 'text-light-on-primary');
-            b.classList.add('border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+            b.classList.remove('bg-brand-deep', 'text-white');
+            b.classList.add('border', 'border-light-outline-variant', 'text-charcoal');
           }
         });
 

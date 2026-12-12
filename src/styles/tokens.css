@@ -1,48 +1,30 @@
 :root {
-  /* Brand & Accent */
-  --color-accent: #C59B43;
-  --color-on-accent: #1C2120;
-  --color-charcoal: #1C2120;
-  --color-on-charcoal: #F7F4EE;
+  /* MD HOLIDAYS Official Logo-Extracted Brand Palette (#dc3e78) */
+  --color-brand-pink: #dc3e78;
+  --color-brand-pink-deep: #a82256;
+  --color-brand-pink-dark: #851843;
+  --color-brand-pink-soft: #fdf2f6;
+  --color-brand-pink-tint: #fce7ef;
+  --color-brand-pink-border: #f4c6d7;
 
-  /* Primary & Secondary */
-  --color-primary: #003630;
-  --color-on-primary: #FFFFFF;
-  --color-primary-container: #004F46;
-  --color-on-primary-container: #80BFB3;
+  /* Complementary Neutrals & Surfaces */
+  --color-charcoal: #1c191b;
+  --color-charcoal-soft: #2c2629;
+  --color-on-charcoal: #fbf9fa;
 
-  --color-secondary: #6E5C35;
-  --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #F8E0AE;
-  --color-on-secondary-container: #74623A;
+  --color-surface: #fdfbfc;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #f7f3f5;
+  --color-on-surface: #1c191b;
+  --color-on-surface-muted: #52484d;
+  --color-outline: #7c6f75;
+  --color-outline-variant: #e6dde1;
 
-  --color-tertiary: #502113;
-  --color-on-tertiary: #FFFFFF;
-  --color-tertiary-container: #6B3727;
-  --color-on-tertiary-container: #EAA28C;
-
-  /* Error */
-  --color-error: #BA1A1A;
-  --color-on-error: #FFFFFF;
-  --color-error-container: #FFDAD6;
-  --color-on-error-container: #93000A;
-
-  /* Light Surfaces */
-  --color-background: #FFF8F2;
-  --color-on-background: #251A00;
-  --color-surface: #FFF8F2;
-  --color-surface-dim: #F0D7A6;
-  --color-surface-bright: #FFF8F2;
-  --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #FFF2DD;
-  --color-surface-container: #FFECC8;
-  --color-surface-container-high: #FEE5B3;
-  --color-surface-container-highest: #F8E0AE;
-  --color-on-surface: #251A00;
-  --color-surface-variant: #DBE5E1;
-  --color-on-surface-variant: #3F4946;
-  --color-outline: #6F7976;
-  --color-outline-variant: #BFC9C5;
+  /* Secondary Warm Accent */
+  --color-accent-warm: #b5844a;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
 
   /* Spacing */
   --gutter-xs: 4px;
@@ -50,13 +32,13 @@
   --gutter-md: 16px;
   --gutter-lg: 24px;
   --gutter-xl: 32px;
-  --section-space: 96px;
+  --section-space: 88px;
   --page-margin: 32px;
 
   /* Motion */
   --duration-state-change: 150ms;
-  --duration-image-reveal: 450ms;
-  --duration-surface-enter: 300ms;
+  --duration-image-reveal: 420ms;
+  --duration-surface-enter: 280ms;
   --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
   --ease-image-reveal: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);

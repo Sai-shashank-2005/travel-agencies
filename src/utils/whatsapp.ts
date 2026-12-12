@@ -4,9 +4,9 @@ export interface WhatsAppEnquiryPayload {
   subject?: string;
   fullName?: string;
   phone?: string;
-  email?: string;
-  requirement?: string;
   vehicle?: string;
+  acPreference?: string;
+  tariffNote?: string;
   pickup?: string;
   destination?: string;
   travelDate?: string;
@@ -15,39 +15,42 @@ export interface WhatsAppEnquiryPayload {
 }
 
 export function formatEnquiryMessage(payload: WhatsAppEnquiryPayload): string {
-  const lines: string[] = ['Hello Aaroha Journeys, I would like to enquire about a journey.'];
+  const lines: string[] = ['Hello MD HOLIDAYS (Tours and Travels), I would like to enquire about a trip.'];
 
-  if (payload.subject) lines.push(`Enquiry Focus: ${payload.subject}`);
-  if (payload.fullName) lines.push(`Name: ${payload.fullName}`);
-  if (payload.phone) lines.push(`Phone: ${payload.phone}`);
-  if (payload.email) lines.push(`Email: ${payload.email}`);
-  if (payload.requirement) lines.push(`Travel Requirement: ${payload.requirement}`);
-  if (payload.vehicle) lines.push(`Preferred Fleet: ${payload.vehicle}`);
+  if (payload.subject) lines.push(`Enquiry Subject: ${payload.subject}`);
+  if (payload.fullName) lines.push(`Customer Name: ${payload.fullName}`);
+  if (payload.phone) lines.push(`Phone Number: ${payload.phone}`);
+  if (payload.vehicle) lines.push(`Vehicle Selection: ${payload.vehicle}`);
+  if (payload.acPreference) lines.push(`AC / Non-AC Preference: ${payload.acPreference}`);
+  if (payload.tariffNote) lines.push(`Tariff Category: ${payload.tariffNote}`);
   if (payload.pickup) lines.push(`Pickup Location: ${payload.pickup}`);
   if (payload.destination) lines.push(`Destination: ${payload.destination}`);
-  if (payload.travelDate) lines.push(`Travel Date: ${payload.travelDate}`);
-  if (payload.passengers) lines.push(`Passengers: ${payload.passengers}`);
-  if (payload.message) lines.push(`Additional Notes: ${payload.message}`);
+  if (payload.travelDate) lines.push(`Journey Date: ${payload.travelDate}`);
+  if (payload.passengers) lines.push(`Passenger Count: ${payload.passengers}`);
+  if (payload.message) lines.push(`Additional Message: ${payload.message}`);
 
   return lines.join('\n');
 }
 
 export function buildWhatsAppUrl(
   payload: WhatsAppEnquiryPayload,
-  whatsappNumber: string = siteConfig.whatsappNumber
-): string {
-  const digits = whatsappNumber.replace(/\D/g, '');
+  whatsappNumber: string | null = siteConfig.whatsappNumber
+): string | null {
+  const digits = (whatsappNumber ?? '').replace(/\D/g, '');
+  if (!digits) return null;
   const text = encodeURIComponent(formatEnquiryMessage(payload));
   return `https://wa.me/${digits}?text=${text}`;
 }
 
 export function buildMailtoUrl(
   payload: WhatsAppEnquiryPayload,
-  email: string = siteConfig.email
-): string {
+  email: string | null = siteConfig.email
+): string | null {
+  const cleanEmail = email?.trim() ?? '';
+  if (!cleanEmail) return null;
   const subject = encodeURIComponent(
-    payload.subject ? `Aaroha Journeys Enquiry — ${payload.subject}` : 'Aaroha Journeys Travel Enquiry'
+    payload.subject ? `MD HOLIDAYS Enquiry — ${payload.subject}` : 'MD HOLIDAYS Travel Enquiry'
   );
   const body = encodeURIComponent(formatEnquiryMessage(payload));
-  return `mailto:${email}?subject=${subject}&body=${body}`;
+  return `mailto:${cleanEmail}?subject=${subject}&body=${body}`;
 }

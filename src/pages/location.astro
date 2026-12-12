@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FindUsSection from '../components/shared/FindUsSection.astro';
+import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+---
+
+<BaseLayout
+  title="Location — Find Us"
+  description="Find MD HOLIDAYS — Tours and Travels business address, Google Maps location, directions, and direct trip enquiry options."
+>
+  <FindUsSection isStandalonePage={true} />
+
+  <EnquiryCTA
+    eyebrow="Plan Your Journey"
+    title="Need a Vehicle Pickup or Outstation Quote?"
+    description="Select your vehicle from 04 to 21 passengers and send your journey details directly."
+    subject="Location & Booking Enquiry"
+  />
+</BaseLayout>

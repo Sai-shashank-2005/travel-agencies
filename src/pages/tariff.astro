@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TariffTable from '../components/shared/TariffTable.astro';
+import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+---
+
+<BaseLayout
+  title="Transparent Travel Tariffs"
+  description="MD HOLIDAYS official per-kilometre AC and Non-AC tariffs for 4 Seater, 9 Seater, 14 Seater, 17 Seater (pending confirmation), and 21 Seater vehicles, plus daily driver allowance and toll/parking terms."
+>
+  <section class="py-16 md:py-section bg-white border-b border-light-outline-variant">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+          <span class="text-label-md uppercase text-brand-deep">MD HOLIDAYS · Rate Card</span>
+          <h1 class="text-display-xl text-charcoal text-balance">
+            Transparent Travel Tariffs
+          </h1>
+        </div>
+        <div class="lg:col-span-4">
+          <p class="text-body-md text-light-on-surface-variant text-pretty">
+            Compare AC and Non-AC per-kilometre rates and daily driver allowances across every seating capacity. Final trip charges depend on actual distance and trip terms.
+          </p>
+        </div>
+      </div>
+
+      <TariffTable showAllNotes={true} compactPreview={false} />
+    </div>
+  </section>
+
+  <EnquiryCTA
+    eyebrow="Ready to Enquire"
+    title="Request a Trip Quote With Your Selected Vehicle"
+    description="Choose your vehicle category, AC or Non-AC option, pickup point, destination, and date to send an enquiry directly."
+    subject="Vehicle Tariff Quotation Enquiry"
+  />
+</BaseLayout>

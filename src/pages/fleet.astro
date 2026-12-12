@@ -1,36 +1,38 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
+import { ArrowRight, MessageCircle, Check, CircleAlert } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import VehicleSpecs from '../components/shared/VehicleSpecs.astro';
-import { fleetCategories, vehicles } from '../data/vehicles';
+import { fleetCategories, vehicles, getVehicleTariff } from '../data/vehicles';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 ---
 
 <BaseLayout
   title="Our Fleet"
-  description="Explore Aaroha Journeys' chauffeur-driven fleet: Sedan, Premium Sedan, SUV, Innova & Innova Crysta, Tempo Traveller, Mini Bus, and Tourist Coach."
+  description="Explore MD HOLIDAYS fleet: 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach."
   bodyClass="bg-charcoal text-on-charcoal"
 >
-  <!-- Automotive Showcase Hero + Category Filter -->
-  <section class="py-16 md:py-section border-b border-on-charcoal/15">
+  <section class="py-16 md:py-section border-b border-white/15">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end animate-hero-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
-          <span class="text-label-md uppercase text-accent">Automotive Showroom</span>
+          <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Fleet</span>
           <h1 class="text-display-xl text-on-charcoal text-balance">
-            Every Vehicle, Prepared Like a Flagship
+            Choose Your Vehicle by Group Size
           </h1>
         </div>
-        <div class="lg:col-span-4">
+        <div class="lg:col-span-4 flex flex-col gap-3">
           <p class="text-body-md text-on-charcoal/80 text-pretty">
-            Chauffeur-driven sedans, SUVs, Innova Crysta tourers, Tempo Travellers, mini buses, and coaches tailored to your passenger count, terrain, and luggage needs.
+            Choose from 04, 09, 14, and 21-passenger vehicles with AC and Non-AC options and clear per-kilometre rates.
           </p>
+          <a href="/tariff" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
+            Check Tariff &rarr;
+          </a>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter fleet by class">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter fleet by passenger capacity">
         {
           fleetCategories.map((cat, idx) => (
             <button
@@ -39,10 +41,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-fleet-filter={cat.id}
               class:list={[
-                'fleet-filter px-gutter-lg py-gutter-sm rounded-sm text-label-lg uppercase tracking-wider transition-colors duration-150 cursor-pointer',
+                'fleet-filter px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider transition-colors duration-150 cursor-pointer',
                 idx === 0
-                  ? 'bg-accent text-on-accent'
-                  : 'border border-on-charcoal/25 text-on-charcoal/85 hover:border-accent',
+                  ? 'bg-brand-deep text-white border border-brand/50'
+                  : 'border border-white/25 text-on-charcoal/85 hover:border-brand-tint',
               ]}
             >
               {cat.label}
@@ -53,39 +55,44 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     </div>
   </section>
 
-  <!-- Alternating Editorial Vehicle Showcases -->
   <section class="py-16 md:py-section">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-16 md:gap-section">
       {
         vehicles.map((vehicle, index) => {
           const isEven = index % 2 === 1;
+          const tariff = getVehicleTariff(vehicle);
           const waHref = buildWhatsAppUrl({
             subject: `Fleet Enquiry — ${vehicle.name}`,
             vehicle: vehicle.name,
+            tariffNote: tariff
+              ? `AC ₹${tariff.acRatePerKm}/km · Non-AC ₹${tariff.nonAcRatePerKm}/km · Driver Allowance ₹${tariff.driverAllowancePerDay}/day`
+              : undefined,
           });
           return (
             <article
               id={vehicle.id}
-              data-fleet-cat={vehicle.category}
+              data-fleet-cat={vehicle.filterCategory}
               class:list={[
                 'fleet-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center',
-                index < vehicles.length - 1 ? 'border-b border-on-charcoal/15 pb-16' : '',
+                index < vehicles.length - 1 ? 'border-b border-white/15 pb-16' : '',
               ]}
             >
               <div
                 class:list={[
-                  'lg:col-span-7 aspect-[16/10] overflow-hidden rounded-sm group bg-on-charcoal/5',
+                  'lg:col-span-7 aspect-[16/9] overflow-hidden rounded-sm group bg-charcoal-soft border border-white/10',
                   isEven ? 'lg:order-2' : '',
                 ]}
               >
                 <Image
                   src={vehicle.image.src}
                   alt={vehicle.image.alt}
-                  widths={[640, 960, 1280]}
+                  widths={[480, 768, 1080]}
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   format="webp"
-                  loading="eager"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out"
+                  quality={76}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
                 />
               </div>
 
@@ -96,23 +103,42 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                 ]}
               >
                 <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="text-label-md uppercase text-accent">{vehicle.eyebrow}</span>
-                  <span class="text-label-sm uppercase text-on-charcoal/60">{vehicle.categoryLabel}</span>
+                  <span class="text-label-md uppercase text-brand-tint">{vehicle.vehicleClass}</span>
+                  <span class="text-label-sm uppercase text-on-charcoal/70">AC &amp; Non-AC</span>
                 </div>
 
                 <h2 class="text-headline-lg text-on-charcoal">{vehicle.name}</h2>
 
-                <p class="text-body-md text-on-charcoal/80 text-pretty">
-                  {vehicle.description}
+                <p class="text-body-md text-on-charcoal/85 text-pretty">
+                  {vehicle.description}{' '}
+                  <span class="text-brand-tint">{vehicle.suitabilityNote}</span>
                 </p>
 
-                <VehicleSpecs passengers={vehicle.passengers} luggage={vehicle.luggage} variant="showroom" />
+                <VehicleSpecs
+                  passengers={vehicle.passengers}
+                  vehicleClass={vehicle.vehicleClass}
+                  tariff={tariff}
+                  variant="showroom"
+                  surface="charcoal"
+                />
 
-                <ul class="flex flex-col gap-gutter-xs" aria-label={`Recommended uses for ${vehicle.name}`}>
-                  {vehicle.useCases.map((useCase) => (
-                    <li class="flex items-start gap-gutter-sm text-body-sm text-on-charcoal/80">
-                      <Check class="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{useCase}</span>
+                {
+                  vehicle.passengers.isConfirmationPending && vehicle.passengers.note && (
+                    <div
+                      role="note"
+                      class="p-4 rounded-sm border border-brand bg-brand/15 flex items-start gap-2.5 text-body-sm text-brand-tint"
+                    >
+                      <CircleAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{vehicle.passengers.note}</span>
+                    </div>
+                  )
+                }
+
+                <ul class="flex flex-col gap-gutter-xs" aria-label={`Suitable journey types for ${vehicle.name}`}>
+                  {vehicle.suitableJourneys.map((journey) => (
+                    <li class="flex items-start gap-gutter-sm text-body-sm text-on-charcoal/85">
+                      <Check class="w-4 h-4 text-brand-tint shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{journey}</span>
                     </li>
                   ))}
                 </ul>
@@ -120,20 +146,24 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                 <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
                   <a
                     href={`/contact?vehicle=${encodeURIComponent(vehicle.name)}`}
-                    class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-accent text-on-accent rounded-sm text-label-lg uppercase tracking-wider hover:bg-light-secondary-container transition-colors duration-150"
+                    class="inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark border border-brand/50 transition-colors duration-150"
                   >
                     <span>{vehicle.enquiryLabel}</span>
                     <ArrowRight class="w-4 h-4" aria-hidden="true" />
                   </a>
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-on-charcoal/35 text-on-charcoal rounded-sm text-label-lg uppercase tracking-wider hover:border-accent hover:text-accent transition-colors duration-150"
-                  >
-                    <MessageCircle class="w-4 h-4" aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </a>
+                  {
+                    waHref && (
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-gutter-xs px-4 py-2.5 border border-white/35 text-on-charcoal rounded-sm text-label-md uppercase tracking-wider hover:border-brand-tint hover:text-brand-tint transition-colors duration-150"
+                      >
+                        <MessageCircle class="w-4 h-4" aria-hidden="true" />
+                        <span>Enquire on WhatsApp</span>
+                      </a>
+                    )
+                  }
                 </div>
               </div>
             </article>
@@ -148,10 +178,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   </section>
 
   <EnquiryCTA
-    eyebrow="Configuration & Availability"
-    title="Need Help Selecting the Right Cabin?"
-    description="Tell us your passenger count, luggage volume, and terrain—we will recommend the ideal sedan, MPV, or group coach and confirm exact availability on enquiry."
-    subject="Fleet Recommendation Enquiry"
+    eyebrow="Tariffs & Availability"
+    title="Compare AC & Non-AC Per-KM Tariffs"
+    description="Review exact running-kilometre rates, daily driver allowances, and toll/parking conditions before booking your trip."
+    subject="Fleet & Tariff Enquiry"
   />
 </BaseLayout>
 
@@ -167,11 +197,11 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         const isActive = btn.getAttribute('data-fleet-filter') === cat;
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         if (isActive) {
-          btn.classList.add('bg-accent', 'text-on-accent');
-          btn.classList.remove('border', 'border-on-charcoal/25', 'text-on-charcoal/85');
+          btn.classList.add('bg-brand-deep', 'text-white');
+          btn.classList.remove('border-white/25', 'text-on-charcoal/85');
         } else {
-          btn.classList.remove('bg-accent', 'text-on-accent');
-          btn.classList.add('border', 'border-on-charcoal/25', 'text-on-charcoal/85');
+          btn.classList.remove('bg-brand-deep', 'text-white');
+          btn.classList.add('border', 'border-white/25', 'text-on-charcoal/85');
         }
       });
 
@@ -200,7 +230,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 
     const params = new URLSearchParams(window.location.search);
     const initialCat = params.get('category');
-    if (initialCat && ['sedan', 'suv-mpv', 'group'].includes(initialCat)) {
+    if (initialCat && ['compact-family', 'group-van-coach'].includes(initialCat)) {
       applyFilter(initialCat);
     }
   })();

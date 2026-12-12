@@ -1,65 +1,109 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowDown } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { siteImages } from '../../data/images';
+
+const capacities = [
+  { numeral: '04', vehicle: '4 Seater Sedan', rate: 'AC ₹14/km · Non-AC ₹13/km' },
+  { numeral: '09', vehicle: '9 Seater Tavera', rate: 'AC ₹17/km · Non-AC ₹16/km' },
+  { numeral: '14', vehicle: 'Tempo Traveller & Tourister*', rate: 'AC ₹24/km · Non-AC ₹23/km' },
+  { numeral: '21', vehicle: 'High Tech Coach', rate: 'AC ₹30/km · Non-AC ₹26/km' },
+];
 ---
 
 <section class="relative bg-charcoal text-on-charcoal overflow-hidden">
-  <div class="relative min-h-[580px] md:min-h-[680px] lg:min-h-[760px] flex items-end">
+  <div class="relative min-h-[520px] md:min-h-[600px] flex items-end">
     <Image
       src={siteImages.heroGhats.src}
       alt={siteImages.heroGhats.alt}
-      widths={[640, 1024, 1440]}
+      widths={[480, 768, 1200]}
       sizes="100vw"
       format="webp"
+      quality={75}
       loading="eager"
+      decoding="async"
       fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover object-center"
     />
-    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-charcoal/25"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/82 to-charcoal/55"></div>
+    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-charcoal to-transparent"></div>
 
-    <div class="relative z-10 w-full max-w-[1360px] mx-auto px-5 md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
-      <div class="lg:col-span-8 flex flex-col gap-gutter-lg animate-hero-in">
+    <div class="relative z-10 w-full max-w-[1360px] mx-auto px-5 md:px-page-margin py-12 md:py-18 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <span class="w-10 h-px bg-accent" aria-hidden="true"></span>
-          <span class="text-label-md uppercase text-light-secondary-container">
-            Chauffeur-Driven Mobility &amp; Curated Road Travel
+          <span class="w-10 h-0.5 bg-brand" aria-hidden="true"></span>
+          <span class="text-label-md uppercase text-brand-tint">
+            MD HOLIDAYS · TOURS AND TRAVELS
           </span>
         </div>
 
         <h1 class="text-display-xl text-on-charcoal text-balance">
-          The Journey Is Yours. The Road Is Ours.
+          Comfortable Vehicles for Every Journey.
         </h1>
 
         <p class="text-body-lg text-on-charcoal/90 max-w-prose text-pretty">
-          Private sedans, Toyota Innova Crysta tourers, SUVs, Tempo Travellers, and tourist coaches guided by attentive chauffeurs across South India’s hill passes, backwaters, and heritage circuits.
+          Book 4 Seater Sedans, 9 Seater Taveras, 14 Seater Tempo Travellers, Mahindra Touristers, and 21 Seater High Tech Coaches. Clear AC and Non-AC per-km rates for outstation trips, family holidays, pilgrimage tours, airport pickups, and custom tour packages.
         </p>
 
-        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
-          <a
-            href="#journey-discovery"
-            class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-accent text-on-accent rounded-sm uppercase tracking-widest hover:bg-light-secondary-container transition-colors duration-150"
-          >
-            <span class="text-label-lg">Explore Journeys</span>
-          </a>
+        <div class="flex flex-wrap items-center gap-3 pt-gutter-xs">
           <a
             href="/fleet"
-            class="inline-flex items-center justify-center px-gutter-xl py-gutter-md border border-on-charcoal/60 text-on-charcoal rounded-sm uppercase tracking-widest hover:bg-on-charcoal hover:text-charcoal transition-colors duration-150"
+            class="inline-flex items-center gap-2 px-5 py-3 bg-brand-deep text-white rounded-sm uppercase tracking-widest hover:bg-brand-dark border border-brand/60 transition-colors duration-150"
           >
-            <span class="text-label-lg">Explore Our Fleet</span>
+            <span class="text-label-lg">View Vehicles</span>
+            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          </a>
+          <a
+            href="/tariff"
+            class="inline-flex items-center justify-center px-5 py-3 border border-white/60 text-on-charcoal rounded-sm uppercase tracking-widest hover:bg-white hover:text-charcoal transition-colors duration-150"
+          >
+            <span class="text-label-lg">Check Tariff</span>
+          </a>
+          <a
+            href="/packages"
+            class="inline-flex items-center gap-1.5 px-3 py-3 text-brand-tint hover:text-white transition-colors duration-150"
+          >
+            <span class="text-label-lg uppercase underline underline-offset-4">Explore Packages</span>
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-4 flex lg:justify-end items-end">
-        <a
-          href="#journey-discovery"
-          class="inline-flex items-center gap-gutter-sm text-on-charcoal/85 hover:text-accent transition-colors duration-150"
-        >
-          <span class="text-label-md uppercase">Scroll to Discover</span>
-          <ArrowDown class="w-4 h-4" aria-hidden="true" />
-        </a>
-      </div>
+      <aside
+        aria-label="Available Passenger Capacities"
+        class="lg:col-span-5 bg-charcoal-soft/95 border border-white/15 rounded-sm p-gutter-lg"
+      >
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+          <span class="text-label-md uppercase text-brand-tint">Available Seating Capacities</span>
+          <a href="/tariff" class="text-label-sm uppercase text-white/85 hover:text-brand-tint">
+            Check Tariff &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          {
+            capacities.map((item) => (
+              <a
+                href="/fleet"
+                class="p-3 rounded-sm border border-white/10 bg-charcoal/75 hover:border-brand transition-colors"
+              >
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-display text-3xl leading-none text-brand-tint tabular-nums">
+                    {item.numeral}
+                  </span>
+                  <span class="text-[10px] font-label font-bold uppercase tracking-widest text-white/95">
+                    PASSENGERS
+                  </span>
+                </div>
+                <p class="text-body-sm font-semibold text-white mt-1.5">{item.vehicle}</p>
+                <p class="text-[11px] font-mono text-white/80 mt-0.5 tabular-nums">{item.rate}</p>
+              </a>
+            ))
+          }
+        </div>
+        <p class="text-[11px] text-white/75 mt-3">
+          *17-Seater Mahindra Tourister rate also shown on <a href="/tariff" class="text-brand-tint underline">Tariff</a> pending confirmation.
+        </p>
+      </aside>
     </div>
   </div>
 </section>

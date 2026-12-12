@@ -1,29 +1,34 @@
 ---
+import { Phone, Mail, MessageCircle, MapPin, ArrowUpRight } from '@lucide/astro';
 import { footerExploreLinks, footerServiceLinks } from '../../data/navigation';
 import { siteConfig } from '../../data/site';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import BrandLogo from '../shared/BrandLogo.astro';
 
 const whatsappHref = buildWhatsAppUrl({
   subject: 'General Travel Enquiry',
 });
 ---
 
-<footer class="bg-charcoal text-on-charcoal border-t border-on-charcoal/15">
+<footer class="bg-charcoal text-on-charcoal border-t border-white/15">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin py-gutter-xl md:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
-    <div class="flex flex-col gap-gutter-sm">
-      <a href="/" class="text-headline-sm uppercase tracking-wide text-on-charcoal hover:text-accent transition-colors duration-150 w-fit">
-        {siteConfig.brandName}
+    <div class="flex flex-col gap-gutter-md">
+      <a href="/" class="w-fit focus-visible:outline-brand">
+        <BrandLogo surface="dark" size="md" />
       </a>
-      <p class="text-body-sm text-on-charcoal/75 text-pretty">
+      <p class="text-body-sm text-on-charcoal/80 text-pretty">
         {siteConfig.brandTagline}
       </p>
     </div>
 
     <div class="flex flex-col gap-gutter-xs">
-      <span class="text-label-md uppercase text-accent mb-gutter-xs">Explore</span>
+      <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Explore</span>
       {
         footerExploreLinks.map((link) => (
-          <a href={link.href} class="text-body-sm text-on-charcoal/80 hover:text-accent transition-colors duration-150 w-fit py-0.5">
+          <a
+            href={link.href}
+            class="text-body-sm text-on-charcoal/80 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+          >
             {link.label}
           </a>
         ))
@@ -31,10 +36,13 @@ const whatsappHref = buildWhatsAppUrl({
     </div>
 
     <div class="flex flex-col gap-gutter-xs">
-      <span class="text-label-md uppercase text-accent mb-gutter-xs">Services</span>
+      <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Services &amp; Info</span>
       {
         footerServiceLinks.map((link) => (
-          <a href={link.href} class="text-body-sm text-on-charcoal/80 hover:text-accent transition-colors duration-150 w-fit py-0.5">
+          <a
+            href={link.href}
+            class="text-body-sm text-on-charcoal/80 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+          >
             {link.label}
           </a>
         ))
@@ -42,37 +50,89 @@ const whatsappHref = buildWhatsAppUrl({
     </div>
 
     <div class="flex flex-col gap-gutter-xs">
-      <span class="text-label-md uppercase text-accent mb-gutter-xs">Travel Desk</span>
-      <a
-        href={`tel:${siteConfig.phoneHref}`}
-        class="text-body-sm text-on-charcoal/85 hover:text-accent tabular-nums transition-colors duration-150 w-fit py-0.5"
-      >
-        {siteConfig.phoneDisplay}
-      </a>
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-body-sm text-on-charcoal/85 hover:text-accent transition-colors duration-150 w-fit py-0.5"
-      >
-        WhatsApp Enquiry Desk
-      </a>
-      <a
-        href={`mailto:${siteConfig.email}`}
-        class="text-body-sm text-on-charcoal/85 hover:text-accent transition-colors duration-150 w-fit py-0.5 break-all"
-      >
-        {siteConfig.email}
-      </a>
-      <span class="text-body-sm text-on-charcoal/65 pt-1">
-        {siteConfig.address}
-      </span>
+      <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Enquiry Desk</span>
+
+      {
+        siteConfig.phoneDisplay && siteConfig.phoneHref ? (
+          <a
+            href={`tel:${siteConfig.phoneHref}`}
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint tabular-nums transition-colors duration-150 w-fit py-0.5"
+          >
+            <Phone class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
+            <span>{siteConfig.phoneDisplay}</span>
+          </a>
+        ) : (
+          <span class="text-body-sm text-on-charcoal/70 py-0.5">
+            Phone: Pending business confirmation
+          </span>
+        )
+      }
+
+      {
+        whatsappHref ? (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+          >
+            <MessageCircle class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
+            <span>WhatsApp Enquiry Desk</span>
+          </a>
+        ) : (
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-1.5 text-body-sm text-brand-tint hover:underline w-fit py-0.5"
+          >
+            <MessageCircle class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Online Enquiry Form</span>
+          </a>
+        )
+      }
+
+      {
+        siteConfig.email && (
+          <a
+            href={`mailto:${siteConfig.email}`}
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5 break-all"
+          >
+            <Mail class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
+            <span>{siteConfig.email}</span>
+          </a>
+        )
+      }
+
+      <div class="flex items-start gap-2 text-body-sm text-on-charcoal/75 pt-1">
+        <MapPin class="w-3.5 h-3.5 text-brand-tint shrink-0 mt-1" aria-hidden="true" />
+        <span>
+          {siteConfig.location.address ?? 'Location & address pending business confirmation'}
+        </span>
+      </div>
+
+      {
+        siteConfig.location.googleMapsUrl && (
+          <a
+            href={siteConfig.location.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-label-sm uppercase text-brand-tint hover:underline pt-1 w-fit"
+          >
+            <span>Open Google Maps</span>
+            <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        )
+      }
     </div>
   </div>
 
-  <div class="border-t border-on-charcoal/10 py-gutter-md">
-    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-charcoal/65">
-      <span class="text-body-sm">© {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.</span>
-      <span class="text-label-sm uppercase">{siteConfig.serviceRegionsLabel}</span>
+  <div class="border-t border-white/10 py-gutter-md">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-charcoal/70">
+      <span class="text-body-sm">
+        &copy; {new Date().getFullYear()} {siteConfig.brandName} — {siteConfig.brandDescription}.
+      </span>
+      <span class="text-label-sm uppercase text-brand-tint">
+        04 · 09 · 14 · 21 PASSENGER VEHICLES
+      </span>
     </div>
   </div>
 </footer>
