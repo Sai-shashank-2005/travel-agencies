@@ -1,32 +1,51 @@
 # MD HOLIDAYS — Tours and Travels Website
 
-Official static marketing website for **MD HOLIDAYS — TOURS AND TRAVELS**, built with **Astro**, **Strict TypeScript**, **Tailwind CSS v4**, and **Lucide Icons**.
+Static website for **MD HOLIDAYS — TOURS AND TRAVELS**, built with **Astro**, **Strict TypeScript**, **Tailwind CSS v4**, and **Lucide Icons**.
 
 ## Overview
 
-- **10 Complete Pages**:
+- **9 Focused Pages** (unverified destination itineraries removed):
   - Home (`/`)
   - About Us (`/about`)
-  - Our Fleet (`/fleet`)
-  - Transparent Travel Tariffs (`/tariff`)
-  - Tour Packages (`/packages`)
-  - Destinations (`/destinations`)
+  - Vehicles (`/fleet`)
+  - Tariff (`/tariff`)
   - Services (`/services`)
+  - Tour Packages (`/packages`)
   - Gallery (`/gallery`)
   - Contact (`/contact`)
-  - Location — Find Us (`/location`)
-- **Official Brand Asset**: Uses the supplied MD HOLIDAYS pink logo (`src/assets/brand/md-holidays-logo.jpg`, `#dc3e78`) across header, mobile navigation, and footer while preserving its 1:1 aspect ratio.
-- **Official Fleet (04–21 Passengers)**:
+  - Location (`/location`)
+- **Official Brand Identity**: Preserves the MD HOLIDAYS pink logo (`src/assets/brand/md-holidays-logo.jpg`, `#dc3e78`) and pink/charcoal palette with clean `Plus Jakarta Sans` typography.
+- **Official Vehicles (04–21 Passengers)**:
   - `4 Seater Sedan` (`04 PASSENGERS`)
   - `9 Seater Tavera` (`09 PASSENGERS`)
   - `14 Seater Tempo Traveller` (`14 PASSENGERS`)
-  - `14 Seater Mahindra Tourister` (`14 PASSENGERS` — flagged for confirmation against the 17-seater tariff row)
+  - `14 Seater Mahindra Tourister` (`14 PASSENGERS` — kept separate from the 17-seater tariff row pending client confirmation)
   - `21 Seater High Tech Coach` (`21 PASSENGERS`)
-- **Centralized Tariff Data (`src/data/tariffs.ts`)**:
-  - Exact AC and Non-AC per-km rates and daily driver allowances, plus explicit customer notice: *"Important: Toll charges and parking fees are payable by the customer."*
-- **Static Enquiry & WhatsApp Workflow**: Validates all 9 customer fields client-side (`src/utils/validation.ts`) and generates encoded WhatsApp (`wa.me`) and optional `mailto:` handoff messages (`src/utils/whatsapp.ts`) without requiring a backend database.
+- **Vehicle Tariff Table (`src/data/tariffs.ts`)**:
+  - `4 Seater`: AC ₹14/km · Non-AC ₹13/km · Driver allowance ₹500/day
+  - `9 Seater`: AC ₹17/km · Non-AC ₹16/km · Driver allowance ₹500/day
+  - `14 Seater`: AC ₹24/km · Non-AC ₹23/km · Driver allowance ₹600/day
+  - `17 Seater`: AC ₹23/km · Non-AC ₹22/km · Driver allowance ₹700/day *(confirmation pending)*
+  - `21 Seater`: AC ₹30/km · Non-AC ₹26/km · Driver allowance ₹700/day
+  - Includes clear notice: *"Toll charges and parking fees are payable by the customer."*
+- **Services & Tour Packages**: Covers outstation trips, family trips, group travel, pilgrimage tours, airport transportation, and customized tour packages.
+- **Static Enquiry & WhatsApp Workflow**: Validates customer fields client-side (`src/utils/validation.ts`) and prepares structured WhatsApp (`wa.me`), `mailto:`, or copyable enquiry messages (`src/utils/whatsapp.ts`) without requiring a backend database.
 
-> Note: Historical reference files (`stitch_aura_chauffeur_travel_atelier/`, `aaroha_journeys_design_system.md`) remain in the repository strictly as reference and are excluded from production pages and `tsconfig.json`.
+## Image Sources & Licensing
+
+All AI-generated placeholder vehicle/destination graphics were replaced with verified photographs from **Wikimedia Commons** (stored in `src/assets/images/` and tracked in `src/data/images.ts`). Vehicle photos are representative category images rather than photos of the exact company-owned vehicles.
+
+| Asset | Subject | Source (Wikimedia Commons) | Author | License |
+| --- | --- | --- | --- | --- |
+| `vehicle-4-sedan.jpg` | 4 Seater Sedan (Maruti Suzuki Dzire) | `File:Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG` | Biswarup Ganguly | CC BY 3.0 |
+| `vehicle-9-tavera.jpg` | 9 Seater Chevrolet Tavera | `File:Chevrolet_Tavera_(depan),_Denpasar.jpg` | Sabung.hamster | CC BY-SA 4.0 |
+| `vehicle-14-tempo.jpg` | 14 Seater Force Tempo Traveller | `File:Force_Traveller,_Leh-Manali_Highway.jpg` | Yann Forget | CC BY-SA 3.0 |
+| `vehicle-14-tourister.jpg` | Mahindra Tourister Minibus | `File:Mahindra_Tourister,_Pune.jpg` | shankar s. | CC BY 2.0 |
+| `vehicle-21-coach.jpg` | 21 Seater Tourist Mini Coach | `File:20230606_Tashkent153.jpg` | Jean Housen | CC BY-SA 4.0 |
+| `hero-outstation-road.jpg` | Outstation Hill Highway | `File:Road_to_home-_uttarakhand.jpg` | Panwar Namrata | CC BY-SA 4.0 |
+| `travel-mountain-journey.jpg` | Mountain Road Travel | `File:BeforeRain.jpg` | Jayanta Pal | CC BY-SA 4.0 |
+| `travel-airport-pickup.jpg` | Airport Pickup & Taxi Stand | `File:BIAL-terminal-from-Taxi-Stand.jpg` | Rsrikanth05 | CC BY-SA 3.0 |
+| `travel-pilgrimage.jpg` | Pilgrimage Temple Courtyard | `File:Brihadeeswarar_Temple,_Thanjavur.jpg` | Wikimedia Commons contributor | CC BY-SA |
 
 ## Technology Stack
 
@@ -34,8 +53,7 @@ Official static marketing website for **MD HOLIDAYS — TOURS AND TRAVELS**, bui
 - **Language**: TypeScript (`astro/tsconfigs/strict`)
 - **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) + CSS design tokens (`src/styles/tokens.css`, `src/styles/global.css`)
 - **Icons**: Lucide (`@lucide/astro`)
-- **Image Optimization**: Astro Assets (`astro:assets`) + `sharp` (automated WebP responsive `srcset`)
-- **SEO**: `@astrojs/sitemap`, canonical URLs, Open Graph metadata, JSON-LD `TravelAgency` schema, and `public/robots.txt`
+- **Image Optimization**: Astro Assets (`astro:assets`) + `sharp` (WebP responsive `srcset`)
 
 ## Getting Started
 
@@ -49,25 +67,17 @@ npm run preview  # Preview production build
 
 ## Business & Environment Configuration
 
-All unverified contact and location details default cleanly to unconfirmed (`null`) in `src/data/site.ts` and can be populated via `.env` (see `.env.example`) without fabricating placeholders:
+Contact and location details can be configured via `.env` (see `.env.example`):
 
-- `SITE_URL`: Verified canonical production URL (e.g. `https://mdholidays.example`)
-- `PUBLIC_CONTACT_PHONE`: Verified display telephone number
-- `PUBLIC_CONTACT_PHONE_HREF`: Digits/E.164 value for `tel:` links
+- `SITE_URL`: Canonical production URL
+- `PUBLIC_CONTACT_PHONE` / `PUBLIC_CONTACT_PHONE_HREF`: Verified telephone display & `tel:` value
 - `PUBLIC_WHATSAPP_NUMBER`: International digits without `+` for `wa.me` links (e.g. `9198XXXXXXXX`)
 - `PUBLIC_CONTACT_EMAIL`: Verified enquiry email address
-- `PUBLIC_OPENING_HOURS`: Verified business hours (omitted when unset)
-- `PUBLIC_OFFICE_ADDRESS`: Verified street address for `"Find Us"` (`/location`, `/contact`, Footer)
-- `PUBLIC_GOOGLE_MAPS_URL`: Verified Google Maps listing URL for `"Open Google Maps"` and `"Get Directions"`
-- `PUBLIC_GOOGLE_MAPS_EMBED_URL`: Verified Google Maps `<iframe>` embed URL
+- `PUBLIC_OPENING_HOURS`: Verified business hours
+- `PUBLIC_OFFICE_ADDRESS` / `PUBLIC_GOOGLE_MAPS_URL` / `PUBLIC_GOOGLE_MAPS_EMBED_URL`: Verified office address and Google Maps links
 
-## Important Business Data Verification Pending
+## Pending Client Confirmations
 
-1. **14-Seater vs 17-Seater Mahindra Tourister Discrepancy**: Fleet notes list **14 Seater Mahindra Tourister**, while tariff notes list **17 Seater Mahindra Tourister** (`₹23` AC / `₹22` Non-AC / `₹700` driver allowance). Both are preserved transparently on `/fleet` and `/tariff` pending confirmation.
-2. **Google Maps Listing & Street Address**: Configure `PUBLIC_OFFICE_ADDRESS`, `PUBLIC_GOOGLE_MAPS_URL`, and `PUBLIC_GOOGLE_MAPS_EMBED_URL` once the exact MD HOLIDAYS listing is confirmed.
-3. **Contact Channels**: Configure `PUBLIC_CONTACT_PHONE`, `PUBLIC_WHATSAPP_NUMBER`, and `PUBLIC_CONTACT_EMAIL`.
-
-## Deployment (Vercel Static)
-
-1. Connect the repository to Vercel (`Framework Preset: Astro`, `Build Command: npm run build`, `Output Directory: dist`).
-2. Configure `SITE_URL` and verified `PUBLIC_*` environment variables in Vercel Project Settings.
+1. **14-Seater vs 17-Seater Mahindra Tourister**: Vehicle details list **14 Seater Mahindra Tourister**, while tariff notes list **17 Seater Mahindra Tourister** (AC ₹23/km, Non-AC ₹22/km, ₹700 driver allowance). Both are kept separate until confirmed.
+2. **Contact Channels & Office Location**: Configure `PUBLIC_CONTACT_PHONE`, `PUBLIC_WHATSAPP_NUMBER`, `PUBLIC_CONTACT_EMAIL`, `PUBLIC_OFFICE_ADDRESS`, and Google Maps URLs in `.env`.
+3. **Actual Fleet Photography**: Replace representative vehicle-category photos with photographs of the business's actual vehicles when available.
