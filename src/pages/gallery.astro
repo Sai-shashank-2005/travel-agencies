@@ -8,20 +8,20 @@ import { galleryFilters, galleryItems } from '../data/gallery';
 
 <BaseLayout
   title="Gallery"
-  description="Travel gallery for MD HOLIDAYS — Tours and Travels: vehicle fleet, scenic outstation highways, hill stations, backwaters, and pilgrimage routes."
+  description="Photo gallery for MD HOLIDAYS — Tours and Travels showing representative vehicle categories and travel services."
 >
-  <section class="py-16 md:py-section bg-white border-b border-light-outline-variant">
+  <section class="py-14 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
-        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
-          <span class="text-label-md uppercase text-brand-deep">Travel Gallery</span>
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-brand-deep">Gallery</span>
           <h1 class="text-display-xl text-charcoal text-balance">
-            Our Fleet &amp; Road Destinations
+            Vehicles &amp; Travel Services
           </h1>
         </div>
         <div class="lg:col-span-4">
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            Browse photos of our vehicles and popular destinations, and click any image to view it full size.
+            Representative photographs of our vehicle categories and travel services. Click any photo to view it larger.
           </p>
         </div>
       </div>
@@ -49,38 +49,32 @@ import { galleryFilters, galleryItems } from '../data/gallery';
     </div>
   </section>
 
-  <section class="py-16 md:py-section bg-light-surface">
-    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+  <section class="py-14 md:py-section bg-light-surface">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
       {
         galleryItems.map((item, idx) => (
           <figure
             data-gal-cat={item.category}
-            class:list={['gal-item flex flex-col gap-gutter-xs', item.colSpanClass]}
+            class="gal-item flex flex-col gap-2 bg-white border border-light-outline-variant rounded-sm overflow-hidden p-3"
           >
             <button
               type="button"
               data-lightbox-index={idx}
               data-caption={item.caption}
-              data-location={item.locationLabel}
-              aria-label={`Open full view: ${item.locationLabel}`}
-              class:list={[
-                'gal-trigger group relative w-full overflow-hidden rounded-sm bg-brand-soft text-left cursor-pointer focus-visible:outline-brand-deep',
-                item.aspectClass,
-              ]}
+              data-location={item.label}
+              aria-label={`Open full view: ${item.label}`}
+              class="gal-trigger group relative w-full aspect-[4/3] overflow-hidden rounded-sm bg-brand-soft text-left cursor-pointer focus-visible:outline-brand-deep"
             >
               <Image
                 src={item.image.src}
                 alt={item.image.alt}
-                widths={[480, 768]}
-                sizes="(min-width: 768px) 50vw, 100vw"
+                widths={[400, 640]}
+                sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
                 format="webp"
-                quality={76}
-                loading={idx < 2 ? 'eager' : 'lazy'}
+                quality={78}
+                loading={idx < 3 ? 'eager' : 'lazy'}
                 decoding="async"
-                class:list={[
-                  'w-full h-full object-cover group-hover:scale-105 transition-transform duration-450 ease-out',
-                  item.id === 'pickup-service' ? 'object-top' : 'object-center',
-                ]}
+                class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
               />
               <span
                 aria-hidden="true"
@@ -89,8 +83,9 @@ import { galleryFilters, galleryItems } from '../data/gallery';
                 <Maximize2 class="w-4 h-4" />
               </span>
             </button>
-            <figcaption class="text-label-sm text-brand-deep uppercase pt-1">
-              {item.locationLabel}
+            <figcaption class="px-1 pt-1 pb-1">
+              <span class="block text-label-sm text-brand-deep uppercase">{item.label}</span>
+              <span class="block text-body-sm text-light-on-surface-variant mt-0.5">{item.caption}</span>
             </figcaption>
           </figure>
         ))
@@ -154,8 +149,8 @@ import { galleryFilters, galleryItems } from '../data/gallery';
 
   <EnquiryCTA
     eyebrow="Book Your Vehicle"
-    title="Plan Your Road Trip With MD HOLIDAYS"
-    description="Select your preferred vehicle class and AC/Non-AC option to start an enquiry."
+    title="Plan Your Trip With MD HOLIDAYS"
+    description="Choose your vehicle and AC/Non-AC preference to send a booking enquiry."
     subject="Gallery Trip Enquiry"
   />
 </BaseLayout>

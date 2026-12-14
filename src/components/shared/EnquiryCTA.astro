@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import { MessageCircle, ArrowRight } from '@lucide/astro';
-import { siteImages } from '../../data/images';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 
 interface Props {
@@ -21,34 +19,25 @@ const {
 const whatsappHref = buildWhatsAppUrl({ subject });
 ---
 
-<section class="relative bg-charcoal text-on-charcoal overflow-hidden">
-  <Image
-    src={siteImages.heroGhats.src}
-    alt={siteImages.heroGhats.alt}
-    widths={[640, 1024, 1280]}
-    sizes="100vw"
-    format="webp"
-    quality={75}
-    loading="lazy"
-    decoding="async"
-    class="absolute inset-0 w-full h-full object-cover object-[50%_60%]"
-  />
-  <div class="absolute inset-0 bg-charcoal/85"></div>
-  <div class="relative z-10 max-w-[1360px] mx-auto px-5 md:px-page-margin py-16 md:py-section flex flex-col items-start gap-gutter-lg">
-    <span class="text-label-md uppercase text-brand-tint">{eyebrow}</span>
-    <h2 class="text-display-lg text-on-charcoal max-w-2xl text-balance">{title}</h2>
-    <p class="text-body-lg text-on-charcoal/90 max-w-xl text-pretty">{description}</p>
-    <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+<section class="bg-charcoal text-on-charcoal border-t border-brand/40">
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin py-14 md:py-section flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-sm max-w-2xl">
+      <span class="text-label-md uppercase text-brand-tint">{eyebrow}</span>
+      <h2 class="text-display-lg text-on-charcoal text-balance">{title}</h2>
+      <p class="text-body-lg text-on-charcoal/85 text-pretty">{description}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
       <a
         href="/contact"
-        class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md bg-brand-deep text-white rounded-sm uppercase tracking-widest hover:bg-brand-dark border border-brand/50 transition-colors duration-150"
+        class="inline-flex items-center gap-gutter-sm px-6 py-3 bg-brand-deep text-white rounded-sm uppercase tracking-wider hover:bg-brand-dark border border-brand/50 transition-colors duration-150"
       >
         <span class="text-label-lg">Contact Us</span>
         <ArrowRight class="w-4 h-4" aria-hidden="true" />
       </a>
       <a
         href="/tariff"
-        class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md border border-white/55 text-on-charcoal rounded-sm uppercase tracking-widest hover:bg-white hover:text-charcoal transition-colors duration-150"
+        class="inline-flex items-center justify-center px-6 py-3 border border-white/45 text-on-charcoal rounded-sm uppercase tracking-wider hover:bg-white hover:text-charcoal transition-colors duration-150"
       >
         <span class="text-label-lg">Check Tariff</span>
       </a>
@@ -58,7 +47,7 @@ const whatsappHref = buildWhatsAppUrl({ subject });
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-gutter-sm px-gutter-xl py-gutter-md border border-brand-tint text-brand-tint rounded-sm uppercase tracking-widest hover:bg-brand-tint hover:text-charcoal transition-colors duration-150"
+            class="inline-flex items-center gap-gutter-sm px-6 py-3 border border-brand-tint text-brand-tint rounded-sm uppercase tracking-wider hover:bg-brand-tint hover:text-charcoal transition-colors duration-150"
           >
             <MessageCircle class="w-4 h-4" aria-hidden="true" />
             <span class="text-label-lg">Enquire on WhatsApp</span>

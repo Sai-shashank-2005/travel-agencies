@@ -82,19 +82,19 @@ const structuredData: Record<string, unknown> = {
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={new URL(ogImage, siteOrigin).toString()} />}
 
-    <!-- Non-blocking Google Fonts (Bodoni Moda, Raleway, Source Code Pro) -->
+    <!-- Single, clean Google Font family for fast loading and readability -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       media="print"
       onload="this.setAttribute('media', 'all')"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Raleway:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       />
     </noscript>
 

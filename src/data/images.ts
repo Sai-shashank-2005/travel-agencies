@@ -1,100 +1,89 @@
 import type { ImageMetadata } from 'astro';
 
-import heroGhats from '../assets/images/hero-ghats.jpg';
-import expChauffeurService from '../assets/images/exp-chauffeur-service.jpg';
-import fleetInnovaCrysta from '../assets/images/fleet-innova-crysta.jpg';
-import fleetSedan from '../assets/images/fleet-sedan.jpg';
-import fleetPremiumSedan from '../assets/images/fleet-premium-sedan.jpg';
-import fleetSuv from '../assets/images/fleet-suv.jpg';
-import fleetTempoTraveller from '../assets/images/fleet-tempo-traveller.jpg';
-import fleetMinibus from '../assets/images/fleet-minibus.jpg';
-import fleetTouristCoach from '../assets/images/fleet-tourist-coach.jpg';
-import destKeralaBackwaters from '../assets/images/dest-kerala-backwaters.jpg';
-import destMunnar from '../assets/images/dest-munnar.jpg';
-import destOoty from '../assets/images/dest-ooty.jpg';
-import destCoonoor from '../assets/images/dest-coonoor.jpg';
-import destKodaikanal from '../assets/images/dest-kodaikanal.jpg';
-import destRameswaram from '../assets/images/dest-rameswaram.jpg';
-import destThanjavur from '../assets/images/dest-thanjavur.jpg';
-import destCoorg from '../assets/images/dest-coorg.jpg';
-import destMysore from '../assets/images/dest-mysore.jpg';
+import vehicle4Sedan from '../assets/images/vehicle-4-sedan.jpg';
+import vehicle9Tavera from '../assets/images/vehicle-9-tavera.jpg';
+import vehicle14Tempo from '../assets/images/vehicle-14-tempo.jpg';
+import vehicle14Tourister from '../assets/images/vehicle-14-tourister.jpg';
+import vehicle21Coach from '../assets/images/vehicle-21-coach.jpg';
+import heroOutstationRoad from '../assets/images/hero-outstation-road.jpg';
+import travelMountainJourney from '../assets/images/travel-mountain-journey.jpg';
+import travelAirportPickup from '../assets/images/travel-airport-pickup.jpg';
+import travelPilgrimage from '../assets/images/travel-pilgrimage.jpg';
 
 export interface ImageAsset {
-  src: ImageMetadata;
-  alt: string;
+  readonly src: ImageMetadata;
+  readonly alt: string;
+  readonly source: string;
+  readonly license: string;
+  readonly author: string;
 }
 
+/**
+ * Verified, genuine photographs sourced from Wikimedia Commons.
+ * Vehicle images are representative category photographs for each vehicle type.
+ */
 export const siteImages = {
-  heroGhats: {
-    src: heroGhats,
-    alt: 'Passenger tour vehicle ascending a scenic mountain highway at golden hour for MD Holidays outstation travel',
-  },
-  chauffeurService: {
-    src: expChauffeurService,
-    alt: 'Driver welcoming passengers beside a parked sedan under a sunlit portico for MD Holidays',
+  heroOutstation: {
+    src: heroOutstationRoad,
+    alt: 'Scenic tree-lined hill highway at sunset for outstation road trips',
+    source: 'Wikimedia Commons — File:Road_to_home-_uttarakhand.jpg',
+    license: 'CC BY-SA 4.0',
+    author: 'Panwar Namrata',
   },
   sedan: {
-    src: fleetSedan,
-    alt: 'White 4 Seater Sedan parked in a sunlit courtyard for private and airport travel',
+    src: vehicle4Sedan,
+    alt: 'Representative 4 Seater Sedan (Maruti Suzuki Dzire)',
+    source: 'Wikimedia Commons — File:Maruti_Suzuki_Dzire_VXi_VVT_-_Subcompact_Car_-_Kolkata_2018-01-17_7574.JPG',
+    license: 'CC BY 3.0',
+    author: 'Biswarup Ganguly',
   },
   tavera: {
-    src: fleetSuv,
-    alt: 'Spacious 9 Seater family and group MUV parked along a scenic hill viewpoint',
+    src: vehicle9Tavera,
+    alt: 'Representative 9 Seater Chevrolet Tavera multi-utility vehicle',
+    source: 'Wikimedia Commons — File:Chevrolet_Tavera_(depan),_Denpasar.jpg',
+    license: 'CC BY-SA 4.0',
+    author: 'Sabung.hamster',
   },
   tempoTraveller: {
-    src: fleetTempoTraveller,
-    alt: '14 Seater Tempo Traveller parked on a palm-lined driveway for group and family tours',
+    src: vehicle14Tempo,
+    alt: 'Representative 14 Seater Force Tempo Traveller on a mountain route',
+    source: 'Wikimedia Commons — File:Force_Traveller,_Leh-Manali_Highway.jpg',
+    license: 'CC BY-SA 3.0',
+    author: 'Yann Forget',
   },
   mahindraTourister: {
-    src: fleetMinibus,
-    alt: 'Mahindra Tourister group minibus travelling along a palm-lined highway at dusk',
+    src: vehicle14Tourister,
+    alt: 'Representative Mahindra Tourister passenger minibus',
+    source: 'Wikimedia Commons — File:Mahindra_Tourister,_Pune.jpg',
+    license: 'CC BY 2.0',
+    author: 'shankar s.',
   },
   highTechCoach: {
-    src: fleetTouristCoach,
-    alt: '21 Seater High Tech Coach crossing a scenic coastal bridge for group tour charters',
+    src: vehicle21Coach,
+    alt: 'Representative 21 Seater tourist mini coach for group travel',
+    source: 'Wikimedia Commons — File:20230606_Tashkent153.jpg',
+    license: 'CC BY-SA 4.0',
+    author: 'Jean Housen',
   },
-  airportSedan: {
-    src: fleetPremiumSedan,
-    alt: 'Sedan arriving under a stone hotel portico for airport pickup and drop service',
+  mountainJourney: {
+    src: travelMountainJourney,
+    alt: 'Winding mountain road above valley clouds for family and group trips',
+    source: 'Wikimedia Commons — File:BeforeRain.jpg',
+    license: 'CC BY-SA 4.0',
+    author: 'Jayanta Pal',
   },
-  outstationTourer: {
-    src: fleetInnovaCrysta,
-    alt: 'Touring passenger vehicle along a tree-lined estate avenue for outstation family trips',
+  airportPickup: {
+    src: travelAirportPickup,
+    alt: 'Airport terminal pickup and taxi lane for airport transfers',
+    source: 'Wikimedia Commons — File:BIAL-terminal-from-Taxi-Stand.jpg',
+    license: 'CC BY-SA 3.0',
+    author: 'Rsrikanth05',
   },
-  keralaBackwaters: {
-    src: destKeralaBackwaters,
-    alt: 'Traditional wooden houseboat gliding across calm Kerala backwaters at sunrise',
-  },
-  munnar: {
-    src: destMunnar,
-    alt: 'Terraced tea plantations in Munnar enveloped in morning valley mist',
-  },
-  ooty: {
-    src: destOoty,
-    alt: 'Rolling Nilgiri hills and winding hillside roads near Ooty',
-  },
-  coonoor: {
-    src: destCoonoor,
-    alt: 'Green tea estates on the hillside slopes near Coonoor in the Nilgiris',
-  },
-  kodaikanal: {
-    src: destKodaikanal,
-    alt: 'Misty forest valleys and Palani hills around Kodaikanal',
-  },
-  rameswaram: {
-    src: destRameswaram,
-    alt: 'Carved sandstone pillared temple corridor in Rameswaram',
-  },
-  thanjavur: {
-    src: destThanjavur,
-    alt: 'Sandstone temple gopuram and courtyard in Thanjavur',
-  },
-  coorg: {
-    src: destCoorg,
-    alt: 'Coffee slopes and mist-wrapped valley terraces in Coorg',
-  },
-  mysore: {
-    src: destMysore,
-    alt: 'Illuminated palace domes along a tree-lined avenue in Mysore at dusk',
+  pilgrimage: {
+    src: travelPilgrimage,
+    alt: 'Traditional Indian temple courtyard for pilgrimage tours',
+    source: 'Wikimedia Commons — File:Brihadeeswarar_Temple,_Thanjavur.jpg',
+    license: 'CC BY-SA',
+    author: 'Wikimedia Commons contributor',
   },
 } satisfies Record<string, ImageAsset>;

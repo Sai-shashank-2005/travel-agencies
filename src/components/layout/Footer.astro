@@ -22,7 +22,7 @@ const whatsappHref = buildWhatsAppUrl({
     </div>
 
     <div class="flex flex-col gap-gutter-xs">
-      <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Explore</span>
+      <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Quick Links</span>
       {
         footerExploreLinks.map((link) => (
           <a
@@ -36,7 +36,7 @@ const whatsappHref = buildWhatsAppUrl({
     </div>
 
     <div class="flex flex-col gap-gutter-xs">
-      <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Services &amp; Info</span>
+      <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">More</span>
       {
         footerServiceLinks.map((link) => (
           <a
@@ -53,7 +53,7 @@ const whatsappHref = buildWhatsAppUrl({
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Enquiry Desk</span>
 
       {
-        siteConfig.phoneDisplay && siteConfig.phoneHref ? (
+        siteConfig.phoneDisplay && siteConfig.phoneHref && (
           <a
             href={`tel:${siteConfig.phoneHref}`}
             class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint tabular-nums transition-colors duration-150 w-fit py-0.5"
@@ -61,10 +61,6 @@ const whatsappHref = buildWhatsAppUrl({
             <Phone class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
             <span>{siteConfig.phoneDisplay}</span>
           </a>
-        ) : (
-          <span class="text-body-sm text-on-charcoal/70 py-0.5">
-            Phone: Pending business confirmation
-          </span>
         )
       }
 
@@ -77,7 +73,7 @@ const whatsappHref = buildWhatsAppUrl({
             class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
           >
             <MessageCircle class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
-            <span>WhatsApp Enquiry Desk</span>
+            <span>WhatsApp Enquiry</span>
           </a>
         ) : (
           <a
@@ -85,7 +81,7 @@ const whatsappHref = buildWhatsAppUrl({
             class="inline-flex items-center gap-1.5 text-body-sm text-brand-tint hover:underline w-fit py-0.5"
           >
             <MessageCircle class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Online Enquiry Form</span>
+            <span>Send Online Enquiry</span>
           </a>
         )
       }
@@ -102,12 +98,22 @@ const whatsappHref = buildWhatsAppUrl({
         )
       }
 
-      <div class="flex items-start gap-2 text-body-sm text-on-charcoal/75 pt-1">
-        <MapPin class="w-3.5 h-3.5 text-brand-tint shrink-0 mt-1" aria-hidden="true" />
-        <span>
-          {siteConfig.location.address ?? 'Location & address pending business confirmation'}
-        </span>
-      </div>
+      {
+        siteConfig.location.address ? (
+          <div class="flex items-start gap-2 text-body-sm text-on-charcoal/75 pt-1">
+            <MapPin class="w-3.5 h-3.5 text-brand-tint shrink-0 mt-1" aria-hidden="true" />
+            <span>{siteConfig.location.address}</span>
+          </div>
+        ) : (
+          <a
+            href="/location"
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/80 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+          >
+            <MapPin class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
+            <span>Office Location &amp; Map</span>
+          </a>
+        )
+      }
 
       {
         siteConfig.location.googleMapsUrl && (
@@ -131,7 +137,7 @@ const whatsappHref = buildWhatsAppUrl({
         &copy; {new Date().getFullYear()} {siteConfig.brandName} — {siteConfig.brandDescription}.
       </span>
       <span class="text-label-sm uppercase text-brand-tint">
-        04 · 09 · 14 · 21 PASSENGER VEHICLES
+        04 · 09 · 14 · 21 Passenger Vehicles
       </span>
     </div>
   </div>

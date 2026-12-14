@@ -29,18 +29,18 @@ const numeralColor =
 
 const numeralClass =
   variant === 'showroom'
-    ? `font-display text-[44px] leading-[46px] md:text-[52px] md:leading-[54px] tracking-tight tabular-nums ${numeralColor}`
-    : `font-display text-[36px] leading-[38px] md:text-[42px] md:leading-[44px] tracking-tight tabular-nums ${numeralColor}`;
+    ? `text-[36px] leading-[40px] md:text-[44px] md:leading-[48px] font-bold tracking-tight tabular-nums ${numeralColor}`
+    : `text-[30px] leading-[34px] md:text-[34px] md:leading-[38px] font-bold tracking-tight tabular-nums ${numeralColor}`;
 ---
 
 <div class:list={['grid grid-cols-2 gap-gutter-md border-y py-gutter-md items-start', borderColor]}>
   <div class:list={['flex flex-col gap-0.5 pr-gutter-sm border-r', borderColor]}>
     <span class={numeralClass}>{passengers.numeral}</span>
-    <span class:list={['text-label-md uppercase tracking-[1.8px]', primaryTextColor]}>
+    <span class:list={['text-label-md uppercase tracking-wider', primaryTextColor]}>
       {passengers.label}
     </span>
     <span class:list={['text-body-sm pt-0.5', mutedColor]}>
-      SEATING CAPACITY · {vehicleClass}
+      {vehicleClass}
     </span>
   </div>
 
@@ -49,13 +49,13 @@ const numeralClass =
       tariff ? (
         <>
           <div class="flex flex-col">
-            <span class:list={['text-label-sm uppercase', mutedColor]}>RATE PER KM</span>
+            <span class:list={['text-label-sm uppercase', mutedColor]}>Rate Per Km</span>
             <span class:list={['text-title-md tabular-nums', primaryTextColor]}>
               AC ₹{tariff.acRatePerKm}/km · Non-AC ₹{tariff.nonAcRatePerKm}/km
             </span>
           </div>
           <div class="flex flex-col pt-0.5">
-            <span class:list={['text-label-sm uppercase', mutedColor]}>DRIVER ALLOWANCE</span>
+            <span class:list={['text-label-sm uppercase', mutedColor]}>Driver Allowance</span>
             <span class:list={['text-body-md font-semibold tabular-nums', primaryTextColor]}>
               ₹{tariff.driverAllowancePerDay}/day
             </span>
@@ -63,7 +63,7 @@ const numeralClass =
         </>
       ) : (
         <div class="flex flex-col">
-          <span class:list={['text-label-sm uppercase', mutedColor]}>VEHICLE CLASS</span>
+          <span class:list={['text-label-sm uppercase', mutedColor]}>Vehicle Type</span>
           <span class:list={['text-title-md', primaryTextColor]}>{vehicleClass}</span>
         </div>
       )

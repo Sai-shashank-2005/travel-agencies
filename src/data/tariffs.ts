@@ -1,11 +1,11 @@
 /**
- * Centralized Official Vehicle Tariff Configuration for MD HOLIDAYS — TOURS AND TRAVELS.
- * All numerical figures are preserved verbatim from supplied running-kilometre rates (INR).
+ * Official Vehicle Tariff Rates for MD HOLIDAYS — TOURS AND TRAVELS.
+ * All figures are preserved exactly as provided by the client.
  *
- * IMPORTANT DATA DISCREPANCY FLAG:
- * - Fleet notes list: "14 Seater Mahindra Tourister"
- * - Tariff notes list: "17 Seater Mahindra Tourister"
- * Both are kept explicitly distinct and flagged for business confirmation rather than silently merged.
+ * Note on Mahindra Tourister:
+ * - Fleet list includes: 14 Seater Mahindra Tourister
+ * - Tariff list includes: 17 Seater Mahindra Tourister
+ * Both entries are kept separate until confirmed by the client.
  */
 
 export interface TariffRow {
@@ -45,25 +45,23 @@ export const tariffData: readonly TariffRow[] = [
     id: '14-seater',
     seatCategoryLabel: '14 Seater',
     capacityNumber: '14',
-    associatedVehicle: '14 Seater Tempo Traveller / 14 Seater Mahindra Tourister*',
+    associatedVehicle: '14 Seater Tempo Traveller / 14 Seater Mahindra Tourister',
     acRatePerKm: 24,
     nonAcRatePerKm: 23,
     driverAllowancePerDay: 600,
     isDiscrepancyPending: false,
-    clarificationNote:
-      '*Applicable to verified 14-seater fleet class; confirm seating variant when booking the Mahindra Tourister.',
   },
   {
     id: '17-seater-pending',
-    seatCategoryLabel: '17 Seater (Confirmation Pending)',
+    seatCategoryLabel: '17 Seater',
     capacityNumber: '17',
-    associatedVehicle: '17 Seater Mahindra Tourister — Specification Pending Confirmation',
+    associatedVehicle: '17 Seater Mahindra Tourister (Subject to confirmation)',
     acRatePerKm: 23,
     nonAcRatePerKm: 22,
     driverAllowancePerDay: 700,
     isDiscrepancyPending: true,
     clarificationNote:
-      'Tariff sheet lists a 17 Seater Mahindra Tourister, whereas fleet details list a 14 Seater Mahindra Tourister. Exact vehicle capacity is confirmed by MD HOLIDAYS upon enquiry.',
+      'Tariff records list a 17 Seater Mahindra Tourister, while the vehicle list shows a 14 Seater Mahindra Tourister. Exact seating is confirmed when booking.',
   },
   {
     id: '21-seater',
@@ -78,15 +76,14 @@ export const tariffData: readonly TariffRow[] = [
 ];
 
 export const tariffConditions = {
-  tollAndParkingNotice: 'Important: Toll charges and parking fees are payable by the customer.',
+  tollAndParkingNotice: 'Toll charges and parking fees are payable by the customer.',
   generalTerms: [
-    'Running kilometre rates are shown in INR per km and differ between AC and Non-AC options.',
-    'Driver allowance is charged separately per day for each vehicle category.',
-    'Toll charges and parking fees are payable directly by the customer.',
-    'Final trip charges depend on the actual journey distance, duration, and confirmed booking terms.',
+    'Per-kilometre rates are listed separately for AC and Non-AC travel.',
+    'Driver allowance is charged per day according to the vehicle selected.',
+    'Toll charges and parking fees are payable by the customer.',
   ],
   discrepancySummary:
-    'Data Verification Note: Our fleet specification lists a 14 Seater Mahindra Tourister, whereas our tariff record includes a 17 Seater Mahindra Tourister. Both rates are shown transparently above and exact seating capacity is confirmed before booking.',
+    'Fleet details list a 14 Seater Mahindra Tourister, while tariff notes list a 17 Seater Mahindra Tourister. Both rates are shown above and exact seating is confirmed upon enquiry.',
 } as const;
 
 export function getTariffById(id: string): TariffRow | undefined {

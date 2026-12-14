@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, MessageCircle, MapPin } from '@lucide/astro';
+import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import { packageFilters, tourPackages } from '../data/packages';
@@ -9,12 +9,12 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 <BaseLayout
   title="Tour Packages"
-  description="Explore MD HOLIDAYS family holidays, pilgrimage circuits, group tours, weekend getaways, and customized tour packages with 4 to 21 passenger vehicles."
+  description="Explore MD HOLIDAYS family tour packages, pilgrimage tour packages, group holiday packages, outstation trips, and customized tour packages."
 >
-  <section class="py-16 md:py-section bg-brand-soft border-b border-brand-border">
+  <section class="py-14 md:py-section bg-brand-soft border-b border-brand-border">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
-        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-deep">Tour Packages</span>
           <h1 class="text-display-xl text-charcoal text-balance">
             Explore Our Tour Packages
@@ -22,7 +22,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         </div>
         <div class="lg:col-span-4">
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            Family holidays, temple visits, weekend hill trips, and group tours with our 4 to 21-passenger vehicles.
+            Family holidays, pilgrimage tours, group outings, and custom trips arranged with our 4 to 21-passenger vehicles.
           </p>
         </div>
       </div>
@@ -50,14 +50,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     </div>
   </section>
 
-  <section class="py-16 md:py-section bg-white">
+  <section class="py-14 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
       {
         tourPackages.map((pkg, idx) => {
           const isDark = Boolean(pkg.featuredDark);
           const waHref = buildWhatsAppUrl({
             subject: `Tour Package Enquiry — ${pkg.title}`,
-            destination: pkg.destination,
             tariffNote: pkg.recommendedFleet,
           });
           return (
@@ -71,17 +70,17 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
               ]}
             >
               <div>
-                <div class="aspect-[16/10] overflow-hidden">
+                <div class="aspect-[4/3] overflow-hidden">
                   <Image
                     src={pkg.image.src}
                     alt={pkg.image.alt}
                     widths={[480, 768]}
                     sizes="(min-width: 1024px) 48vw, 100vw"
                     format="webp"
-                    quality={76}
+                    quality={78}
                     loading={idx < 2 ? 'eager' : 'lazy'}
                     decoding="async"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
+                    class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
                   />
                 </div>
 
@@ -111,16 +110,6 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 
                   <p
                     class:list={[
-                      'text-label-sm uppercase inline-flex items-center gap-gutter-xs',
-                      isDark ? 'text-white/80' : 'text-light-on-surface-variant',
-                    ]}
-                  >
-                    <MapPin class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{pkg.destination}</span>
-                  </p>
-
-                  <p
-                    class:list={[
                       'text-body-md text-pretty',
                       isDark ? 'text-white/85' : 'text-light-on-surface-variant',
                     ]}
@@ -128,33 +117,30 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                     {pkg.description}
                   </p>
 
-                  <div
+                  <ul
                     class:list={[
-                      'border-t pt-gutter-md flex flex-col gap-gutter-xs',
+                      'border-t pt-gutter-md flex flex-col gap-1.5',
                       isDark ? 'border-white/15' : 'border-light-outline-variant',
                     ]}
                   >
-                    <span
-                      class:list={[
-                        'text-label-md uppercase',
-                        isDark ? 'text-brand-tint' : 'text-brand-deep',
-                      ]}
-                    >
-                      Itinerary Overview
-                    </span>
-                    <ul class="flex flex-col gap-1">
-                      {pkg.itineraryOverview.map((step) => (
-                        <li
+                    {pkg.highlights.map((item) => (
+                      <li
+                        class:list={[
+                          'text-body-sm flex items-start gap-2',
+                          isDark ? 'text-white/85' : 'text-light-on-surface-variant',
+                        ]}
+                      >
+                        <Check
                           class:list={[
-                            'text-body-sm',
-                            isDark ? 'text-white/85' : 'text-light-on-surface-variant',
+                            'w-4 h-4 shrink-0 mt-0.5',
+                            isDark ? 'text-brand-tint' : 'text-brand-deep',
                           ]}
-                        >
-                          · {step}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
 
@@ -171,7 +157,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                       isDark ? 'text-brand-tint' : 'text-brand-deep',
                     ]}
                   >
-                    Recommended Fleet · {pkg.recommendedCapacity}
+                    Suggested Vehicles · {pkg.recommendedCapacity}
                   </span>
                   <span class:list={['text-title-md', isDark ? 'text-white' : 'text-charcoal']}>
                     {pkg.recommendedFleet}
@@ -193,18 +179,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                         ]}
                       >
                         <MessageCircle class="w-4 h-4" aria-hidden="true" />
-                        <span>Enquire on WhatsApp</span>
+                        <span>WhatsApp</span>
                       </a>
                     )
                   }
                   <a
-                    href={`/contact?package=${encodeURIComponent(pkg.title)}&destination=${encodeURIComponent(pkg.destination)}`}
-                    class:list={[
-                      'inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider transition-colors duration-150',
-                      isDark
-                        ? 'bg-brand-deep text-white hover:bg-brand-dark border border-brand/50'
-                        : 'bg-brand-deep text-white hover:bg-brand-dark',
-                    ]}
+                    href={`/contact?package=${encodeURIComponent(pkg.title)}`}
+                    class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider bg-brand-deep text-white hover:bg-brand-dark transition-colors duration-150"
                   >
                     <span>Enquire Package</span>
                     <ArrowRight class="w-4 h-4" aria-hidden="true" />
@@ -220,8 +201,8 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 
   <EnquiryCTA
     eyebrow="Custom Tours"
-    title="Build Your Own Multi-Stop Tour Package"
-    description="Share your pickup point, destinations, travel dates, and passenger count to receive vehicle and tariff options."
+    title="Plan Your Own Tour Package"
+    description="Share your pickup point, destination, travel dates, and passenger count to receive vehicle and rate options."
     subject="Custom Tour Package Enquiry"
   />
 </BaseLayout>
@@ -263,7 +244,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     const initialCat = params.get('category');
     if (
       initialCat &&
-      ['family', 'pilgrimage', 'group', 'weekend', 'customized'].includes(initialCat)
+      ['family', 'pilgrimage', 'group', 'outstation', 'customized'].includes(initialCat)
     ) {
       applyFilter(initialCat);
     }

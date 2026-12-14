@@ -34,7 +34,7 @@ export const siteConfig: SiteContactConfig = {
   brandName: 'MD HOLIDAYS',
   brandDescription: 'TOURS AND TRAVELS',
   brandTagline:
-    'Vehicle rentals across 4, 9, 14, and 21-seater capacities, transparent per-kilometre tariffs, outstation travel, family tours, pilgrimage trips, and customized packages.',
+    'Vehicle rentals for 4 to 21 passengers with clear AC and Non-AC per-kilometre rates for outstation, family, pilgrimage, and airport travel.',
   primaryPinkHex: '#dc3e78',
   phoneDisplay: rawPhone || null,
   phoneHref: rawPhoneHref || (rawPhone ? rawPhone.replace(/[^\d+]/g, '') : null),
@@ -45,7 +45,7 @@ export const siteConfig: SiteContactConfig = {
     listingName: 'MD HOLIDAYS — TOURS AND TRAVELS',
     isVerified: Boolean(rawAddress && rawMapsUrl),
     verificationNote:
-      'Business street address and official Google Maps listing require confirmation from the business owner before publishing.',
+      'Office address and map details will be updated here once confirmed by the business owner.',
     address: rawAddress || null,
     googleMapsUrl: rawMapsUrl || null,
     googleMapsEmbedUrl: rawMapsEmbedUrl || null,
@@ -57,6 +57,6 @@ export const seoDefaults = {
   siteName: 'MD HOLIDAYS',
   titleSuffix: ' — MD HOLIDAYS | Tours and Travels',
   defaultDescription:
-    'MD HOLIDAYS — Tours and Travels. Hire 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach with transparent AC & Non-AC per-km tariffs.',
+    'MD HOLIDAYS — Tours and Travels. Rent 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach with clear AC and Non-AC tariffs.',
   locale: 'en_IN',
 };
