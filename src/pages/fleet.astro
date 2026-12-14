@@ -9,30 +9,30 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 ---
 
 <BaseLayout
-  title="Our Fleet"
-  description="Explore MD HOLIDAYS fleet: 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach."
+  title="Vehicles"
+  description="MD HOLIDAYS vehicles: 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach."
   bodyClass="bg-charcoal text-on-charcoal"
 >
-  <section class="py-16 md:py-section border-b border-white/15">
+  <section class="py-14 md:py-section border-b border-white/15">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
-        <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
-          <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Fleet</span>
+        <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Vehicles</span>
           <h1 class="text-display-xl text-on-charcoal text-balance">
-            Choose Your Vehicle by Group Size
+            Choose Your Vehicle
           </h1>
         </div>
         <div class="lg:col-span-4 flex flex-col gap-3">
           <p class="text-body-md text-on-charcoal/80 text-pretty">
-            Choose from 04, 09, 14, and 21-passenger vehicles with AC and Non-AC options and clear per-kilometre rates.
+            Select from 04, 09, 14, and 21-passenger vehicles with AC and Non-AC options.
           </p>
           <a href="/tariff" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
-            Check Tariff &rarr;
+            Check Full Tariff &rarr;
           </a>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter fleet by passenger capacity">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter vehicles by seating capacity">
         {
           fleetCategories.map((cat, idx) => (
             <button
@@ -55,14 +55,14 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     </div>
   </section>
 
-  <section class="py-16 md:py-section">
-    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-16 md:gap-section">
+  <section class="py-14 md:py-section">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-12 md:gap-16">
       {
         vehicles.map((vehicle, index) => {
           const isEven = index % 2 === 1;
           const tariff = getVehicleTariff(vehicle);
           const waHref = buildWhatsAppUrl({
-            subject: `Fleet Enquiry — ${vehicle.name}`,
+            subject: `Vehicle Enquiry — ${vehicle.name}`,
             vehicle: vehicle.name,
             tariffNote: tariff
               ? `AC ₹${tariff.acRatePerKm}/km · Non-AC ₹${tariff.nonAcRatePerKm}/km · Driver Allowance ₹${tariff.driverAllowancePerDay}/day`
@@ -74,31 +74,31 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
               data-fleet-cat={vehicle.filterCategory}
               class:list={[
                 'fleet-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center',
-                index < vehicles.length - 1 ? 'border-b border-white/15 pb-16' : '',
+                index < vehicles.length - 1 ? 'border-b border-white/15 pb-12' : '',
               ]}
             >
               <div
                 class:list={[
-                  'lg:col-span-7 aspect-[16/9] overflow-hidden rounded-sm group bg-charcoal-soft border border-white/10',
+                  'lg:col-span-6 aspect-[4/3] overflow-hidden rounded-sm group bg-charcoal-soft border border-white/10',
                   isEven ? 'lg:order-2' : '',
                 ]}
               >
                 <Image
                   src={vehicle.image.src}
                   alt={vehicle.image.alt}
-                  widths={[480, 768, 1080]}
-                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  widths={[480, 768, 1024]}
+                  sizes="(min-width: 1024px) 48vw, 100vw"
                   format="webp"
-                  quality={76}
+                  quality={80}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
-                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
+                  class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
                 />
               </div>
 
               <div
                 class:list={[
-                  'lg:col-span-5 flex flex-col gap-gutter-md',
+                  'lg:col-span-6 flex flex-col gap-gutter-md',
                   isEven ? 'lg:order-1' : '',
                 ]}
               >
@@ -134,7 +134,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                   )
                 }
 
-                <ul class="flex flex-col gap-gutter-xs" aria-label={`Suitable journey types for ${vehicle.name}`}>
+                <ul class="flex flex-col gap-gutter-xs" aria-label={`Suitable trips for ${vehicle.name}`}>
                   {vehicle.suitableJourneys.map((journey) => (
                     <li class="flex items-start gap-gutter-sm text-body-sm text-on-charcoal/85">
                       <Check class="w-4 h-4 text-brand-tint shrink-0 mt-0.5" aria-hidden="true" />
@@ -143,7 +143,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                   ))}
                 </ul>
 
-                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
                   <a
                     href={`/contact?vehicle=${encodeURIComponent(vehicle.name)}`}
                     class="inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark border border-brand/50 transition-colors duration-150"
@@ -178,10 +178,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   </section>
 
   <EnquiryCTA
-    eyebrow="Tariffs & Availability"
-    title="Compare AC & Non-AC Per-KM Tariffs"
-    description="Review exact running-kilometre rates, daily driver allowances, and toll/parking conditions before booking your trip."
-    subject="Fleet & Tariff Enquiry"
+    eyebrow="Tariffs & Booking"
+    title="Compare AC & Non-AC Rates"
+    description="See per-kilometre rates, daily driver allowances, and toll and parking rules on our Tariff page."
+    subject="Vehicle & Tariff Enquiry"
   />
 </BaseLayout>
 

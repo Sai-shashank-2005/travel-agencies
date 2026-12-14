@@ -12,7 +12,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
 ---
 
 <div class="flex flex-col gap-gutter-lg">
-  <!-- Important Customer Notice: Toll & Parking -->
+  <!-- Toll & Parking Notice -->
   <div
     role="note"
     class="flex items-start gap-gutter-md p-gutter-lg rounded-sm border border-brand-border bg-brand-soft text-charcoal"
@@ -23,22 +23,24 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
         {tariffConditions.tollAndParkingNotice}
       </p>
       <p class="text-body-sm text-light-on-surface-variant">
-        Running kilometre rates apply per vehicle category. AC and Non-AC pricing is different, and driver allowance is charged per day.
+        AC and Non-AC per-kilometre rates and daily driver allowance apply for each vehicle category below.
       </p>
     </div>
   </div>
 
-  <!-- Desktop Structured Pricing Table -->
+  <!-- Desktop Comparison Table -->
   <div class="hidden md:block overflow-hidden rounded-sm border border-light-outline-variant bg-white shadow-xs">
     <table class="w-full text-left border-collapse">
       <thead>
         <tr class="bg-charcoal text-on-charcoal border-b border-white/10">
-          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Vehicle Category</th>
-          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Vehicle / Fleet</th>
-          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">AC Rate / km</th>
-          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Non-AC Rate / km</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Vehicle</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Vehicle Models</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">AC / km</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Non-AC / km</th>
           <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Driver Allowance / day</th>
-          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider text-right">Enquire</th>
+          {!compactPreview && (
+            <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider text-right">Enquire</th>
+          )}
         </tr>
       </thead>
       <tbody class="divide-y divide-light-outline-variant">
@@ -58,59 +60,61 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
 
             return (
               <tr class:list={[row.isDiscrepancyPending ? 'bg-brand-soft/65' : 'bg-white hover:bg-brand-soft/30 transition-colors']}>
-                <td class="py-5 px-5 align-top">
-                  <div class="flex items-baseline gap-2.5">
-                    <span class="font-display text-3xl leading-none text-brand-deep tabular-nums">
+                <td class="py-4 px-5 align-top">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-2xl font-bold leading-none text-brand-deep tabular-nums">
                       {row.capacityNumber}
                     </span>
-                    <span class="text-label-md uppercase text-charcoal">
-                      PASSENGERS
+                    <span class="text-label-sm uppercase text-charcoal">
+                      Passengers
                     </span>
                   </div>
                   <p class="text-body-sm font-semibold text-charcoal mt-1">{row.seatCategoryLabel}</p>
                 </td>
-                <td class="py-5 px-5 align-top max-w-xs">
+                <td class="py-4 px-5 align-top max-w-xs">
                   <p class="text-body-md font-medium text-charcoal">{row.associatedVehicle}</p>
                   {row.clarificationNote && (
                     <p class="text-body-sm text-brand-deep mt-1 leading-snug">{row.clarificationNote}</p>
                   )}
                 </td>
-                <td class="py-5 px-5 align-top">
+                <td class="py-4 px-5 align-top">
                   <span class="text-headline-sm text-charcoal tabular-nums">₹{row.acRatePerKm}</span>
-                  <span class="text-body-sm text-light-on-surface-variant block">per km (AC)</span>
+                  <span class="text-body-sm text-light-on-surface-variant block">per km</span>
                 </td>
-                <td class="py-5 px-5 align-top">
+                <td class="py-4 px-5 align-top">
                   <span class="text-headline-sm text-charcoal tabular-nums">₹{row.nonAcRatePerKm}</span>
-                  <span class="text-body-sm text-light-on-surface-variant block">per km (Non-AC)</span>
+                  <span class="text-body-sm text-light-on-surface-variant block">per km</span>
                 </td>
-                <td class="py-5 px-5 align-top">
+                <td class="py-4 px-5 align-top">
                   <span class="text-headline-sm text-charcoal tabular-nums">₹{row.driverAllowancePerDay}</span>
                   <span class="text-body-sm text-light-on-surface-variant block">per day</span>
                 </td>
-                <td class="py-5 px-5 align-top text-right">
-                  <div class="inline-flex flex-col items-end gap-2">
-                    <a
-                      href={contactHref}
-                      class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
-                    >
-                      <span>Contact Us</span>
-                      <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                    {
-                      waAcHref && (
-                        <a
-                          href={waAcHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1.5 text-label-sm uppercase text-brand-deep hover:underline"
-                        >
-                          <MessageCircle class="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Enquire on WhatsApp</span>
-                        </a>
-                      )
-                    }
-                  </div>
-                </td>
+                {!compactPreview && (
+                  <td class="py-4 px-5 align-top text-right">
+                    <div class="inline-flex flex-col items-end gap-2">
+                      <a
+                        href={contactHref}
+                        class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
+                      >
+                        <span>Enquire</span>
+                        <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                      {
+                        waAcHref && (
+                          <a
+                            href={waAcHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 text-label-sm uppercase text-brand-deep hover:underline"
+                          >
+                            <MessageCircle class="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>WhatsApp</span>
+                          </a>
+                        )
+                      }
+                    </div>
+                  </td>
+                )}
               </tr>
             );
           })
@@ -119,7 +123,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
     </table>
   </div>
 
-  <!-- Mobile Readable Pricing Cards -->
+  <!-- Mobile Stacked Cards -->
   <div class="grid grid-cols-1 gap-gutter-md md:hidden">
     {
       tariffData.map((row) => {
@@ -128,12 +132,6 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
           vehicle: row.associatedVehicle,
           acPreference: 'AC',
           tariffNote: `AC ₹${row.acRatePerKm}/km | Driver Allowance ₹${row.driverAllowancePerDay}/day`,
-        });
-        const waNonAcHref = buildWhatsAppUrl({
-          subject: `${row.seatCategoryLabel} Tariff Enquiry (Non-AC)`,
-          vehicle: row.associatedVehicle,
-          acPreference: 'Non-AC',
-          tariffNote: `Non-AC ₹${row.nonAcRatePerKm}/km | Driver Allowance ₹${row.driverAllowancePerDay}/day`,
         });
         const contactHref = `/contact?vehicle=${encodeURIComponent(
           row.isDiscrepancyPending
@@ -150,37 +148,35 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
                 : 'border-light-outline-variant bg-white',
             ]}
           >
-            <div class="flex items-start justify-between gap-3 border-b border-light-outline-variant pb-3">
-              <div>
-                <div class="flex items-baseline gap-2">
-                  <span class="font-display text-3xl leading-none text-brand-deep tabular-nums">
-                    {row.capacityNumber}
-                  </span>
-                  <span class="text-label-md uppercase text-charcoal">PASSENGERS</span>
-                </div>
-                <h2 class="text-title-md text-charcoal mt-1">{row.seatCategoryLabel}</h2>
-                <p class="text-body-sm text-light-on-surface-variant">{row.associatedVehicle}</p>
+            <div class="border-b border-light-outline-variant pb-3">
+              <div class="flex items-baseline gap-2">
+                <span class="text-2xl font-bold leading-none text-brand-deep tabular-nums">
+                  {row.capacityNumber}
+                </span>
+                <span class="text-label-md uppercase text-charcoal">PASSENGERS</span>
               </div>
+              <h3 class="text-title-md text-charcoal mt-1">{row.seatCategoryLabel}</h3>
+              <p class="text-body-sm text-light-on-surface-variant">{row.associatedVehicle}</p>
             </div>
 
             <dl class="grid grid-cols-3 gap-2 text-center bg-light-surface rounded-sm p-3 border border-light-outline-variant">
-              <div>
-                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant">
+              <div class="flex flex-col justify-between">
+                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                   AC / km
                 </dt>
-                <dd class="text-title-lg text-charcoal tabular-nums mt-0.5">₹{row.acRatePerKm}</dd>
+                <dd class="text-title-lg text-charcoal tabular-nums mt-1">₹{row.acRatePerKm}</dd>
               </div>
-              <div class="border-x border-light-outline-variant px-1">
-                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant">
+              <div class="border-x border-light-outline-variant px-1 flex flex-col justify-between">
+                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                   Non-AC / km
                 </dt>
-                <dd class="text-title-lg text-charcoal tabular-nums mt-0.5">₹{row.nonAcRatePerKm}</dd>
+                <dd class="text-title-lg text-charcoal tabular-nums mt-1">₹{row.nonAcRatePerKm}</dd>
               </div>
-              <div>
-                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant">
+              <div class="flex flex-col justify-between">
+                <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
                   Driver / day
                 </dt>
-                <dd class="text-title-lg text-charcoal tabular-nums mt-0.5">
+                <dd class="text-title-lg text-charcoal tabular-nums mt-1">
                   ₹{row.driverAllowancePerDay}
                 </dd>
               </div>
@@ -190,52 +186,42 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
               <p class="text-body-sm text-brand-deep leading-snug">{row.clarificationNote}</p>
             )}
 
-            <div class="flex flex-wrap items-center gap-2.5">
-              <a
-                href={contactHref}
-                class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider"
-              >
-                <span>Contact Us</span>
-                <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-              {
-                waAcHref && (
-                  <a
-                    href={waAcHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border border-brand-deep text-brand-deep rounded-sm text-label-md uppercase"
-                  >
-                    <MessageCircle class="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>AC WhatsApp</span>
-                  </a>
-                )
-              }
-              {
-                waNonAcHref && (
-                  <a
-                    href={waNonAcHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border border-light-outline-variant text-charcoal rounded-sm text-label-md uppercase"
-                  >
-                    <span>Non-AC WhatsApp</span>
-                  </a>
-                )
-              }
-            </div>
+            {!compactPreview && (
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={contactHref}
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider"
+                >
+                  <span>Enquire</span>
+                  <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+                {
+                  waAcHref && (
+                    <a
+                      href={waAcHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 border border-brand-deep text-brand-deep rounded-sm text-label-md uppercase"
+                    >
+                      <MessageCircle class="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  )
+                }
+              </div>
+            )}
           </article>
         );
       })
     }
   </div>
 
-  <!-- Discrepancy Transparency & General Conditions -->
+  <!-- Tariff Notes -->
   {
     showAllNotes && (
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
         <div class="p-gutter-lg rounded-sm border border-light-outline-variant bg-white flex flex-col gap-3">
-          <h2 class="text-title-lg text-charcoal">Tariff Rules &amp; Additional Charges</h2>
+          <h2 class="text-title-lg text-charcoal">Important Rate Information</h2>
           <ul class="space-y-2">
             {tariffConditions.generalTerms.map((term) => (
               <li class="text-body-sm text-light-on-surface-variant flex items-start gap-2">
@@ -249,7 +235,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
         <div class="p-gutter-lg rounded-sm border border-brand-border bg-brand-soft flex flex-col gap-3">
           <div class="flex items-center gap-2 text-brand-deep">
             <CircleAlert class="w-4 h-4 shrink-0" aria-hidden="true" />
-            <h2 class="text-title-lg">14-Seater vs 17-Seater Mahindra Tourister Note</h2>
+            <h2 class="text-title-lg">Mahindra Tourister Seating Note</h2>
           </div>
           <p class="text-body-sm text-charcoal leading-relaxed">
             {tariffConditions.discrepancySummary}
@@ -261,12 +247,19 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
 
   {
     compactPreview && (
-      <div class="flex justify-end">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
+        >
+          <span>Request Trip Quote</span>
+          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        </a>
         <a
           href="/tariff"
           class="inline-flex items-center gap-2 text-label-lg uppercase text-brand-deep hover:underline"
         >
-          <span>Check Tariff &amp; Conditions</span>
+          <span>View Full Tariff &amp; Rules</span>
           <ArrowRight class="w-4 h-4" aria-hidden="true" />
         </a>
       </div>

@@ -6,102 +6,79 @@ import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import BrandLogo from '../components/shared/BrandLogo.astro';
 import { siteImages } from '../data/images';
 
-const principles = [
-  {
-    eyebrow: '01 · Fleet Range',
-    title: '04 to 21 Passenger Capacities',
-    description:
-      'From a 4 Seater Sedan for airport transfers and family trips to a 9 Seater Tavera, 14 Seater Tempo Traveller, Mahindra Tourister, and 21 Seater High Tech Coach.',
-  },
-  {
-    eyebrow: '02 · Tariff Transparency',
-    title: 'Clear AC, Non-AC & Driver Rates',
-    description:
-      'Running-kilometre rates for both AC and Non-AC travel and daily driver allowances are published upfront, with toll and parking charges clearly stated as payable by the customer.',
-  },
-  {
-    eyebrow: '03 · Honest Specifications',
-    title: 'Direct Enquiry Confirmation',
-    description:
-      'Where fleet and tariff notes require confirmation—such as the 14 vs 17-seater Mahindra Tourister capacity—exact seating and rate are verified directly before booking.',
-  },
-];
-
 const travelFocus = [
   {
     label: '01 · Vehicle Rentals',
-    detail: 'Sedan, Tavera, Tempo Traveller, Mahindra Tourister, and 21 Seater High Tech Coach.',
+    detail: '4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach.',
   },
   {
-    label: '02 · Outstation & Family Trips',
-    detail: 'Planned around comfortable daily distances, family breaks, and scenic halts.',
+    label: '02 · Family & Outstation Trips',
+    detail: 'Vehicles sized for small families or larger groups, for one-way drops or multi-day trips.',
   },
   {
     label: '03 · Pilgrimage & Group Travel',
-    detail: 'Dedicated multi-seater cabins keeping elders and extended families together.',
+    detail: 'Spacious 9, 14, and 21-passenger vehicles so everyone can travel together comfortably.',
   },
   {
     label: '04 · Airport & Custom Packages',
-    detail: 'Point-to-point airport transfers and customized itineraries tailored to your dates.',
+    detail: 'Timely airport pickups and drops, plus tour packages built around your route and dates.',
   },
 ];
 ---
 
 <BaseLayout
   title="About Us"
-  description="Learn about MD HOLIDAYS — Tours and Travels, offering 4 to 21 passenger vehicles, transparent AC & Non-AC per-kilometre tariffs, outstation travel, pilgrimage circuits, and customized tour packages."
+  description="About MD HOLIDAYS — Tours and Travels. Rent 4 to 21 passenger vehicles with clear AC and Non-AC per-kilometre tariffs for family, group, pilgrimage, and airport travel."
 >
-  <!-- Brand Hero -->
-  <section class="py-16 md:py-section border-b border-light-outline-variant bg-white">
+  <section class="py-14 md:py-section border-b border-light-outline-variant bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
-      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+      <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
         <span class="text-label-md uppercase text-brand-deep">About MD HOLIDAYS · Tours and Travels</span>
         <h1 class="text-display-xl text-charcoal text-balance">
-          Reliable Vehicles and Clear Tariffs for Every Journey
+          Simple Vehicle Rentals and Clear Travel Tariffs
         </h1>
       </div>
       <div class="lg:col-span-4 flex flex-col gap-4">
         <BrandLogo surface="light" size="md" />
         <p class="text-body-md text-light-on-surface-variant text-pretty">
-          We offer 4, 9, 14, and 21-passenger vehicles for family trips, pilgrimage tours, airport pickups, and group travel with clear per-kilometre pricing.
+          We provide 4, 9, 14, and 21-passenger vehicles with clear AC and Non-AC per-kilometre pricing.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Service Philosophy -->
-  <section class="py-16 md:py-section bg-brand-soft">
+  <section class="py-14 md:py-section bg-brand-soft border-b border-brand-border">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
       <div class="lg:col-span-5">
-        <div class="aspect-[3/4] overflow-hidden rounded-sm border border-brand-border">
+        <div class="aspect-[4/3] overflow-hidden rounded-sm border border-brand-border bg-white">
           <Image
-            src={siteImages.chauffeurService.src}
-            alt={siteImages.chauffeurService.alt}
+            src={siteImages.mountainJourney.src}
+            alt={siteImages.mountainJourney.alt}
             widths={[480, 768]}
             sizes="(min-width: 1024px) 40vw, 100vw"
             format="webp"
-            quality={76}
+            quality={78}
             loading="eager"
-            class="w-full h-full object-cover object-top"
+            class="w-full h-full object-cover object-center"
           />
         </div>
       </div>
 
-      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
-        <div class="flex flex-col gap-gutter-md">
-          <span class="text-label-md uppercase text-brand-deep">How We Work</span>
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="text-label-md uppercase text-brand-deep">How We Help</span>
           <h2 class="text-headline-lg text-charcoal text-balance">
-            Simple Vehicle Choices and Honest Pricing
+            Comfortable Travel Made Simple
           </h2>
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            Choosing the right vehicle makes every family trip, pilgrimage tour, outstation journey, or airport transfer easier. We list vehicles by passenger capacity—from 4 Seater Sedans up to 21 Seater High Tech Coaches—so you can pick what fits your group.
+            Whether you need a 4 Seater Sedan for an airport pickup, a 9 Seater Tavera for a family holiday, or a 14 or 21-passenger vehicle for group travel, we help you choose the right vehicle for your group size.
           </p>
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            We show both AC and Non-AC per-kilometre rates and daily driver allowances upfront on our tariff page, and clearly state that toll and parking charges are paid by the customer.
+            All AC and Non-AC per-kilometre rates and daily driver allowances are listed clearly on our Tariff page. Toll charges and parking fees are payable by the customer.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg border-t border-brand-border pt-gutter-xl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg border-t border-brand-border pt-gutter-lg">
           {
             travelFocus.map((item) => (
               <div class="flex flex-col gap-gutter-xs">
@@ -115,52 +92,27 @@ const travelFocus = [
     </div>
   </section>
 
-  <!-- Core Principles -->
-  <section class="py-16 md:py-section bg-charcoal text-on-charcoal">
-    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div class="max-w-2xl flex flex-col gap-gutter-sm">
-        <span class="text-label-md uppercase text-brand-tint">Core Standards</span>
-        <h2 class="text-display-lg text-white text-balance">
-          Three Commitments Behind Every Trip
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl border-t border-white/15 pt-gutter-xl">
-        {
-          principles.map((p) => (
-            <div class="flex flex-col gap-gutter-sm">
-              <span class="text-label-sm uppercase text-brand-tint">{p.eyebrow}</span>
-              <h3 class="text-headline-sm text-white">{p.title}</h3>
-              <p class="text-body-md text-white/80 text-pretty">{p.description}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Bridge to Fleet & Tariff -->
-  <section class="py-16 md:py-section bg-white">
+  <section class="py-14 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
       <div class="lg:col-span-6 flex flex-col gap-gutter-md">
         <span class="text-label-md uppercase text-brand-deep">Compare Options</span>
         <h2 class="text-headline-lg text-charcoal text-balance">
-          View Our Vehicles and Travel Tariffs
+          Explore Vehicles and Tariffs
         </h2>
         <p class="text-body-md text-light-on-surface-variant text-pretty">
-          Check passenger capacities across our fleet, compare AC and Non-AC per-kilometre rates, or send an enquiry for your route.
+          Check passenger capacities across our fleet, compare AC and Non-AC rates per kilometre, or send your trip details on our Contact page.
         </p>
-        <div class="flex flex-wrap gap-gutter-md pt-gutter-sm">
+        <div class="flex flex-wrap gap-gutter-md pt-gutter-xs">
           <a
             href="/fleet"
-            class="inline-flex items-center gap-gutter-sm px-6 py-3 bg-brand-deep text-white rounded-sm uppercase tracking-widest hover:bg-brand-dark transition-colors duration-150"
+            class="inline-flex items-center gap-gutter-sm px-6 py-3 bg-brand-deep text-white rounded-sm uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
           >
             <span class="text-label-lg">View Vehicles</span>
             <ArrowRight class="w-4 h-4" aria-hidden="true" />
           </a>
           <a
             href="/tariff"
-            class="inline-flex items-center justify-center px-6 py-3 border border-brand-deep text-brand-deep rounded-sm uppercase tracking-widest hover:bg-brand-soft transition-colors duration-150"
+            class="inline-flex items-center justify-center px-6 py-3 border border-brand-deep text-brand-deep rounded-sm uppercase tracking-wider hover:bg-brand-soft transition-colors duration-150"
           >
             <span class="text-label-lg">Check Tariff</span>
           </a>
@@ -168,14 +120,14 @@ const travelFocus = [
       </div>
 
       <div class="lg:col-span-6">
-        <div class="aspect-[16/9] overflow-hidden rounded-sm border border-light-outline-variant bg-brand-soft">
+        <div class="aspect-[4/3] overflow-hidden rounded-sm border border-light-outline-variant bg-brand-soft">
           <Image
             src={siteImages.tavera.src}
             alt={siteImages.tavera.alt}
             widths={[480, 768]}
             sizes="(min-width: 1024px) 48vw, 100vw"
             format="webp"
-            quality={76}
+            quality={78}
             loading="lazy"
             decoding="async"
             class="w-full h-full object-cover object-center"
@@ -186,9 +138,9 @@ const travelFocus = [
   </section>
 
   <EnquiryCTA
-    eyebrow="Direct Enquiry"
+    eyebrow="Trip Enquiry"
     title="Plan Your Next Trip With MD HOLIDAYS"
-    description="Share your pickup location, destination, passenger count, and preferred vehicle for a direct response."
+    description="Share your pickup location, destination, passenger count, and preferred vehicle to get started."
     subject="About MD HOLIDAYS Enquiry"
   />
 </BaseLayout>

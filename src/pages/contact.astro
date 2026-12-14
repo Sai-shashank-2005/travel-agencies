@@ -18,7 +18,7 @@ const vehicleOptions = [
   { value: '14 Seater Mahindra Tourister', label: '14 Seater Mahindra Tourister (AC ₹24/km · Non-AC ₹23/km)' },
   {
     value: '17 Seater Mahindra Tourister (Capacity Confirmation Pending)',
-    label: '17 Seater Mahindra Tourister* (AC ₹23/km · Non-AC ₹22/km — Pending Confirmation)',
+    label: '17 Seater Mahindra Tourister* (AC ₹23/km · Non-AC ₹22/km — To Confirm)',
   },
   { value: '21 Seater High Tech Coach', label: '21 Seater High Tech Coach (AC ₹30/km · Non-AC ₹26/km)' },
   { value: 'Need Vehicle Recommendation', label: 'Need Help Choosing a Vehicle' },
@@ -29,9 +29,9 @@ const vehicleOptions = [
   title="Contact"
   description="Contact MD HOLIDAYS — Tours and Travels for 4, 9, 14, and 21 passenger vehicle rentals, AC & Non-AC tariffs, and tour packages."
 >
-  <section class="py-16 md:py-section bg-white">
+  <section class="py-14 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-      <!-- Left Column: Business Contact Card -->
+      <!-- Left Column: Business Contact Info -->
       <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm">
           <span class="text-label-md uppercase text-brand-deep">MD HOLIDAYS · Enquiry Desk</span>
@@ -39,7 +39,7 @@ const vehicleOptions = [
             Contact &amp; Trip Enquiry
           </h1>
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            Select your vehicle, AC or Non-AC preference, pickup point, destination, travel date, and passenger count to prepare a WhatsApp or direct enquiry.
+            Enter your vehicle choice, AC or Non-AC preference, pickup point, destination, date, and passenger count to prepare your enquiry message.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ const vehicleOptions = [
                 </a>
               ) : (
                 <p class="text-body-md text-white/80">
-                  Our phone number will be published here once confirmed by MD HOLIDAYS.
+                  Phone number will be added here once confirmed by MD HOLIDAYS.
                 </p>
               )
             }
@@ -71,11 +71,11 @@ const vehicleOptions = [
                   class="inline-flex items-center gap-gutter-sm text-body-md text-brand-tint hover:underline transition-colors duration-150 w-fit"
                 >
                   <MessageCircle class="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Open WhatsApp Enquiry Desk</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               ) : (
                 <p class="text-body-sm text-white/75">
-                  Our direct WhatsApp link will appear once confirmed. Meanwhile, prepare and copy your trip enquiry message using the form on this page.
+                  Use the enquiry form on this page to prepare and copy your trip message.
                 </p>
               )
             }
@@ -94,7 +94,7 @@ const vehicleOptions = [
                 </a>
               ) : (
                 <p class="text-body-sm text-white/75">
-                  Our business email address will be listed here once confirmed by MD HOLIDAYS.
+                  Email address will be listed here once confirmed by MD HOLIDAYS.
                 </p>
               )
             }
@@ -105,7 +105,7 @@ const vehicleOptions = [
             <div class="flex items-start gap-gutter-sm text-body-md text-white/90">
               <MapPin class="w-4 h-4 text-brand-tint shrink-0 mt-1" aria-hidden="true" />
               <span>
-                {siteConfig.location.address ?? 'Street address & Google Maps listing pending confirmation.'}
+                {siteConfig.location.address ?? 'Office address will be added here once confirmed.'}
               </span>
             </div>
             {
@@ -121,7 +121,7 @@ const vehicleOptions = [
                 </a>
               ) : (
                 <a href="/location" class="text-label-sm uppercase text-brand-tint hover:underline w-fit">
-                  View Location Details &rarr;
+                  Location Details &rarr;
                 </a>
               )
             }
@@ -129,7 +129,7 @@ const vehicleOptions = [
         </div>
       </div>
 
-      <!-- Right Column: 9-Field Enquiry Form -->
+      <!-- Right Column: Enquiry Form -->
       <div class="lg:col-span-7 bg-brand-soft border border-brand-border rounded-sm p-gutter-lg md:p-gutter-xl">
         <form
           id="contact-form"
@@ -141,7 +141,7 @@ const vehicleOptions = [
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <label for="field-fullName" class="text-label-md uppercase text-charcoal">
-                Customer Name *
+                Your Name *
               </label>
               <input
                 id="field-fullName"
@@ -177,7 +177,7 @@ const vehicleOptions = [
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <label for="field-vehicle" class="text-label-md uppercase text-charcoal">
-                Vehicle Selection *
+                Vehicle *
               </label>
               <select
                 id="field-vehicle"
@@ -197,7 +197,7 @@ const vehicleOptions = [
 
             <div class="flex flex-col gap-gutter-xs">
               <label for="field-acPreference" class="text-label-md uppercase text-charcoal">
-                AC / Non-AC Preference *
+                AC / Non-AC *
               </label>
               <select
                 id="field-acPreference"
@@ -224,7 +224,7 @@ const vehicleOptions = [
                 name="pickup"
                 type="text"
                 required
-                placeholder="City, airport, or pickup address"
+                placeholder="City, airport, or address"
                 aria-describedby="error-pickup"
                 class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
@@ -240,7 +240,7 @@ const vehicleOptions = [
                 name="destination"
                 type="text"
                 required
-                placeholder="e.g., Ooty, Rameswaram, Munnar, Airport"
+                placeholder="Your destination city or route"
                 aria-describedby="error-destination"
                 class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
@@ -251,7 +251,7 @@ const vehicleOptions = [
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <label for="field-travelDate" class="text-label-md uppercase text-charcoal">
-                Journey Date *
+                Travel Date *
               </label>
               <input
                 id="field-travelDate"
@@ -266,7 +266,7 @@ const vehicleOptions = [
 
             <div class="flex flex-col gap-gutter-xs">
               <label for="field-passengers" class="text-label-md uppercase text-charcoal">
-                Passenger Count *
+                Number of Passengers *
               </label>
               <input
                 id="field-passengers"
@@ -285,31 +285,31 @@ const vehicleOptions = [
 
           <div class="flex flex-col gap-gutter-xs">
             <label for="field-message" class="text-label-md uppercase text-charcoal">
-              Additional Message (Return Date, Trip Type, Stops)
+              Trip Details (Optional)
             </label>
             <textarea
               id="field-message"
               name="message"
               rows="4"
-              placeholder="Include trip duration, tour package name, pilgrimage stops, or special requests..."
+              placeholder="Share return date, stops, or any questions..."
               class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
             ></textarea>
           </div>
 
           <div id="form-error-summary" hidden role="alert" class="p-gutter-md bg-light-error-container text-light-on-error-container rounded-sm flex items-center gap-gutter-sm text-body-sm">
             <CircleAlert class="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Please fix the highlighted fields before preparing your enquiry.</span>
+            <span>Please check the highlighted fields above.</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-gutter-md">
             <button
               type="submit"
-              class="px-gutter-xl py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-widest hover:bg-brand-dark transition-colors duration-150 cursor-pointer"
+              class="px-gutter-xl py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150 cursor-pointer"
             >
               Prepare Trip Enquiry
             </button>
             <span class="text-body-sm text-light-on-surface-variant">
-              Static enquiry generator — does not store data in a backend database.
+              Prepares your trip enquiry message ready to send or copy.
             </span>
           </div>
 
@@ -327,7 +327,7 @@ const vehicleOptions = [
                   Enquiry Message Ready
                 </strong>
                 <p id="enquiry-handoff-note" class="text-body-sm text-white/80">
-                  Your structured enquiry is ready below. No booking is saved automatically—send it directly via WhatsApp, email, or copy it.
+                  Your enquiry message is ready below. Send it via WhatsApp, email, or copy it.
                 </p>
               </div>
             </div>
@@ -356,7 +356,7 @@ const vehicleOptions = [
                 class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-white text-charcoal rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-tint transition-colors duration-150 cursor-pointer"
               >
                 <Copy class="w-4 h-4" aria-hidden="true" />
-                <span>Copy Enquiry Message</span>
+                <span>Copy Message</span>
               </button>
 
               <a
@@ -465,9 +465,9 @@ const vehicleOptions = [
         await navigator.clipboard.writeText(latestFormatted);
         const span = copyBtn.querySelector('span');
         if (span) {
-          span.textContent = 'Copied Enquiry';
+          span.textContent = 'Copied';
           window.setTimeout(() => {
-            span.textContent = 'Copy Enquiry Message';
+            span.textContent = 'Copy Message';
           }, 2000);
         }
       } catch {
@@ -553,7 +553,7 @@ const vehicleOptions = [
       if (handoffNote) {
         handoffNote.textContent = waHref
           ? 'Your enquiry is formatted below. Click "Send via WhatsApp" or copy the message.'
-          : 'Your enquiry is formatted below. Verified WhatsApp/email channels are pending business configuration—copy your enquiry message below.';
+          : 'Your enquiry message is ready below. Copy and share it with MD HOLIDAYS.';
       }
 
       successBox?.removeAttribute('hidden');

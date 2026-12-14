@@ -1,23 +1,16 @@
 import type { ImageAsset } from './images';
 import { siteImages } from './images';
 
-export type PackageCategory =
-  | 'all'
-  | 'family'
-  | 'pilgrimage'
-  | 'group'
-  | 'weekend'
-  | 'customized';
+export type PackageCategory = 'all' | 'family' | 'pilgrimage' | 'group' | 'outstation' | 'customized';
 
 export interface TourPackage {
   readonly id: string;
   readonly title: string;
-  readonly destination: string;
   readonly category: Exclude<PackageCategory, 'all'>;
   readonly categoryLabel: string;
   readonly durationNote: string;
   readonly description: string;
-  readonly itineraryOverview: readonly string[];
+  readonly highlights: readonly string[];
   readonly recommendedFleet: string;
   readonly recommendedCapacity: string;
   readonly image: ImageAsset;
@@ -29,118 +22,95 @@ export const packageFilters: readonly { id: PackageCategory; label: string }[] =
   { id: 'family', label: 'Family Trips' },
   { id: 'pilgrimage', label: 'Pilgrimage Tours' },
   { id: 'group', label: 'Group Travel' },
-  { id: 'weekend', label: 'Weekend Trips' },
+  { id: 'outstation', label: 'Outstation' },
   { id: 'customized', label: 'Customized' },
 ];
 
 export const tourPackages: readonly TourPackage[] = [
   {
-    id: 'kerala-backwaters-munnar',
-    title: 'Munnar Hills & Kerala Backwaters',
-    destination: 'Kochi · Munnar · Alleppey',
+    id: 'family-tour-package',
+    title: 'Family Tour Package',
     category: 'family',
     categoryLabel: 'Family Trip',
-    durationNote: 'Flexible Days · Custom Route',
+    durationNote: 'Custom Days · Door-to-Door Pickup',
     description:
-      'Visit Kochi, Munnar tea hills, and Alleppey backwaters together in a comfortable private vehicle.',
-    itineraryOverview: [
-      'Pickup from Kochi airport, railway station, or hotel',
-      'Drive to Munnar tea gardens and hill viewpoints',
-      'Backwater visit in Alleppey and return drop',
+      'Comfortable private vehicle packages for small and extended families with flexible stops and travel timings.',
+    highlights: [
+      'Pickup from your home, airport, or station',
+      'Choice of AC or Non-AC vehicle',
+      'Travel at your family’s own schedule',
     ],
     recommendedFleet: '4 Seater Sedan or 9 Seater Tavera',
     recommendedCapacity: '04 / 09 Passengers',
-    image: siteImages.keralaBackwaters,
+    image: siteImages.tavera,
   },
   {
-    id: 'nilgiri-ooty-mysore',
-    title: 'Mysore, Ooty & Coonoor Family Tour',
-    destination: 'Mysore · Ooty · Coonoor',
-    category: 'family',
-    categoryLabel: 'Family Trip',
-    durationNote: 'Flexible Days · Hill & City Tour',
-    description:
-      'A popular family trip combining Mysore sightseeing with the cool hills of Coonoor and Ooty.',
-    itineraryOverview: [
-      'Mysore palace and local sightseeing',
-      'Scenic highway drive to the Nilgiri hills',
-      'Ooty gardens, lake visit, and Coonoor tea estates',
-    ],
-    recommendedFleet: '9 Seater Tavera or 14 Seater Tempo Traveller',
-    recommendedCapacity: '09 / 14 Passengers',
-    image: siteImages.ooty,
-  },
-  {
-    id: 'coorg-weekend-getaway',
-    title: 'Coorg Weekend Trip',
-    destination: 'Coorg (Madikeri)',
-    category: 'weekend',
-    categoryLabel: 'Weekend Trip',
-    durationNote: 'Flexible Days · Short Outstation',
-    description:
-      'A quick hill-station road trip to Coorg coffee estates and scenic viewpoints with door-to-door pickup.',
-    itineraryOverview: [
-      'Pickup at your preferred morning time',
-      'Madikeri viewpoints, waterfalls, and coffee plantations',
-      'Comfortable return to your drop location',
-    ],
-    recommendedFleet: '4 Seater Sedan or 9 Seater Tavera',
-    recommendedCapacity: '04 / 09 Passengers',
-    image: siteImages.coorg,
-  },
-  {
-    id: 'rameswaram-thanjavur-pilgrimage',
-    title: 'Rameswaram & Thanjavur Pilgrimage Tour',
-    destination: 'Thanjavur · Madurai · Rameswaram',
+    id: 'pilgrimage-tour-package',
+    title: 'Pilgrimage Tour Package',
     category: 'pilgrimage',
     categoryLabel: 'Pilgrimage Tour',
     durationNote: 'Flexible Days · Senior-Friendly',
     description:
-      'Comfortable temple circuit covering Thanjavur, Madurai, and Rameswaram with relaxed travel timings.',
-    itineraryOverview: [
-      'Visit Thanjavur Brihadisvara temple',
-      'Travel to Madurai and Rameswaram island',
-      'Early temple darshan and safe return journey',
+      'Planned temple and pilgrimage travel for families and groups, with comfortable seating and unhurried darshan timings.',
+    highlights: [
+      'Suitable for multi-temple routes',
+      'Spacious seating for elders and families',
+      'Clear per-km rates and daily driver allowance',
     ],
     recommendedFleet: '9 Seater Tavera, 14 Seater Tempo Traveller or 21 Seater Coach',
     recommendedCapacity: '09 / 14 / 21 Passengers',
-    image: siteImages.thanjavur,
+    image: siteImages.pilgrimage,
   },
   {
-    id: 'kodaikanal-group-tour',
-    title: 'Kodaikanal Group Tour',
-    destination: 'Kodaikanal',
+    id: 'group-tour-package',
+    title: 'Group Holiday Package',
     category: 'group',
     categoryLabel: 'Group Travel',
-    durationNote: 'Flexible Days · Group Vehicle',
+    durationNote: 'Multi-Day · Single Group Vehicle',
     description:
-      'Travel together as one group to Kodaikanal in a Tempo Traveller, Mahindra Tourister, or 21 Seater Coach.',
-    itineraryOverview: [
-      'Single pickup for your whole group',
-      'Drive to Kodaikanal hill viewpoints and lake',
-      'Flexible group meal breaks and return trip',
+      'Keep friends, colleagues, or large families together in one vehicle for tours, events, and group outings.',
+    highlights: [
+      'Single-vehicle travel for 14 to 21 passengers',
+      'Planned pickup and drop points',
+      'AC and Non-AC options available',
     ],
     recommendedFleet: '14 Seater Tempo Traveller, Mahindra Tourister or 21 Seater Coach',
     recommendedCapacity: '14 / 21 Passengers',
-    image: siteImages.kodaikanal,
+    image: siteImages.highTechCoach,
+  },
+  {
+    id: 'outstation-weekend-package',
+    title: 'Outstation & Weekend Trip',
+    category: 'outstation',
+    categoryLabel: 'Outstation Trip',
+    durationNote: 'One-Way or Round Trip',
+    description:
+      'Easy short or multi-day outstation road trips with transparent per-kilometre pricing and reliable pickup.',
+    highlights: [
+      '4 Seater Sedan starting at ₹13/km (Non-AC) / ₹14/km (AC)',
+      '9 Seater Tavera for family weekend trips',
+      'Toll and parking payable by customer',
+    ],
+    recommendedFleet: '4 Seater Sedan or 9 Seater Tavera',
+    recommendedCapacity: '04 / 09 Passengers',
+    image: siteImages.heroOutstation,
   },
   {
     id: 'custom-tour-package',
     title: 'Customized Tour Package',
-    destination: 'Your Choice of Route & Dates',
     category: 'customized',
     categoryLabel: 'Customized Package',
-    durationNote: 'Tailored to Your Schedule',
+    durationNote: 'Tailored to Your Route & Dates',
     description:
-      'Tell us your pickup location, destinations, travel dates, and passenger count to plan a custom trip.',
-    itineraryOverview: [
-      'Custom pickup city, airport, or home address',
-      'Choice of 4, 9, 14, or 21-passenger vehicle',
-      'Clear AC or Non-AC per-kilometre pricing',
+      'Tell us your pickup location, destination, travel dates, and passenger count—we will arrange the right vehicle for your trip.',
+    highlights: [
+      'Your choice of route, stops, and dates',
+      'Vehicles from 04 to 21 passengers',
+      'Direct quote via contact form or WhatsApp',
     ],
     recommendedFleet: 'Any MD HOLIDAYS Vehicle',
     recommendedCapacity: '04 to 21 Passengers',
-    image: siteImages.mysore,
+    image: siteImages.mountainJourney,
     featuredDark: true,
   },
 ];

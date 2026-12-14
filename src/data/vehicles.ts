@@ -31,8 +31,8 @@ export interface VehicleClass {
 
 export const fleetCategories: readonly { id: FleetFilterCategory; label: string }[] = [
   { id: 'all', label: 'All Vehicles (5)' },
-  { id: 'compact-family', label: 'Sedan & Tavera (04–09)' },
-  { id: 'group-van-coach', label: 'Tempo, Tourister & Coach (14–21)' },
+  { id: 'compact-family', label: '04–09 Passengers' },
+  { id: 'group-van-coach', label: '14–21 Passengers' },
 ];
 
 export const vehicles: readonly VehicleClass[] = [
@@ -41,9 +41,8 @@ export const vehicles: readonly VehicleClass[] = [
     name: '4 Seater Sedan',
     vehicleClass: 'Sedan',
     filterCategory: 'compact-family',
-    description:
-      'Comfortable car for airport pickups, city travel, and outstation trips.',
-    suitabilityNote: 'Suitable for small families and individual travel.',
+    description: 'Comfortable 4-passenger car for airport pickups, city travel, and outstation trips.',
+    suitabilityNote: 'Ideal for small families and individual travellers.',
     passengers: {
       numeral: '04',
       label: 'PASSENGERS',
@@ -52,7 +51,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Airport transportation', 'Family trips', 'Outstation trips'],
+    suitableJourneys: ['Airport pickups and drops', 'Small family trips', 'Outstation travel'],
     tariffId: '4-seater',
     enquiryLabel: 'Enquire 4 Seater Sedan',
     image: siteImages.sedan,
@@ -61,11 +60,10 @@ export const vehicles: readonly VehicleClass[] = [
   {
     id: '9-seater-tavera',
     name: '9 Seater Tavera',
-    vehicleClass: 'Multi-Utility Vehicle',
+    vehicleClass: 'Family MUV',
     filterCategory: 'compact-family',
-    description:
-      'Spacious 9-passenger vehicle that keeps families and small groups together in one car.',
-    suitabilityNote: 'Suitable for comfortable group and family travel.',
+    description: 'Spacious 9-passenger vehicle that keeps families and small groups together in one ride.',
+    suitabilityNote: 'Great for family holidays and temple visits.',
     passengers: {
       numeral: '09',
       label: 'PASSENGERS',
@@ -74,7 +72,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Family trips', 'Pilgrimage tours', 'Outstation trips'],
+    suitableJourneys: ['Family road trips', 'Pilgrimage tours', 'Outstation travel'],
     tariffId: '9-seater',
     enquiryLabel: 'Enquire 9 Seater Tavera',
     image: siteImages.tavera,
@@ -83,11 +81,10 @@ export const vehicles: readonly VehicleClass[] = [
   {
     id: '14-seater-tempo-traveller',
     name: '14 Seater Tempo Traveller',
-    vehicleClass: 'Group Van',
+    vehicleClass: 'Tempo Traveller',
     filterCategory: 'group-van-coach',
-    description:
-      'Practical group van for extended families, pilgrimage groups, and multi-day tours.',
-    suitabilityNote: 'Suitable for larger families and group journeys.',
+    description: 'Practical 14-passenger van for large families, pilgrimage groups, and multi-day tours.',
+    suitabilityNote: 'Comfortable group seating for longer journeys.',
     passengers: {
       numeral: '14',
       label: 'PASSENGERS',
@@ -96,7 +93,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Group travel', 'Family trips', 'Pilgrimage tours'],
+    suitableJourneys: ['Group travel', 'Extended family trips', 'Pilgrimage tours'],
     tariffId: '14-seater',
     enquiryLabel: 'Enquire Tempo Traveller',
     image: siteImages.tempoTraveller,
@@ -105,17 +102,16 @@ export const vehicles: readonly VehicleClass[] = [
   {
     id: '14-seater-mahindra-tourister',
     name: '14 Seater Mahindra Tourister',
-    vehicleClass: 'Tourist Minibus',
+    vehicleClass: 'Minibus',
     filterCategory: 'group-van-coach',
-    description:
-      'Group minibus suited for organized family holidays, pilgrimage circuits, and group tours.',
-    suitabilityNote: 'Suitable for group travel and customized tour packages.',
+    description: 'Group minibus for family outings, temple trips, and group tours.',
+    suitabilityNote: 'Exact seating (14 or 17 seats) is confirmed when booking.',
     passengers: {
       numeral: '14',
       label: 'PASSENGERS',
-      seatingSummary: '14 Passengers (Fleet Spec) · 17-Seater Tariff Pending Confirmation',
+      seatingSummary: '14 Passengers (Fleet List)',
       isConfirmationPending: true,
-      note: 'Requires Business Confirmation: Fleet details list 14 Seater Mahindra Tourister, while tariff notes list 17 Seater Mahindra Tourister. Confirm seating and rate when booking.',
+      note: 'Note: Fleet list shows 14 Seater Mahindra Tourister, while tariff notes also list a 17 Seater Mahindra Tourister. We confirm the exact seating and rate before booking.',
     },
     acAvailable: true,
     nonAcAvailable: true,
@@ -130,9 +126,8 @@ export const vehicles: readonly VehicleClass[] = [
     name: '21 Seater High Tech Coach',
     vehicleClass: 'Tourist Coach',
     filterCategory: 'group-van-coach',
-    description:
-      'Full-size 21-passenger coach for big family trips, pilgrimage groups, and group tours.',
-    suitabilityNote: 'Suitable for larger groups.',
+    description: 'Full 21-passenger coach for large family functions, group holidays, and pilgrimage tours.',
+    suitabilityNote: 'Best suited for larger groups travelling together.',
     passengers: {
       numeral: '21',
       label: 'PASSENGERS',
@@ -141,7 +136,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Group travel', 'Outstation trips', 'Customized tour packages'],
+    suitableJourneys: ['Large group travel', 'Outstation tours', 'Customized tour packages'],
     tariffId: '21-seater',
     enquiryLabel: 'Enquire 21 Seater Coach',
     image: siteImages.highTechCoach,

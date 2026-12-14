@@ -3,19 +3,13 @@ import { Image } from 'astro:assets';
 import { ArrowRight, CircleAlert } from '@lucide/astro';
 import { vehicles, getVehicleTariff } from '../../data/vehicles';
 import VehicleSpecs from '../shared/VehicleSpecs.astro';
-
-const sedan = vehicles.find((v) => v.id === '4-seater-sedan')!;
-const tavera = vehicles.find((v) => v.id === '9-seater-tavera')!;
-const tempo = vehicles.find((v) => v.id === '14-seater-tempo-traveller')!;
-const tourister = vehicles.find((v) => v.id === '14-seater-mahindra-tourister')!;
-const coach = vehicles.find((v) => v.id === '21-seater-high-tech-coach')!;
 ---
 
-<section class="bg-charcoal text-on-charcoal py-16 md:py-section">
+<section class="bg-charcoal text-on-charcoal py-14 md:py-section">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/15 pb-gutter-lg">
-      <div class="flex flex-col gap-gutter-sm">
-        <span class="text-label-md uppercase text-brand-tint">Our Fleet</span>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="text-label-md uppercase text-brand-tint">Vehicles</span>
         <h2 class="text-display-lg text-on-charcoal text-balance">
           Choose Your Vehicle
         </h2>
@@ -24,221 +18,110 @@ const coach = vehicles.find((v) => v.id === '21-seater-high-tech-coach')!;
         href="/fleet"
         class="inline-flex items-center gap-gutter-sm text-brand-tint hover:text-white transition-colors duration-150"
       >
-        <span class="text-label-lg uppercase">View Vehicles</span>
+        <span class="text-label-lg uppercase">All Vehicle Details</span>
         <ArrowRight class="w-4 h-4" aria-hidden="true" />
       </a>
     </div>
 
-    <!-- Top Asymmetric 7/5 Split: 9 Seater Tavera + 4 Seater Sedan & 14 Seater Tempo Traveller -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
-      <article class="lg:col-span-7 flex flex-col justify-between bg-charcoal-soft border border-white/15 rounded-sm overflow-hidden group">
-        <div class="aspect-[16/9] overflow-hidden">
-          <Image
-            src={tavera.image.src}
-            alt={tavera.image.alt}
-            widths={[480, 768, 1024]}
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            format="webp"
-            quality={76}
-            loading="lazy"
-            decoding="async"
-            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
-          />
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+      {
+        vehicles.map((vehicle) => {
+          const tariff = getVehicleTariff(vehicle);
+          return (
+            <article class="bg-charcoal-soft border border-white/15 rounded-sm overflow-hidden flex flex-col justify-between group">
+              <div>
+                <div class="aspect-[4/3] overflow-hidden bg-charcoal">
+                  <Image
+                    src={vehicle.image.src}
+                    alt={vehicle.image.alt}
+                    widths={[400, 640]}
+                    sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw"
+                    format="webp"
+                    quality={78}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
+                  />
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="text-label-sm text-brand-tint uppercase">{vehicle.vehicleClass}</span>
+                    <span class="text-label-sm text-white/75 uppercase">AC &amp; Non-AC</span>
+                  </div>
+                  <h3 class="text-headline-md text-on-charcoal">{vehicle.name}</h3>
+                  <VehicleSpecs
+                    passengers={vehicle.passengers}
+                    vehicleClass={vehicle.vehicleClass}
+                    tariff={tariff}
+                    variant="compact"
+                    surface="charcoal"
+                  />
+                  <p class="text-body-sm text-on-charcoal/85">{vehicle.description}</p>
+                  {
+                    vehicle.passengers.isConfirmationPending && (
+                      <p class="text-body-sm text-brand-tint flex items-start gap-1.5">
+                        <CircleAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>14-seater fleet / 17-seater tariff confirmed on enquiry.</span>
+                      </p>
+                    )
+                  }
+                </div>
+              </div>
+
+              <div class="px-gutter-lg pb-gutter-lg pt-2 flex items-center justify-between gap-3">
+                <a
+                  href={`/contact?vehicle=${encodeURIComponent(vehicle.name)}`}
+                  class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-deep text-white rounded-sm text-label-md uppercase hover:bg-brand-dark transition-colors"
+                >
+                  <span>Enquire</span>
+                  <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={`/fleet#${vehicle.id}`}
+                  class="text-label-sm uppercase text-brand-tint hover:underline"
+                >
+                  Details
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+
+      <article class="bg-brand-dark text-white border border-brand/60 rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="text-label-sm uppercase text-brand-tint">Compare &amp; Book</span>
+          <h3 class="text-headline-md text-white">Not Sure Which Vehicle Fits?</h3>
+          <p class="text-body-sm text-white/90">
+            Tell us your passenger count, pickup point, destination, and AC or Non-AC preference. We will suggest the right vehicle and share the full rate.
+          </p>
         </div>
-        <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md flex-1 justify-between">
-          <div class="flex flex-col gap-gutter-sm">
-            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
-              <span class="text-label-sm text-brand-tint uppercase">{tavera.vehicleClass}</span>
-              <span class="text-label-sm text-white/75 uppercase">AC &amp; Non-AC Available</span>
-            </div>
-            <h3 class="text-headline-lg text-on-charcoal">{tavera.name}</h3>
-            <VehicleSpecs
-              passengers={tavera.passengers}
-              vehicleClass={tavera.vehicleClass}
-              tariff={getVehicleTariff(tavera)}
-              variant="showroom"
-              surface="charcoal"
-            />
-            <p class="text-body-md text-on-charcoal/85 max-w-prose text-pretty">
-              {tavera.description} {tavera.suitabilityNote}
-            </p>
-          </div>
-          <div class="pt-gutter-xs flex flex-wrap items-center gap-4">
-            <a
-              href={`/contact?vehicle=${encodeURIComponent(tavera.name)}`}
-              class="inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase hover:bg-brand-dark border border-brand/50 transition-colors"
-            >
-              <span>{tavera.enquiryLabel}</span>
-              <ArrowRight class="w-4 h-4" aria-hidden="true" />
-            </a>
-            <a href="/tariff" class="text-label-md uppercase text-brand-tint hover:underline">
-              Check Tariff
-            </a>
-          </div>
-        </div>
-      </article>
 
-      <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
-        <article class="flex-1 bg-charcoal-soft border border-white/15 rounded-sm overflow-hidden flex flex-col justify-between group">
-          <div class="aspect-[16/9] overflow-hidden">
-            <Image
-              src={sedan.image.src}
-              alt={sedan.image.alt}
-              widths={[400, 640]}
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              format="webp"
-              quality={76}
-              loading="lazy"
-              decoding="async"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
-            />
+        <div class="border-y border-white/20 py-gutter-md flex flex-col gap-2 text-body-sm text-white/90">
+          <div class="flex justify-between">
+            <span>04 Passengers</span>
+            <span class="font-semibold tabular-nums">AC ₹14 · Non-AC ₹13/km</span>
           </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <h3 class="text-headline-sm text-on-charcoal">{sedan.name}</h3>
-              <span class="text-label-sm text-brand-tint uppercase">{sedan.vehicleClass}</span>
-            </div>
-            <VehicleSpecs
-              passengers={sedan.passengers}
-              vehicleClass={sedan.vehicleClass}
-              tariff={getVehicleTariff(sedan)}
-              variant="compact"
-              surface="charcoal"
-            />
-            <p class="text-body-sm text-on-charcoal/80">{sedan.suitabilityNote}</p>
-            <a
-              href={`/contact?vehicle=${encodeURIComponent(sedan.name)}`}
-              class="inline-flex items-center gap-1.5 text-label-md uppercase text-brand-tint hover:text-white pt-1 w-fit"
-            >
-              <span>{sedan.enquiryLabel}</span>
-              <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+          <div class="flex justify-between">
+            <span>09 Passengers</span>
+            <span class="font-semibold tabular-nums">AC ₹17 · Non-AC ₹16/km</span>
           </div>
-        </article>
-
-        <article class="flex-1 bg-charcoal-soft border border-white/15 rounded-sm overflow-hidden flex flex-col justify-between group">
-          <div class="aspect-[16/9] overflow-hidden">
-            <Image
-              src={tempo.image.src}
-              alt={tempo.image.alt}
-              widths={[400, 640]}
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              format="webp"
-              quality={76}
-              loading="lazy"
-              decoding="async"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
-            />
-          </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-            <div class="flex items-baseline justify-between gap-gutter-sm">
-              <h3 class="text-headline-sm text-on-charcoal">{tempo.name}</h3>
-              <span class="text-label-sm text-brand-tint uppercase">{tempo.vehicleClass}</span>
-            </div>
-            <VehicleSpecs
-              passengers={tempo.passengers}
-              vehicleClass={tempo.vehicleClass}
-              tariff={getVehicleTariff(tempo)}
-              variant="compact"
-              surface="charcoal"
-            />
-            <p class="text-body-sm text-on-charcoal/80">{tempo.suitabilityNote}</p>
-            <a
-              href={`/contact?vehicle=${encodeURIComponent(tempo.name)}`}
-              class="inline-flex items-center gap-1.5 text-label-md uppercase text-brand-tint hover:text-white pt-1 w-fit"
-            >
-              <span>{tempo.enquiryLabel}</span>
-              <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <!-- Bottom 2-Column Group Minibus & Coach Cards (16:9 Top Image — Full Vehicle Visible) -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl pt-gutter-sm">
-      <article class="bg-charcoal-soft border border-white/15 rounded-sm overflow-hidden flex flex-col justify-between group">
-        <div>
-          <div class="aspect-[16/9] overflow-hidden">
-            <Image
-              src={tourister.image.src}
-              alt={tourister.image.alt}
-              widths={[480, 768]}
-              sizes="(min-width: 1024px) 48vw, 100vw"
-              format="webp"
-              quality={76}
-              loading="lazy"
-              decoding="async"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
-            />
-          </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-headline-sm text-on-charcoal">{tourister.name}</h3>
-              <span class="text-label-sm text-brand-tint uppercase">{tourister.vehicleClass}</span>
-            </div>
-            <VehicleSpecs
-              passengers={tourister.passengers}
-              vehicleClass={tourister.vehicleClass}
-              tariff={getVehicleTariff(tourister)}
-              variant="compact"
-              surface="charcoal"
-            />
-            <p class="text-body-sm text-on-charcoal/80">{tourister.suitabilityNote}</p>
-            <p class="text-body-sm text-brand-tint flex items-start gap-1.5">
-              <CircleAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>Fleet lists 14-seater; tariff sheet lists 17-seater (confirmed on enquiry).</span>
-            </p>
+          <div class="flex justify-between">
+            <span>14–21 Passengers</span>
+            <span class="font-semibold tabular-nums">AC ₹23–30 · Non-AC ₹22–26/km</span>
           </div>
         </div>
-        <div class="px-gutter-lg pb-gutter-lg">
+
+        <div class="flex flex-wrap items-center gap-3">
           <a
-            href={`/contact?vehicle=${encodeURIComponent(tourister.name)}`}
-            class="inline-flex items-center gap-1.5 text-label-md uppercase text-brand-tint hover:text-white w-fit"
+            href="/contact"
+            class="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-brand-deep rounded-sm text-label-md uppercase hover:bg-brand-tint transition-colors"
           >
-            <span>{tourister.enquiryLabel}</span>
+            <span>Contact Us</span>
             <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
           </a>
-        </div>
-      </article>
-
-      <article class="bg-brand-dark text-white border border-brand/60 rounded-sm overflow-hidden flex flex-col justify-between group">
-        <div>
-          <div class="aspect-[16/9] overflow-hidden">
-            <Image
-              src={coach.image.src}
-              alt={coach.image.alt}
-              widths={[480, 768]}
-              sizes="(min-width: 1024px) 48vw, 100vw"
-              format="webp"
-              quality={76}
-              loading="lazy"
-              decoding="async"
-              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-450 ease-out"
-            />
-          </div>
-          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="text-headline-sm text-white">{coach.name}</h3>
-              <span class="text-label-sm text-brand-tint uppercase">{coach.vehicleClass}</span>
-            </div>
-            <VehicleSpecs
-              passengers={coach.passengers}
-              vehicleClass={coach.vehicleClass}
-              tariff={getVehicleTariff(coach)}
-              variant="compact"
-              surface="charcoal"
-            />
-            <p class="text-body-sm text-white/90">{coach.description} {coach.suitabilityNote}</p>
-          </div>
-        </div>
-        <div class="px-gutter-lg pb-gutter-lg">
-          <a
-            href={`/contact?vehicle=${encodeURIComponent(coach.name)}`}
-            class="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-brand-deep rounded-sm text-label-md uppercase hover:bg-brand-tint transition-colors w-fit"
-          >
-            <span>{coach.enquiryLabel}</span>
-            <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+          <a href="/tariff" class="text-label-sm uppercase text-brand-tint hover:underline">
+            Full Tariff
           </a>
         </div>
       </article>
