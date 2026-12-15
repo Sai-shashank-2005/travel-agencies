@@ -12,22 +12,19 @@ const defaultMailto = buildMailtoUrl({
 });
 
 const vehicleOptions = [
-  { value: '4 Seater Sedan', label: '4 Seater Sedan (AC ₹14/km · Non-AC ₹13/km)' },
-  { value: '9 Seater Tavera', label: '9 Seater Tavera (AC ₹17/km · Non-AC ₹16/km)' },
-  { value: '14 Seater Tempo Traveller', label: '14 Seater Tempo Traveller (AC ₹24/km · Non-AC ₹23/km)' },
-  { value: '14 Seater Mahindra Tourister', label: '14 Seater Mahindra Tourister (AC ₹24/km · Non-AC ₹23/km)' },
-  {
-    value: '17 Seater Mahindra Tourister (Capacity Confirmation Pending)',
-    label: '17 Seater Mahindra Tourister* (AC ₹23/km · Non-AC ₹22/km — To Confirm)',
-  },
-  { value: '21 Seater High Tech Coach', label: '21 Seater High Tech Coach (AC ₹30/km · Non-AC ₹26/km)' },
+  { value: '4-seater Sedan', label: '4-seater Sedan (AC ₹14/km · Non-AC ₹13/km)' },
+  { value: '9-seater Tavera', label: '9-seater Tavera (AC ₹17/km · Non-AC ₹16/km)' },
+  { value: '14-seater Tempo Traveller', label: '14-seater Tempo Traveller (AC ₹24/km · Non-AC ₹23/km)' },
+  { value: '14-seater Mahindra Tourister', label: '14-seater Mahindra Tourister (AC ₹24/km · Non-AC ₹23/km)' },
+  { value: '17-seater Mahindra Tourister', label: '17-seater Mahindra Tourister (AC ₹23/km · Non-AC ₹22/km)' },
+  { value: '21-seater High-Tech Coach', label: '21-seater High-Tech Coach (AC ₹30/km · Non-AC ₹26/km)' },
   { value: 'Need Vehicle Recommendation', label: 'Need Help Choosing a Vehicle' },
 ];
 ---
 
 <BaseLayout
   title="Contact"
-  description="Contact MD HOLIDAYS — Tours and Travels for 4, 9, 14, and 21 passenger vehicle rentals, AC & Non-AC pricing, and tour packages."
+  description="Contact MD HOLIDAYS — Tours and Travels for 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 14 & 17-seater Mahindra Tourister, and 21-seater High-Tech Coach rentals."
 >
   <section class="py-14 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
@@ -57,7 +54,7 @@ const vehicleOptions = [
                 </a>
               ) : (
                 <p class="text-body-md text-white/80">
-                  Phone number will be added here once confirmed by MD HOLIDAYS.
+                  Submit the enquiry form to prepare your booking request.
                 </p>
               )
             }
@@ -75,14 +72,14 @@ const vehicleOptions = [
                 </a>
               ) : (
                 <p class="text-body-sm text-white/75">
-                  Use the enquiry form on this page to prepare and copy your trip message.
+                  Copy your formatted enquiry message directly after submitting the form.
                 </p>
               )
             }
           </div>
 
           <div class="border-t border-white/15 pt-gutter-lg flex flex-col gap-gutter-sm">
-            <span class="text-label-md uppercase text-brand-tint">Email</span>
+            <span class="text-label-md uppercase text-brand-tint">Billing Summary</span>
             {
               siteConfig.email && defaultMailto ? (
                 <a
@@ -93,8 +90,8 @@ const vehicleOptions = [
                   <span>{siteConfig.email}</span>
                 </a>
               ) : (
-                <p class="text-body-sm text-white/75">
-                  Email address will be listed here once confirmed by MD HOLIDAYS.
+                <p class="text-body-sm text-white/80">
+                  AC &amp; Non-AC per-km rates plus daily driver allowance (Driver Bata) apply. Toll and parking charges are paid by the customer.
                 </p>
               )
             }
@@ -105,7 +102,7 @@ const vehicleOptions = [
             <div class="flex items-start gap-gutter-sm text-body-md text-white/90">
               <MapPin class="w-4 h-4 text-brand-tint shrink-0 mt-1" aria-hidden="true" />
               <span>
-                {siteConfig.location.address ?? 'Office address will be added here once confirmed.'}
+                {siteConfig.location.address ?? 'MD HOLIDAYS — Tours and Travels'}
               </span>
             </div>
             {
@@ -224,7 +221,7 @@ const vehicleOptions = [
                 name="pickup"
                 type="text"
                 required
-                placeholder="City, airport, or address"
+                placeholder="City or pickup address"
                 aria-describedby="error-pickup"
                 class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
               />
@@ -403,28 +400,31 @@ const vehicleOptions = [
     const copyBtn = document.getElementById('copy-enquiry-btn') as HTMLButtonElement | null;
     const emailBtn = document.getElementById('send-email-btn') as HTMLAnchorElement | null;
 
+    function toLocalYmd(d: Date): string {
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
     const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const dd = String(today.getDate()).padStart(2, '0');
-    travelDateEl.min = `${yyyy}-${mm}-${dd}`;
+    travelDateEl.min = toLocalYmd(today);
 
     const params = new URLSearchParams(window.location.search);
     const paramVehicle = params.get('vehicle');
     const paramAc = params.get('acPreference');
-    const paramPackage = params.get('package');
     const paramPickup = params.get('pickup');
     const paramDest = params.get('destination');
     const paramDate = params.get('travelDate');
 
     if (paramPickup) pickupEl.value = paramPickup;
     if (paramDest) destinationEl.value = paramDest;
-    if (paramDate) {
+    if (paramDate && /^\d{4}-\d{2}-\d{2}$/.test(paramDate)) {
       travelDateEl.value = paramDate;
     } else if (!travelDateEl.value) {
       const d = new Date();
       d.setDate(d.getDate() + 7);
-      travelDateEl.value = d.toISOString().split('T')[0] ?? '';
+      travelDateEl.value = toLocalYmd(d);
     }
 
     if (paramVehicle) {
@@ -439,10 +439,6 @@ const vehicleOptions = [
         (opt) => opt.value.toLowerCase() === paramAc.toLowerCase()
       );
       if (matchAc) acEl.value = matchAc.value;
-    }
-
-    if (paramPackage && !messageEl.value) {
-      messageEl.value = `Interested Tour Package: ${paramPackage}`;
     }
 
     const fieldMap: Record<keyof ContactFormData, HTMLElement> = {

@@ -1,15 +1,15 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, CircleAlert } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { vehicles, getVehicleTariff } from '../../data/vehicles';
 import VehicleSpecs from '../shared/VehicleSpecs.astro';
 ---
 
-<section class="bg-charcoal text-on-charcoal py-14 md:py-section">
+<section class="bg-charcoal text-on-charcoal py-14 md:py-section border-t border-white/10">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/15 pb-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
-        <span class="text-label-md uppercase text-brand-tint">Vehicles</span>
+        <span class="text-label-md uppercase text-brand-tint">Our Fleet</span>
         <h2 class="text-display-lg text-on-charcoal text-balance">
           Choose Your Vehicle
         </h2>
@@ -57,18 +57,10 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
                     surface="charcoal"
                   />
                   <p class="text-body-sm text-on-charcoal/85">{vehicle.description}</p>
-                  {
-                    vehicle.passengers.isConfirmationPending && (
-                      <p class="text-body-sm text-brand-tint flex items-start gap-1.5">
-                        <CircleAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>14-seater fleet / 17-seater pricing confirmed on enquiry.</span>
-                      </p>
-                    )
-                  }
                 </div>
               </div>
 
-              <div class="px-gutter-lg pb-gutter-lg pt-2 flex items-center justify-between gap-3">
+              <div class="px-gutter-lg pb-gutter-lg pt-2 flex items-center justify-between gap-3 border-t border-white/10 mt-1">
                 <a
                   href={`/contact?vehicle=${encodeURIComponent(vehicle.name)}`}
                   class="group/btn inline-flex items-center gap-1.5 px-4 py-2 bg-brand-deep text-white rounded-sm text-label-md uppercase hover:bg-brand-dark transition-colors"
@@ -80,51 +72,13 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
                   href={`/fleet#${vehicle.id}`}
                   class="text-label-sm uppercase text-brand-tint hover:underline"
                 >
-                  Details
+                  View Details
                 </a>
               </div>
             </article>
           );
         })
       }
-
-      <article data-reveal class="bg-brand-dark text-white border border-brand/60 rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-200">
-        <div class="flex flex-col gap-gutter-sm">
-          <span class="text-label-sm uppercase text-brand-tint">Compare &amp; Book</span>
-          <h3 class="text-headline-md text-white">Not Sure Which Vehicle Fits?</h3>
-          <p class="text-body-sm text-white/90">
-            Tell us your passenger count, pickup point, destination, and AC or Non-AC preference. We will suggest the right vehicle and share the full rate.
-          </p>
-        </div>
-
-        <div class="border-y border-white/20 py-gutter-md flex flex-col gap-2 text-body-sm text-white/90">
-          <div class="flex justify-between">
-            <span>04 Passengers</span>
-            <span class="font-semibold tabular-nums">AC ₹14 · Non-AC ₹13/km</span>
-          </div>
-          <div class="flex justify-between">
-            <span>09 Passengers</span>
-            <span class="font-semibold tabular-nums">AC ₹17 · Non-AC ₹16/km</span>
-          </div>
-          <div class="flex justify-between">
-            <span>14–21 Passengers</span>
-            <span class="font-semibold tabular-nums">AC ₹23–30 · Non-AC ₹22–26/km</span>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href="/contact"
-            class="group/btn inline-flex items-center gap-1.5 px-4 py-2 bg-white text-brand-deep rounded-sm text-label-md uppercase hover:bg-brand-tint transition-colors"
-          >
-            <span>Contact Us</span>
-            <ArrowRight class="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" aria-hidden="true" />
-          </a>
-          <a href="/pricing" class="text-label-sm uppercase text-brand-tint hover:underline">
-            Full Pricing
-          </a>
-        </div>
-      </article>
     </div>
   </div>
 </section>

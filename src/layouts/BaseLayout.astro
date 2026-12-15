@@ -34,17 +34,12 @@ const structuredData: Record<string, unknown> = {
   description: seoDefaults.defaultDescription,
   url: siteOrigin,
   serviceType: [
-    'Sedan rental',
-    'Tavera rental',
-    'Tempo Traveller rental',
-    'Mahindra Tourister rental',
-    'Tourist coach rental',
-    'Outstation trips',
-    'Family trips',
-    'Group travel',
-    'Pilgrimage tours',
-    'Airport transportation',
-    'Customized tour packages',
+    '4-seater Sedan rental',
+    '9-seater Tavera rental',
+    '14-seater Tempo Traveller rental',
+    '14-seater Mahindra Tourister rental',
+    '17-seater Mahindra Tourister rental',
+    '21-seater High-Tech Coach rental',
   ],
   ...(siteConfig.phoneDisplay ? { telephone: siteConfig.phoneDisplay } : {}),
   ...(siteConfig.email ? { email: siteConfig.email } : {}),
@@ -186,7 +181,7 @@ const structuredData: Record<string, unknown> = {
                 }
               });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+            { threshold: 0.02, rootMargin: '0px 0px -12px 0px' }
           );
 
           revealNodes.forEach((el) => observer.observe(el));

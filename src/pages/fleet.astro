@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, MessageCircle, Check, CircleAlert } from '@lucide/astro';
+import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import VehicleSpecs from '../components/shared/VehicleSpecs.astro';
@@ -10,7 +10,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 
 <BaseLayout
   title="Vehicles"
-  description="MD HOLIDAYS vehicles: 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach."
+  description="MD HOLIDAYS vehicles: 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 14-seater Mahindra Tourister, 17-seater Mahindra Tourister, and 21-seater High-Tech Coach."
   bodyClass="bg-charcoal text-on-charcoal"
 >
   <section class="py-14 md:py-section border-b border-white/15">
@@ -24,7 +24,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         </div>
         <div class="lg:col-span-4 flex flex-col gap-3">
           <p class="text-body-md text-on-charcoal/80 text-pretty">
-            Select from 04, 09, 14, and 21-passenger vehicles with AC and Non-AC options.
+            Select from 04, 09, 14, 17, and 21-passenger vehicles with AC and Non-AC options.
           </p>
           <a href="/pricing" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
             Check Full Pricing &rarr;
@@ -41,10 +41,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
               aria-selected={idx === 0 ? 'true' : 'false'}
               data-fleet-filter={cat.id}
               class:list={[
-                'fleet-filter px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider transition-colors duration-150 cursor-pointer',
+                'fleet-filter px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider border transition-colors duration-150 cursor-pointer',
                 idx === 0
-                  ? 'bg-brand-deep text-white border border-brand/50'
-                  : 'border border-white/25 text-on-charcoal/85 hover:border-brand-tint',
+                  ? 'bg-brand-deep text-white border-brand/60'
+                  : 'border-white/25 text-on-charcoal/85 hover:border-brand-tint',
               ]}
             >
               {cat.label}
@@ -65,7 +65,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
             subject: `Vehicle Enquiry — ${vehicle.name}`,
             vehicle: vehicle.name,
             tariffNote: tariff
-              ? `AC ₹${tariff.acRatePerKm}/km · Non-AC ₹${tariff.nonAcRatePerKm}/km · Driver Allowance ₹${tariff.driverAllowancePerDay}/day`
+              ? `AC ₹${tariff.acRatePerKm}/km · Non-AC ₹${tariff.nonAcRatePerKm}/km · Driver Bata ₹${tariff.driverAllowancePerDay}/day`
               : undefined,
           });
           return (
@@ -105,14 +105,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
               >
                 <div class="flex items-center justify-between gap-gutter-sm">
                   <span class="text-label-md uppercase text-brand-tint">{vehicle.vehicleClass}</span>
-                  <span class="text-label-sm uppercase text-on-charcoal/70">AC &amp; Non-AC</span>
+                  <span class="text-label-sm uppercase text-on-charcoal/75">AC &amp; Non-AC</span>
                 </div>
 
                 <h2 class="text-headline-lg text-on-charcoal">{vehicle.name}</h2>
 
                 <p class="text-body-md text-on-charcoal/85 text-pretty">
-                  {vehicle.description}{' '}
-                  <span class="text-brand-tint">{vehicle.suitabilityNote}</span>
+                  {vehicle.description}
                 </p>
 
                 <VehicleSpecs
@@ -123,23 +122,11 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                   surface="charcoal"
                 />
 
-                {
-                  vehicle.passengers.isConfirmationPending && vehicle.passengers.note && (
-                    <div
-                      role="note"
-                      class="p-4 rounded-sm border border-brand bg-brand/15 flex items-start gap-2.5 text-body-sm text-brand-tint"
-                    >
-                      <CircleAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{vehicle.passengers.note}</span>
-                    </div>
-                  )
-                }
-
-                <ul class="flex flex-col gap-gutter-xs" aria-label={`Suitable trips for ${vehicle.name}`}>
-                  {vehicle.suitableJourneys.map((journey) => (
+                <ul class="flex flex-col gap-gutter-xs" aria-label={`Rate details for ${vehicle.name}`}>
+                  {vehicle.rentalTerms.map((term) => (
                     <li class="flex items-start gap-gutter-sm text-body-sm text-on-charcoal/85">
                       <Check class="w-4 h-4 text-brand-tint shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{journey}</span>
+                      <span>{term}</span>
                     </li>
                   ))}
                 </ul>
@@ -181,7 +168,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   <EnquiryCTA
     eyebrow="Pricing & Booking"
     title="Compare AC & Non-AC Rates"
-    description="See per-kilometre rates, daily driver allowances, and toll and parking rules on our Pricing page."
+    description="See per-kilometre rates, daily driver allowance (Driver Bata), and toll and parking rules on our Pricing page."
     subject="Vehicle & Pricing Enquiry"
   />
 </BaseLayout>
@@ -204,13 +191,11 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
       filterBtns.forEach((btn) => {
         const isActive = btn.getAttribute('data-fleet-filter') === cat;
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        if (isActive) {
-          btn.classList.add('bg-brand-deep', 'text-white');
-          btn.classList.remove('border-white/25', 'text-on-charcoal/85');
-        } else {
-          btn.classList.remove('bg-brand-deep', 'text-white');
-          btn.classList.add('border', 'border-white/25', 'text-on-charcoal/85');
-        }
+        btn.classList.toggle('bg-brand-deep', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('border-brand/60', isActive);
+        btn.classList.toggle('border-white/25', !isActive);
+        btn.classList.toggle('text-on-charcoal/85', !isActive);
       });
 
       items.forEach((item) => {

@@ -2,12 +2,13 @@
 import { MessageCircle, ArrowRight } from '@lucide/astro';
 import { siteConfig } from '../../data/site';
 
-const journeyModes = [
-  { id: 'Outstation Trip', label: 'Outstation Trips' },
-  { id: 'Family Trip', label: 'Family Trips' },
-  { id: 'Pilgrimage Tour', label: 'Pilgrimage Tours' },
-  { id: 'Airport Transportation', label: 'Airport Pickup / Drop' },
-  { id: 'Customized Tour Package', label: 'Customized Package' },
+const vehicleTabs = [
+  { id: '4-seater Sedan', label: '04 Seater Sedan' },
+  { id: '9-seater Tavera', label: '09 Seater Tavera' },
+  { id: '14-seater Tempo Traveller', label: '14 Seater Tempo' },
+  { id: '14-seater Mahindra Tourister', label: '14 Seater Tourister' },
+  { id: '17-seater Mahindra Tourister', label: '17 Seater Tourister' },
+  { id: '21-seater High-Tech Coach', label: '21 Seater Coach' },
 ];
 ---
 
@@ -18,12 +19,12 @@ const journeyModes = [
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
       <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
-        <span class="text-label-md uppercase text-brand-deep">Quick Trip Enquiry</span>
-        <h2 class="text-display-lg text-charcoal text-balance">Plan Your Trip</h2>
+        <span class="text-label-md uppercase text-brand-deep">Quick Booking Enquiry</span>
+        <h2 class="text-display-lg text-charcoal text-balance">Request a Vehicle Quote</h2>
       </div>
       <div class="lg:col-span-5">
         <p class="text-body-md text-light-on-surface-variant text-pretty">
-          Select your trip type, pickup point, destination, and vehicle to prepare a booking enquiry.
+          Select a vehicle, AC or Non-AC option, pickup point, destination, and date to prepare your enquiry.
         </p>
       </div>
     </div>
@@ -31,24 +32,24 @@ const journeyModes = [
     <div data-reveal style="--reveal-delay: 80ms" class="flex flex-col gap-gutter-lg">
       <div
         role="tablist"
-        aria-label="Trip categories"
-        class="flex flex-wrap items-center gap-gutter-lg border-b border-light-outline-variant"
+        aria-label="Vehicle selection"
+        class="flex flex-wrap items-center gap-x-gutter-lg gap-y-2 border-b border-light-outline-variant"
       >
         {
-          journeyModes.map((mode, idx) => (
+          vehicleTabs.map((tab, idx) => (
             <button
               type="button"
               role="tab"
               aria-selected={idx === 0 ? 'true' : 'false'}
-              data-journey-tab={mode.id}
+              data-journey-tab={tab.id}
               class:list={[
-                'journey-tab pb-gutter-sm border-b-2 uppercase tracking-wider transition-colors duration-150 cursor-pointer',
+                'journey-tab pb-gutter-sm border-b-2 uppercase tracking-wider transition-colors duration-150 cursor-pointer whitespace-nowrap',
                 idx === 0
                   ? 'border-brand-deep text-brand-deep'
                   : 'border-transparent text-light-on-surface-variant hover:text-charcoal',
               ]}
             >
-              <span class="text-label-md">{mode.label}</span>
+              <span class="text-label-md">{tab.label}</span>
             </button>
           ))
         }
@@ -65,7 +66,7 @@ const journeyModes = [
             id="journey-pickup-input"
             name="pickup"
             type="text"
-            placeholder="City or airport"
+            placeholder="Pickup city or point"
             required
             class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
           />
@@ -77,7 +78,7 @@ const journeyModes = [
             id="journey-dest-input"
             name="destination"
             type="text"
-            placeholder="Where are you going?"
+            placeholder="Destination"
             required
             class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
           />
@@ -100,12 +101,12 @@ const journeyModes = [
             name="vehicle"
             class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
           >
-            <option value="4 Seater Sedan">4 Seater Sedan (AC ₹14 / Non-AC ₹13)</option>
-            <option value="9 Seater Tavera">9 Seater Tavera (AC ₹17 / Non-AC ₹16)</option>
-            <option value="14 Seater Tempo Traveller">14 Seater Tempo Traveller (AC ₹24 / Non-AC ₹23)</option>
-            <option value="14 Seater Mahindra Tourister">14 Seater Mahindra Tourister (AC ₹24 / Non-AC ₹23)</option>
-            <option value="17 Seater Mahindra Tourister (Capacity Confirmation Pending)">17 Seater Tourister* (AC ₹23 / Non-AC ₹22)</option>
-            <option value="21 Seater High Tech Coach">21 Seater High Tech Coach (AC ₹30 / Non-AC ₹26)</option>
+            <option value="4-seater Sedan">4-seater Sedan (AC ₹14 / Non-AC ₹13)</option>
+            <option value="9-seater Tavera">9-seater Tavera (AC ₹17 / Non-AC ₹16)</option>
+            <option value="14-seater Tempo Traveller">14-seater Tempo Traveller (AC ₹24 / Non-AC ₹23)</option>
+            <option value="14-seater Mahindra Tourister">14-seater Mahindra Tourister (AC ₹24 / Non-AC ₹23)</option>
+            <option value="17-seater Mahindra Tourister">17-seater Mahindra Tourister (AC ₹23 / Non-AC ₹22)</option>
+            <option value="21-seater High-Tech Coach">21-seater High-Tech Coach (AC ₹30 / Non-AC ₹26)</option>
           </select>
         </label>
 
@@ -138,7 +139,7 @@ const journeyModes = [
         class="p-gutter-lg bg-charcoal text-on-charcoal rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md"
       >
         <p class="text-body-md text-on-charcoal">
-          Trip summary for <strong id="journey-mode-label" class="text-brand-tint">Outstation Trip</strong>:
+          Enquiry summary for <strong id="journey-mode-label" class="text-brand-tint">4-seater Sedan</strong>:
           <span id="journey-summary-text" class="text-white/90"></span>
         </p>
         <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
@@ -171,6 +172,13 @@ const journeyModes = [
 </section>
 
 <script>
+  function toLocalYmd(d: Date): string {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
   function initJourneyDiscovery() {
     const form = document.getElementById('journey-form') as HTMLFormElement | null;
     if (!form || form.dataset.bound === 'true') return;
@@ -188,35 +196,40 @@ const journeyModes = [
     const waLink = document.getElementById('journey-whatsapp-link') as HTMLAnchorElement | null;
     const contactLink = document.getElementById('journey-contact-link') as HTMLAnchorElement | null;
 
-    let activeMode = 'Outstation Trip';
-
     if (dateInput) {
       const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const dd = String(today.getDate()).padStart(2, '0');
-      dateInput.min = `${yyyy}-${mm}-${dd}`;
+      dateInput.min = toLocalYmd(today);
 
       if (!dateInput.value) {
         const d = new Date();
         d.setDate(d.getDate() + 7);
-        dateInput.value = d.toISOString().split('T')[0] ?? '';
+        dateInput.value = toLocalYmd(d);
       }
+    }
+
+    function selectTab(vehicleId: string) {
+      tabs.forEach((t) => {
+        const match = t.getAttribute('data-journey-tab') === vehicleId;
+        t.setAttribute('aria-selected', match ? 'true' : 'false');
+        t.classList.toggle('border-brand-deep', match);
+        t.classList.toggle('text-brand-deep', match);
+        t.classList.toggle('border-transparent', !match);
+        t.classList.toggle('text-light-on-surface-variant', !match);
+      });
     }
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        tabs.forEach((t) => {
-          t.setAttribute('aria-selected', 'false');
-          t.classList.remove('border-brand-deep', 'text-brand-deep');
-          t.classList.add('border-transparent', 'text-light-on-surface-variant');
-        });
-        tab.setAttribute('aria-selected', 'true');
-        tab.classList.add('border-brand-deep', 'text-brand-deep');
-        tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
-
-        activeMode = tab.getAttribute('data-journey-tab') || 'Outstation Trip';
+        const vehicleId = tab.getAttribute('data-journey-tab') || '4-seater Sedan';
+        selectTab(vehicleId);
+        if (vehicleInput) {
+          vehicleInput.value = vehicleId;
+        }
       });
+    });
+
+    vehicleInput?.addEventListener('change', () => {
+      selectTab(vehicleInput.value);
     });
 
     if (feedback) {
@@ -224,19 +237,19 @@ const journeyModes = [
         e.preventDefault();
         const pickup = pickupInput?.value.trim() || 'Pickup TBD';
         const dest = destInput?.value.trim() || 'Destination TBD';
-        const date = dateInput?.value || 'Flexible Dates';
-        const vehicle = vehicleInput?.value || '4 Seater Sedan';
+        const date = dateInput?.value || '';
+        const vehicle = vehicleInput?.value || '4-seater Sedan';
         const acPreference = acInput?.value || 'AC';
         const waNum = (form.getAttribute('data-whatsapp') || '').replace(/\D/g, '');
 
-        if (modeLabel) modeLabel.textContent = activeMode;
+        if (modeLabel) modeLabel.textContent = vehicle;
         if (summaryText) {
-          summaryText.textContent = `${pickup} -> ${dest} · ${vehicle} (${acPreference}) · ${date}`;
+          summaryText.textContent = `${pickup} -> ${dest} · ${acPreference}${date ? ` · ${date}` : ''}`;
         }
 
         if (waLink && waNum) {
           const msg = encodeURIComponent(
-            `Hello MD HOLIDAYS (Tours and Travels), I would like to enquire about ${activeMode}.\nPickup: ${pickup}\nDestination: ${dest}\nDate: ${date}\nVehicle: ${vehicle}\nAC/Non-AC: ${acPreference}`
+            `Hello MD HOLIDAYS (Tours and Travels), I would like to enquire about a vehicle rental.\nVehicle: ${vehicle}\nAC/Non-AC: ${acPreference}\nPickup: ${pickup}\nDestination: ${dest}${date ? `\nDate: ${date}` : ''}`
           );
           waLink.href = `https://wa.me/${waNum}?text=${msg}`;
         }
@@ -244,10 +257,10 @@ const journeyModes = [
         const params = new URLSearchParams({
           pickup,
           destination: dest,
-          travelDate: date,
           vehicle,
           acPreference,
         });
+        if (date) params.set('travelDate', date);
         if (contactLink) contactLink.href = `/contact?${params.toString()}`;
 
         feedback.classList.remove('animate-panel-enter');

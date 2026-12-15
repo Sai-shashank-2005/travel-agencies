@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, MessageCircle, CircleAlert, Info } from '@lucide/astro';
+import { ArrowRight, MessageCircle, Info } from '@lucide/astro';
 import { tariffData, tariffConditions } from '../../data/tariffs';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 
@@ -24,7 +24,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
         {tariffConditions.tollAndParkingNotice}
       </p>
       <p class="text-body-sm text-light-on-surface-variant">
-        AC and Non-AC per-kilometre rates and daily driver allowance apply for each vehicle category below.
+        AC and Non-AC per-kilometre rates and daily driver allowance (Driver Bata) apply for each vehicle category below.
       </p>
     </div>
   </div>
@@ -38,7 +38,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
           <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Vehicle Models</th>
           <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">AC / km</th>
           <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Non-AC / km</th>
-          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Driver Allowance / day</th>
+          <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider">Driver Bata / day</th>
           {!compactPreview && (
             <th scope="col" class="py-4 px-5 text-label-md uppercase tracking-wider text-right">Enquire</th>
           )}
@@ -51,16 +51,12 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
               subject: `${row.seatCategoryLabel} Pricing Enquiry (AC)`,
               vehicle: row.associatedVehicle,
               acPreference: 'AC',
-              tariffNote: `AC ₹${row.acRatePerKm}/km | Driver Allowance ₹${row.driverAllowancePerDay}/day`,
+              tariffNote: `AC ₹${row.acRatePerKm}/km | Non-AC ₹${row.nonAcRatePerKm}/km | Driver Bata ₹${row.driverAllowancePerDay}/day`,
             });
-            const contactHref = `/contact?vehicle=${encodeURIComponent(
-              row.isDiscrepancyPending
-                ? '17 Seater Mahindra Tourister (Capacity Confirmation Pending)'
-                : row.associatedVehicle.split(' / ')[0]!
-            )}`;
+            const contactHref = `/contact?vehicle=${encodeURIComponent(row.enquiryVehicle)}`;
 
             return (
-              <tr class:list={[row.isDiscrepancyPending ? 'bg-brand-soft/65' : 'bg-white hover:bg-brand-soft/30 transition-colors']}>
+              <tr class="bg-white hover:bg-brand-soft/35 transition-colors">
                 <td class="py-4 px-5 align-top">
                   <div class="flex items-baseline gap-2">
                     <span class="text-2xl font-bold leading-none text-brand-deep tabular-nums">
@@ -74,9 +70,6 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
                 </td>
                 <td class="py-4 px-5 align-top max-w-xs">
                   <p class="text-body-md font-medium text-charcoal">{row.associatedVehicle}</p>
-                  {row.clarificationNote && (
-                    <p class="text-body-sm text-brand-deep mt-1 leading-snug">{row.clarificationNote}</p>
-                  )}
                 </td>
                 <td class="py-4 px-5 align-top">
                   <span class="text-headline-sm text-charcoal tabular-nums">₹{row.acRatePerKm}</span>
@@ -132,23 +125,14 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
           subject: `${row.seatCategoryLabel} Pricing Enquiry (AC)`,
           vehicle: row.associatedVehicle,
           acPreference: 'AC',
-          tariffNote: `AC ₹${row.acRatePerKm}/km | Driver Allowance ₹${row.driverAllowancePerDay}/day`,
+          tariffNote: `AC ₹${row.acRatePerKm}/km | Non-AC ₹${row.nonAcRatePerKm}/km | Driver Bata ₹${row.driverAllowancePerDay}/day`,
         });
-        const contactHref = `/contact?vehicle=${encodeURIComponent(
-          row.isDiscrepancyPending
-            ? '17 Seater Mahindra Tourister (Capacity Confirmation Pending)'
-            : row.associatedVehicle.split(' / ')[0]!
-        )}`;
+        const contactHref = `/contact?vehicle=${encodeURIComponent(row.enquiryVehicle)}`;
 
         return (
           <article
             data-reveal
-            class:list={[
-              'rounded-sm border p-5 flex flex-col gap-4 transition-colors duration-150',
-              row.isDiscrepancyPending
-                ? 'border-brand bg-brand-soft/65'
-                : 'border-light-outline-variant bg-white hover:border-brand-border',
-            ]}
+            class="rounded-sm border border-light-outline-variant bg-white hover:border-brand-border p-5 flex flex-col gap-4 transition-colors duration-150"
           >
             <div class="border-b border-light-outline-variant pb-3">
               <div class="flex items-baseline gap-2">
@@ -176,7 +160,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
               </div>
               <div class="flex flex-col justify-between">
                 <dt class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant whitespace-nowrap">
-                  Driver / day
+                  Bata / day
                 </dt>
                 <dd class="text-title-lg text-charcoal tabular-nums mt-1">
                   ₹{row.driverAllowancePerDay}
@@ -184,15 +168,11 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
               </div>
             </dl>
 
-            {row.clarificationNote && (
-              <p class="text-body-sm text-brand-deep leading-snug">{row.clarificationNote}</p>
-            )}
-
             {!compactPreview && (
               <div class="flex flex-wrap items-center gap-2.5">
                 <a
                   href={contactHref}
-                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
                 >
                   <span>Enquire</span>
                   <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
@@ -234,14 +214,20 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
           </ul>
         </div>
 
-        <div class="p-gutter-lg rounded-sm border border-brand-border bg-brand-soft flex flex-col gap-3">
-          <div class="flex items-center gap-2 text-brand-deep">
-            <CircleAlert class="w-4 h-4 shrink-0" aria-hidden="true" />
-            <h2 class="text-title-lg">Mahindra Tourister Seating Note</h2>
+        <div class="p-gutter-lg rounded-sm border border-brand-border bg-brand-soft flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <h2 class="text-title-lg text-brand-deep">Customer-Paid Charges</h2>
+            <p class="text-body-sm text-charcoal leading-relaxed">
+              Toll charges and parking charges are paid directly by the customer during the journey, in addition to the per-kilometre rate and daily driver allowance (Driver Bata).
+            </p>
           </div>
-          <p class="text-body-sm text-charcoal leading-relaxed">
-            {tariffConditions.discrepancySummary}
-          </p>
+          <a
+            href="/contact"
+            class="group inline-flex items-center gap-2 text-label-md uppercase text-brand-deep hover:underline w-fit"
+          >
+            <span>Send Booking Enquiry</span>
+            <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
+          </a>
         </div>
       </div>
     )
@@ -254,7 +240,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
           href="/contact"
           class="group inline-flex items-center gap-2 px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors"
         >
-          <span>Request Trip Quote</span>
+          <span>Request Vehicle Quote</span>
           <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
         </a>
         <a
