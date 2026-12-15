@@ -8,8 +8,6 @@ export interface VehicleCapacitySpec {
   readonly numeral: string;
   readonly label: 'PASSENGERS';
   readonly seatingSummary: string;
-  readonly isConfirmationPending: boolean;
-  readonly note?: string;
 }
 
 export interface VehicleClass {
@@ -18,129 +16,153 @@ export interface VehicleClass {
   readonly vehicleClass: string;
   readonly filterCategory: Exclude<FleetFilterCategory, 'all'>;
   readonly description: string;
-  readonly suitabilityNote: string;
   readonly passengers: VehicleCapacitySpec;
   readonly acAvailable: boolean;
   readonly nonAcAvailable: boolean;
-  readonly suitableJourneys: readonly string[];
+  readonly rentalTerms: readonly string[];
   readonly tariffId: string;
   readonly enquiryLabel: string;
   readonly image: ImageAsset;
-  readonly featuredOnHome: boolean;
 }
 
 export const fleetCategories: readonly { id: FleetFilterCategory; label: string }[] = [
-  { id: 'all', label: 'All Vehicles (5)' },
-  { id: 'compact-family', label: '04–09 Passengers' },
-  { id: 'group-van-coach', label: '14–21 Passengers' },
+  { id: 'all', label: 'All Vehicles (6)' },
+  { id: 'compact-family', label: '04–09 Passengers (2)' },
+  { id: 'group-van-coach', label: '14–21 Passengers (4)' },
 ];
 
 export const vehicles: readonly VehicleClass[] = [
   {
     id: '4-seater-sedan',
-    name: '4 Seater Sedan',
+    name: '4-seater Sedan',
     vehicleClass: 'Sedan',
     filterCategory: 'compact-family',
-    description: 'Comfortable 4-passenger car for airport pickups, city travel, and outstation trips.',
-    suitabilityNote: 'Ideal for small families and individual travellers.',
+    description: '4-passenger sedan available in AC and Non-AC options with per-kilometre pricing.',
     passengers: {
       numeral: '04',
       label: 'PASSENGERS',
       seatingSummary: '04 Passengers',
-      isConfirmationPending: false,
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Airport pickups and drops', 'Small family trips', 'Outstation travel'],
+    rentalTerms: [
+      'AC ₹14/km · Non-AC ₹13/km',
+      'Daily driver allowance (Driver Bata): ₹500/day',
+      'Toll and parking charges paid by customer',
+    ],
     tariffId: '4-seater',
-    enquiryLabel: 'Enquire 4 Seater Sedan',
+    enquiryLabel: 'Enquire 4-seater Sedan',
     image: siteImages.sedan,
-    featuredOnHome: true,
   },
   {
     id: '9-seater-tavera',
-    name: '9 Seater Tavera',
-    vehicleClass: 'Family MUV',
+    name: '9-seater Tavera',
+    vehicleClass: 'MUV',
     filterCategory: 'compact-family',
-    description: 'Spacious 9-passenger vehicle that keeps families and small groups together in one ride.',
-    suitabilityNote: 'Great for family holidays and temple visits.',
+    description: '9-passenger Tavera available in AC and Non-AC options for small groups and families.',
     passengers: {
       numeral: '09',
       label: 'PASSENGERS',
       seatingSummary: '09 Passengers',
-      isConfirmationPending: false,
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Family road trips', 'Pilgrimage tours', 'Outstation travel'],
+    rentalTerms: [
+      'AC ₹17/km · Non-AC ₹16/km',
+      'Daily driver allowance (Driver Bata): ₹500/day',
+      'Toll and parking charges paid by customer',
+    ],
     tariffId: '9-seater',
-    enquiryLabel: 'Enquire 9 Seater Tavera',
+    enquiryLabel: 'Enquire 9-seater Tavera',
     image: siteImages.tavera,
-    featuredOnHome: true,
   },
   {
     id: '14-seater-tempo-traveller',
-    name: '14 Seater Tempo Traveller',
+    name: '14-seater Tempo Traveller',
     vehicleClass: 'Tempo Traveller',
     filterCategory: 'group-van-coach',
-    description: 'Practical 14-passenger van for large families, pilgrimage groups, and multi-day tours.',
-    suitabilityNote: 'Comfortable group seating for longer journeys.',
+    description: '14-passenger Tempo Traveller available in AC and Non-AC options for group travel.',
     passengers: {
       numeral: '14',
       label: 'PASSENGERS',
       seatingSummary: '14 Passengers',
-      isConfirmationPending: false,
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Group travel', 'Extended family trips', 'Pilgrimage tours'],
+    rentalTerms: [
+      'AC ₹24/km · Non-AC ₹23/km',
+      'Daily driver allowance (Driver Bata): ₹600/day',
+      'Toll and parking charges paid by customer',
+    ],
     tariffId: '14-seater',
     enquiryLabel: 'Enquire Tempo Traveller',
     image: siteImages.tempoTraveller,
-    featuredOnHome: true,
   },
   {
     id: '14-seater-mahindra-tourister',
-    name: '14 Seater Mahindra Tourister',
+    name: '14-seater Mahindra Tourister',
     vehicleClass: 'Minibus',
     filterCategory: 'group-van-coach',
-    description: 'Group minibus for family outings, temple trips, and group tours.',
-    suitabilityNote: 'Exact seating (14 or 17 seats) is confirmed when booking.',
+    description: '14-passenger Mahindra Tourister minibus available in AC and Non-AC options.',
     passengers: {
       numeral: '14',
       label: 'PASSENGERS',
-      seatingSummary: '14 Passengers (Fleet List)',
-      isConfirmationPending: true,
-      note: 'Note: Fleet list shows 14 Seater Mahindra Tourister, while pricing records also list a 17 Seater Mahindra Tourister. We confirm the exact seating and rate before booking.',
+      seatingSummary: '14 Passengers',
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Group travel', 'Pilgrimage tours', 'Customized tour packages'],
+    rentalTerms: [
+      'AC ₹24/km · Non-AC ₹23/km',
+      'Daily driver allowance (Driver Bata): ₹600/day',
+      'Toll and parking charges paid by customer',
+    ],
     tariffId: '14-seater',
-    enquiryLabel: 'Enquire Mahindra Tourister',
+    enquiryLabel: 'Enquire 14-seater Tourister',
     image: siteImages.mahindraTourister,
-    featuredOnHome: true,
+  },
+  {
+    id: '17-seater-mahindra-tourister',
+    name: '17-seater Mahindra Tourister',
+    vehicleClass: 'Minibus',
+    filterCategory: 'group-van-coach',
+    description: '17-passenger Mahindra Tourister minibus available in AC and Non-AC options.',
+    passengers: {
+      numeral: '17',
+      label: 'PASSENGERS',
+      seatingSummary: '17 Passengers',
+    },
+    acAvailable: true,
+    nonAcAvailable: true,
+    rentalTerms: [
+      'AC ₹23/km · Non-AC ₹22/km',
+      'Daily driver allowance (Driver Bata): ₹700/day',
+      'Toll and parking charges paid by customer',
+    ],
+    tariffId: '17-seater',
+    enquiryLabel: 'Enquire 17-seater Tourister',
+    image: siteImages.mahindraTourister,
   },
   {
     id: '21-seater-high-tech-coach',
-    name: '21 Seater High Tech Coach',
-    vehicleClass: 'Tourist Coach',
+    name: '21-seater High-Tech Coach',
+    vehicleClass: 'High-Tech Coach',
     filterCategory: 'group-van-coach',
-    description: 'Full 21-passenger coach for large family functions, group holidays, and pilgrimage tours.',
-    suitabilityNote: 'Best suited for larger groups travelling together.',
+    description: '21-passenger High-Tech Coach available in AC and Non-AC options for larger groups.',
     passengers: {
       numeral: '21',
       label: 'PASSENGERS',
       seatingSummary: '21 Passengers',
-      isConfirmationPending: false,
     },
     acAvailable: true,
     nonAcAvailable: true,
-    suitableJourneys: ['Large group travel', 'Outstation tours', 'Customized tour packages'],
+    rentalTerms: [
+      'AC ₹30/km · Non-AC ₹26/km',
+      'Daily driver allowance (Driver Bata): ₹700/day',
+      'Toll and parking charges paid by customer',
+    ],
     tariffId: '21-seater',
-    enquiryLabel: 'Enquire 21 Seater Coach',
+    enquiryLabel: 'Enquire 21-seater Coach',
     image: siteImages.highTechCoach,
-    featuredOnHome: true,
   },
 ];
 

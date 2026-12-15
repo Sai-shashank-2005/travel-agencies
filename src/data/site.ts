@@ -34,7 +34,7 @@ export const siteConfig: SiteContactConfig = {
   brandName: 'MD HOLIDAYS',
   brandDescription: 'TOURS AND TRAVELS',
   brandTagline:
-    'Vehicle rentals for 4 to 21 passengers with clear AC and Non-AC per-kilometre rates for outstation, family, pilgrimage, and airport travel.',
+    'Vehicle rentals from 4 to 21 passengers with clear AC and Non-AC per-kilometre rates and daily driver allowance.',
   primaryPinkHex: '#dc3e78',
   phoneDisplay: rawPhone || null,
   phoneHref: rawPhoneHref || (rawPhone ? rawPhone.replace(/[^\d+]/g, '') : null),
@@ -45,7 +45,7 @@ export const siteConfig: SiteContactConfig = {
     listingName: 'MD HOLIDAYS — TOURS AND TRAVELS',
     isVerified: Boolean(rawAddress && rawMapsUrl),
     verificationNote:
-      'Office address and map details will be updated here once confirmed by the business owner.',
+      'Office address and map directions are shared upon enquiry through our Contact page.',
     address: rawAddress || null,
     googleMapsUrl: rawMapsUrl || null,
     googleMapsEmbedUrl: rawMapsEmbedUrl || null,
@@ -57,6 +57,6 @@ export const seoDefaults = {
   siteName: 'MD HOLIDAYS',
   titleSuffix: ' — MD HOLIDAYS | Tours and Travels',
   defaultDescription:
-    'MD HOLIDAYS — Tours and Travels. Rent 4 Seater Sedan, 9 Seater Tavera, 14 Seater Tempo Traveller, 14 Seater Mahindra Tourister, and 21 Seater High Tech Coach with clear AC and Non-AC pricing.',
+    'MD HOLIDAYS — Tours and Travels. Rent 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 14-seater Mahindra Tourister, 17-seater Mahindra Tourister, and 21-seater High-Tech Coach with clear AC and Non-AC per-kilometre pricing.',
   locale: 'en_IN',
 };
