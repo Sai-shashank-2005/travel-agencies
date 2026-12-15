@@ -431,7 +431,13 @@ const vehicleOptions = [
       const matchVeh = Array.from(vehicleEl.options).find(
         (opt) => opt.value.toLowerCase() === paramVehicle.toLowerCase()
       );
-      if (matchVeh) vehicleEl.value = matchVeh.value;
+      if (matchVeh) {
+        vehicleEl.value = matchVeh.value;
+        const seatMatch = matchVeh.value.match(/^(\d+)-seater/);
+        if (seatMatch?.[1]) {
+          passengersEl.value = seatMatch[1];
+        }
+      }
     }
 
     if (paramAc) {
