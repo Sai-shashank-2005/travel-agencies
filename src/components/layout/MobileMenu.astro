@@ -17,38 +17,43 @@ function isCurrent(href: string): boolean {
 
 <div
   id="mobile-menu"
-  hidden
-  class="lg:hidden bg-brand-soft border-t border-brand-border px-5 py-gutter-lg"
+  aria-hidden="true"
+  inert
+  class="lg:hidden bg-brand-soft border-t border-brand-border/0 grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,border-color] duration-250 ease-out"
 >
-  <div class="pb-gutter-md mb-gutter-md border-b border-brand-border">
-    <BrandLogo surface="light" size="sm" />
-  </div>
+  <div class="overflow-hidden">
+    <div class="px-5 py-gutter-lg">
+      <div class="pb-gutter-md mb-gutter-md border-b border-brand-border">
+        <BrandLogo surface="light" size="sm" />
+      </div>
 
-  <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5">
-    {
-      allMobileLinks.map((link) => {
-        const active = isCurrent(link.href);
-        return (
-          <a
-            href={link.href}
-            aria-current={active ? 'page' : undefined}
-            class:list={[
-              'text-label-lg uppercase py-2 px-3 rounded-sm transition-colors duration-150',
-              active
-                ? 'bg-brand-tint text-brand-deep'
-                : 'text-charcoal hover:text-brand-deep hover:bg-white/70',
-            ]}
-          >
-            {link.mobileLabel || link.label}
-          </a>
-        );
-      })
-    }
-    <a
-      href="/contact"
-      class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
-    >
-      Contact Us
-    </a>
-  </nav>
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-1.5">
+        {
+          allMobileLinks.map((link) => {
+            const active = isCurrent(link.href);
+            return (
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'text-label-lg uppercase py-2 px-3 rounded-sm transition-colors duration-150',
+                  active
+                    ? 'bg-brand-tint text-brand-deep'
+                    : 'text-charcoal hover:text-brand-deep hover:bg-white/70',
+                ]}
+              >
+                {link.mobileLabel || link.label}
+              </a>
+            );
+          })
+        }
+        <a
+          href="/contact"
+          class="mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
+        >
+          Contact Us
+        </a>
+      </nav>
+    </div>
+  </div>
 </div>

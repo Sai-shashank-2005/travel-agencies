@@ -62,7 +62,7 @@ export const travelServices: readonly ServiceOffering[] = [
     highlights: [
       '14 Seater Tempo Traveller and Mahindra Tourister',
       '21 Seater High Tech Coach for larger groups',
-      'Transparent AC and Non-AC per-km tariffs',
+      'Transparent AC and Non-AC per-km pricing',
     ],
     enquirySubject: 'Group Travel',
     ctaLabel: 'Enquire Group Travel',
@@ -111,7 +111,7 @@ export const travelServices: readonly ServiceOffering[] = [
     title: 'Customized Tour Packages',
     eyebrow: 'Built Around Your Plan',
     description:
-      'Share your pickup point, destinations, travel dates, and passenger count—we will match the right vehicle and share the tariff.',
+      'Share your pickup point, destinations, travel dates, and passenger count—we will match the right vehicle and share the pricing.',
     highlights: [
       'Custom routes, stops, and travel dates',
       'Choice of 04, 09, 14, or 21-passenger vehicles',

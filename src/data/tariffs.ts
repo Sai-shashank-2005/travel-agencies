@@ -61,7 +61,7 @@ export const tariffData: readonly TariffRow[] = [
     driverAllowancePerDay: 700,
     isDiscrepancyPending: true,
     clarificationNote:
-      'Tariff records list a 17 Seater Mahindra Tourister, while the vehicle list shows a 14 Seater Mahindra Tourister. Exact seating is confirmed when booking.',
+      'Pricing records list a 17 Seater Mahindra Tourister, while the vehicle list shows a 14 Seater Mahindra Tourister. Exact seating is confirmed when booking.',
   },
   {
     id: '21-seater',
@@ -83,7 +83,7 @@ export const tariffConditions = {
     'Toll charges and parking fees are payable by the customer.',
   ],
   discrepancySummary:
-    'Fleet details list a 14 Seater Mahindra Tourister, while tariff notes list a 17 Seater Mahindra Tourister. Both rates are shown above and exact seating is confirmed upon enquiry.',
+    'Fleet details list a 14 Seater Mahindra Tourister, while pricing records list a 17 Seater Mahindra Tourister. Both rates are shown above and exact seating is confirmed upon enquiry.',
 } as const;
 
 export function getTariffById(id: string): TariffRow | undefined {

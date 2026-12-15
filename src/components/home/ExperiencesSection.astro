@@ -5,7 +5,7 @@ import { travelServices } from '../../data/services';
 
 <section class="bg-brand-soft border-y border-brand-border py-14 md:py-section">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
         <span class="text-label-md uppercase text-brand-deep">What We Offer</span>
         <h2 class="text-display-lg text-charcoal text-balance">
@@ -15,27 +15,28 @@ import { travelServices } from '../../data/services';
       <div class="flex flex-wrap gap-4">
         <a
           href="/services"
-          class="inline-flex items-center gap-1.5 text-brand-deep hover:text-charcoal text-label-lg uppercase"
+          class="group inline-flex items-center gap-1.5 text-brand-deep hover:text-charcoal text-label-lg uppercase transition-colors duration-150"
         >
           <span>All Services</span>
-          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
         </a>
         <a
           href="/packages"
-          class="inline-flex items-center gap-1.5 text-brand-deep hover:text-charcoal text-label-lg uppercase"
+          class="group inline-flex items-center gap-1.5 text-brand-deep hover:text-charcoal text-label-lg uppercase transition-colors duration-150"
         >
           <span>Tour Packages</span>
-          <ArrowRight class="w-4 h-4" aria-hidden="true" />
+          <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
         </a>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+    <div data-reveal-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
       {
         travelServices.map((service) => (
           <a
+            data-reveal
             href={`/services#${service.anchor}`}
-            class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-150"
+            class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200"
           >
             <div class="flex flex-col gap-2">
               <span class="text-label-sm uppercase text-brand-deep">{service.eyebrow}</span>
@@ -46,7 +47,7 @@ import { travelServices } from '../../data/services';
             </div>
             <div class="border-t border-light-outline-variant pt-3 flex items-center justify-between text-label-sm uppercase text-brand-deep">
               <span>{service.ctaLabel}</span>
-              <ArrowRight class="w-4 h-4" aria-hidden="true" />
+              <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
             </div>
           </a>
         ))

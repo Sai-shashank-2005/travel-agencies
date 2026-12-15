@@ -111,7 +111,7 @@ export const vehicles: readonly VehicleClass[] = [
       label: 'PASSENGERS',
       seatingSummary: '14 Passengers (Fleet List)',
       isConfirmationPending: true,
-      note: 'Note: Fleet list shows 14 Seater Mahindra Tourister, while tariff notes also list a 17 Seater Mahindra Tourister. We confirm the exact seating and rate before booking.',
+      note: 'Note: Fleet list shows 14 Seater Mahindra Tourister, while pricing records also list a 17 Seater Mahindra Tourister. We confirm the exact seating and rate before booking.',
     },
     acAvailable: true,
     nonAcAvailable: true,

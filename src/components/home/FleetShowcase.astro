@@ -7,7 +7,7 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
 
 <section class="bg-charcoal text-on-charcoal py-14 md:py-section">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/15 pb-gutter-lg">
+    <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/15 pb-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
         <span class="text-label-md uppercase text-brand-tint">Vehicles</span>
         <h2 class="text-display-lg text-on-charcoal text-balance">
@@ -16,19 +16,19 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
       </div>
       <a
         href="/fleet"
-        class="inline-flex items-center gap-gutter-sm text-brand-tint hover:text-white transition-colors duration-150"
+        class="group inline-flex items-center gap-gutter-sm text-brand-tint hover:text-white transition-colors duration-150"
       >
         <span class="text-label-lg uppercase">All Vehicle Details</span>
-        <ArrowRight class="w-4 h-4" aria-hidden="true" />
+        <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+    <div data-reveal-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
       {
         vehicles.map((vehicle) => {
           const tariff = getVehicleTariff(vehicle);
           return (
-            <article class="bg-charcoal-soft border border-white/15 rounded-sm overflow-hidden flex flex-col justify-between group">
+            <article data-reveal class="bg-charcoal-soft border border-white/15 hover:border-brand/50 rounded-sm overflow-hidden flex flex-col justify-between group hover:-translate-y-0.5 transition-all duration-200">
               <div>
                 <div class="aspect-[4/3] overflow-hidden bg-charcoal">
                   <Image
@@ -61,7 +61,7 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
                     vehicle.passengers.isConfirmationPending && (
                       <p class="text-body-sm text-brand-tint flex items-start gap-1.5">
                         <CircleAlert class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                        <span>14-seater fleet / 17-seater tariff confirmed on enquiry.</span>
+                        <span>14-seater fleet / 17-seater pricing confirmed on enquiry.</span>
                       </p>
                     )
                   }
@@ -71,10 +71,10 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
               <div class="px-gutter-lg pb-gutter-lg pt-2 flex items-center justify-between gap-3">
                 <a
                   href={`/contact?vehicle=${encodeURIComponent(vehicle.name)}`}
-                  class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-deep text-white rounded-sm text-label-md uppercase hover:bg-brand-dark transition-colors"
+                  class="group/btn inline-flex items-center gap-1.5 px-4 py-2 bg-brand-deep text-white rounded-sm text-label-md uppercase hover:bg-brand-dark transition-colors"
                 >
                   <span>Enquire</span>
-                  <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight class="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" aria-hidden="true" />
                 </a>
                 <a
                   href={`/fleet#${vehicle.id}`}
@@ -88,7 +88,7 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
         })
       }
 
-      <article class="bg-brand-dark text-white border border-brand/60 rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+      <article data-reveal class="bg-brand-dark text-white border border-brand/60 rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-200">
         <div class="flex flex-col gap-gutter-sm">
           <span class="text-label-sm uppercase text-brand-tint">Compare &amp; Book</span>
           <h3 class="text-headline-md text-white">Not Sure Which Vehicle Fits?</h3>
@@ -115,13 +115,13 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
         <div class="flex flex-wrap items-center gap-3">
           <a
             href="/contact"
-            class="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-brand-deep rounded-sm text-label-md uppercase hover:bg-brand-tint transition-colors"
+            class="group/btn inline-flex items-center gap-1.5 px-4 py-2 bg-white text-brand-deep rounded-sm text-label-md uppercase hover:bg-brand-tint transition-colors"
           >
             <span>Contact Us</span>
-            <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight class="w-3.5 h-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5" aria-hidden="true" />
           </a>
-          <a href="/tariff" class="text-label-sm uppercase text-brand-tint hover:underline">
-            Full Tariff
+          <a href="/pricing" class="text-label-sm uppercase text-brand-tint hover:underline">
+            Full Pricing
           </a>
         </div>
       </article>

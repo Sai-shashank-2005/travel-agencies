@@ -1,7 +1,10 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import { ArrowUp } from '@lucide/astro';
 import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import LandingSplash from '../components/shared/LandingSplash.astro';
 import { seoDefaults, siteConfig } from '../data/site';
 
 interface Props {
@@ -10,7 +13,6 @@ interface Props {
   canonicalPath?: string;
   bodyClass?: string;
   ogImage?: string;
-  preloadHero?: boolean;
 }
 
 const {
@@ -99,8 +101,26 @@ const structuredData: Record<string, unknown> = {
     </noscript>
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <ClientRouter />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js-motion');
+        try {
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!reduced && !sessionStorage.getItem('mdh_splash_seen')) {
+            root.dataset.splash = 'active';
+          }
+        } catch (e) {
+          // Ignore storage access issues
+        }
+      })();
+    </script>
   </head>
   <body class:list={[bodyClass, 'font-body antialiased selection:bg-brand selection:text-white']}>
+    <LandingSplash />
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-deep focus:text-white focus:rounded-sm focus:text-label-lg"
@@ -115,5 +135,95 @@ const structuredData: Record<string, unknown> = {
       </main>
       <Footer />
     </div>
+
+    <button
+      id="back-to-top-btn"
+      type="button"
+      aria-label="Scroll back to top"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-charcoal/90 text-white border border-white/20 shadow-md hover:bg-brand-deep hover:border-brand transition-all duration-200 opacity-0 translate-y-2 pointer-events-none cursor-pointer"
+    >
+      <ArrowUp class="w-4 h-4" aria-hidden="true" />
+    </button>
+
+    <script>
+      let layoutController: AbortController | null = null;
+
+      function initMotionAndControls() {
+        layoutController?.abort();
+        layoutController = new AbortController();
+        const { signal } = layoutController;
+
+        document.documentElement.classList.add('js-motion');
+
+        // Assign stagger delays to children of [data-reveal-stagger]
+        document.querySelectorAll<HTMLElement>('[data-reveal-stagger]').forEach((container) => {
+          const targets = container.querySelectorAll<HTMLElement>('[data-reveal]');
+          targets.forEach((el, idx) => {
+            if (!el.style.getPropertyValue('--reveal-delay')) {
+              el.style.setProperty('--reveal-delay', `${Math.min(idx * 65, 390)}ms`);
+            }
+          });
+        });
+
+        const revealNodes = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)')
+        );
+
+        function startReveals() {
+          if (!revealNodes.length) return;
+
+          if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            revealNodes.forEach((el) => el.classList.add('is-visible'));
+            return;
+          }
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+          );
+
+          revealNodes.forEach((el) => observer.observe(el));
+
+          signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+        }
+
+        if (document.documentElement.dataset.splash === 'active') {
+          window.addEventListener('mdh:splash-done', startReveals, { once: true, signal });
+        } else {
+          startReveals();
+        }
+
+        // Back-to-top button
+        const topBtn = document.getElementById('back-to-top-btn');
+        if (topBtn) {
+          const toggleTopBtn = () => {
+            const visible = window.scrollY > 480;
+            topBtn.classList.toggle('opacity-0', !visible);
+            topBtn.classList.toggle('translate-y-2', !visible);
+            topBtn.classList.toggle('pointer-events-none', !visible);
+          };
+
+          toggleTopBtn();
+          window.addEventListener('scroll', toggleTopBtn, { passive: true, signal });
+          topBtn.addEventListener(
+            'click',
+            () => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+            { signal }
+          );
+        }
+      }
+
+      document.addEventListener('astro:page-load', initMotionAndControls);
+      document.addEventListener('astro:before-swap', () => layoutController?.abort());
+    </script>
   </body>
 </html>

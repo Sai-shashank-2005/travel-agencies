@@ -63,6 +63,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     background-color: var(--color-surface);
     color: var(--color-on-surface);
     font-family: var(--font-body);
@@ -205,14 +206,129 @@
   font-weight: 600;
 }
 
+/* Scroll-triggered & interactive motion system */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform var(--duration-reveal) var(--ease-editorial) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-motion [data-reveal='left'] {
+  transform: translate3d(-20px, 0, 0);
+}
+
+html.js-motion [data-reveal='right'] {
+  transform: translate3d(20px, 0, 0);
+}
+
+html.js-motion [data-reveal='scale'] {
+  transform: scale(0.97);
+}
+
+html.js-motion [data-reveal='fade'] {
+  transform: none;
+}
+
+html.js-motion [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelReveal var(--duration-surface-enter) var(--ease-editorial) both;
+}
+
+@keyframes heroZoomOut {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroStageUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroRuleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* View Transition cross-fade tuning */
+@keyframes vtFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 160ms var(--ease-state-change) both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 240ms var(--ease-editorial) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  html.js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
   }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
+---
+
+<div
+  id="landing-splash"
+  transition:persist="landing-splash"
+  role="presentation"
+  aria-label="Welcome to MD HOLIDAYS Tours and Travels"
+  class="fixed inset-0 z-[60] bg-charcoal text-on-charcoal flex-col items-center justify-center px-6 select-none"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(circle at 50% 44%, rgba(220, 62, 120, 0.2), transparent 60%);"
+  ></div>
+
+  <div class="relative z-10 flex flex-col items-center text-center gap-4">
+    <div class="splash-emblem w-18 h-18 md:w-20 md:h-20 rounded-sm overflow-hidden border border-brand-border bg-brand shadow-lg">
+      <Image
+        src={mdHolidaysLogo}
+        alt=""
+        widths={[128, 192]}
+        sizes="80px"
+        format="webp"
+        quality={90}
+        loading="eager"
+        class="w-full h-full object-contain"
+      />
+    </div>
+
+    <div class="splash-wordmark flex flex-col items-center">
+      <span class="font-headline text-2xl md:text-3xl font-bold tracking-[0.14em] uppercase text-on-charcoal">
+        MD HOLIDAYS
+      </span>
+      <span class="text-[11px] font-label font-bold tracking-[0.26em] uppercase text-brand-tint mt-1.5">
+        TOURS AND TRAVELS
+      </span>
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="w-44 md:w-56 h-[2px] bg-white/15 rounded-full overflow-hidden mt-2"
+    >
+      <div class="splash-route-bar w-full h-full bg-gradient-to-r from-brand via-brand-tint to-brand origin-left"></div>
+    </div>
+
+    <span class="splash-meta text-label-sm uppercase tracking-[0.2em] text-white/60">
+      04 · 09 · 14 · 21 Passenger Vehicles
+    </span>
+  </div>
+
+  <button
+    id="splash-skip-btn"
+    type="button"
+    class="absolute bottom-6 right-6 z-10 px-3.5 py-1.5 rounded-sm border border-white/20 text-label-sm uppercase tracking-wider text-white/75 hover:text-white hover:border-brand-tint transition-colors duration-150 cursor-pointer"
+  >
+    Skip
+  </button>
+</div>
+
+<style>
+  #landing-splash {
+    display: none;
+  }
+
+  :global(html[data-splash='active']) #landing-splash,
+  #landing-splash.is-exiting {
+    display: flex;
+  }
+
+  :global(html[data-splash='active']) #landing-splash {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  #landing-splash.is-exiting {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+    pointer-events: none;
+    transition:
+      opacity 360ms var(--ease-editorial),
+      transform 400ms var(--ease-editorial);
+  }
+
+  .splash-emblem {
+    animation: splashEmblemIn 380ms var(--ease-editorial) both;
+  }
+
+  .splash-wordmark {
+    animation: splashTextUp 400ms var(--ease-editorial) 90ms both;
+  }
+
+  .splash-route-bar {
+    animation: heroRuleDraw 620ms var(--ease-editorial) 160ms both;
+  }
+
+  .splash-meta {
+    animation: splashTextUp 360ms var(--ease-editorial) 240ms both;
+  }
+
+  @keyframes splashEmblemIn {
+    from {
+      opacity: 0;
+      transform: scale(0.88) translate3d(0, 8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes splashTextUp {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const splash = document.getElementById('landing-splash');
+    const skipBtn = document.getElementById('splash-skip-btn');
+    if (!splash) return;
+
+    const isActive = document.documentElement.dataset.splash === 'active';
+    if (!isActive) return;
+
+    let dismissed = false;
+
+    function dismissSplash() {
+      if (dismissed) return;
+      dismissed = true;
+
+      try {
+        sessionStorage.setItem('mdh_splash_seen', '1');
+      } catch {
+        // Ignore storage restrictions
+      }
+
+      splash?.classList.add('is-exiting');
+      delete document.documentElement.dataset.splash;
+      window.dispatchEvent(new CustomEvent('mdh:splash-done'));
+
+      window.setTimeout(() => {
+        splash?.classList.remove('is-exiting');
+      }, 420);
+    }
+
+    const autoTimer = window.setTimeout(dismissSplash, 820);
+
+    skipBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.clearTimeout(autoTimer);
+      dismissSplash();
+    });
+
+    splash.addEventListener('click', () => {
+      window.clearTimeout(autoTimer);
+      dismissSplash();
+    });
+
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && !dismissed) {
+          window.clearTimeout(autoTimer);
+          dismissSplash();
+        }
+      },
+      { once: true }
+    );
+  })();
+</script>

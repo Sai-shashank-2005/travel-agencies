@@ -22,7 +22,7 @@ export function formatEnquiryMessage(payload: WhatsAppEnquiryPayload): string {
   if (payload.phone) lines.push(`Phone Number: ${payload.phone}`);
   if (payload.vehicle) lines.push(`Vehicle Selection: ${payload.vehicle}`);
   if (payload.acPreference) lines.push(`AC / Non-AC Preference: ${payload.acPreference}`);
-  if (payload.tariffNote) lines.push(`Tariff Category: ${payload.tariffNote}`);
+  if (payload.tariffNote) lines.push(`Rate Details: ${payload.tariffNote}`);
   if (payload.pickup) lines.push(`Pickup Location: ${payload.pickup}`);
   if (payload.destination) lines.push(`Destination: ${payload.destination}`);
   if (payload.travelDate) lines.push(`Journey Date: ${payload.travelDate}`);

@@ -12,7 +12,11 @@ function isCurrent(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs text-charcoal border-b border-light-outline-variant">
+<header
+  id="site-header"
+  transition:animate="none"
+  class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs text-charcoal border-b border-light-outline-variant transition-shadow duration-200"
+>
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin h-20 flex items-center justify-between gap-4">
     <a href="/" class="shrink-0 group focus-visible:outline-brand-deep">
       <BrandLogo surface="light" size="sm" />
@@ -27,10 +31,10 @@ function isCurrent(href: string): boolean {
               href={link.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'text-label-md uppercase tracking-wider transition-colors duration-150 pb-1 border-b-2 whitespace-nowrap',
+                'relative text-label-md uppercase tracking-wider transition-colors duration-150 pb-1.5 whitespace-nowrap after:content-[""] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:origin-left after:transition-transform after:duration-200',
                 active
-                  ? 'text-brand-deep border-brand'
-                  : 'text-light-on-surface-variant border-transparent hover:text-brand-deep',
+                  ? 'text-brand-deep after:bg-brand after:scale-x-100'
+                  : 'text-light-on-surface-variant hover:text-brand-deep after:bg-brand/45 after:scale-x-0 hover:after:scale-x-100',
               ]}
             >
               {link.label}
@@ -65,39 +69,90 @@ function isCurrent(href: string): boolean {
 </header>
 
 <script>
-  (function () {
+  let headerController: AbortController | null = null;
+
+  function initHeader() {
+    headerController?.abort();
+    headerController = new AbortController();
+    const { signal } = headerController;
+
+    const header = document.getElementById('site-header');
     const btn = document.getElementById('mobile-menu-btn');
     const drawer = document.getElementById('mobile-menu');
     const openIcon = document.getElementById('menu-icon-open');
     const closeIcon = document.getElementById('menu-icon-close');
+
+    if (header) {
+      const updateHeaderShadow = () => {
+        header.classList.toggle('shadow-sm', window.scrollY > 12);
+      };
+      updateHeaderShadow();
+      window.addEventListener('scroll', updateHeaderShadow, { passive: true, signal });
+    }
+
     if (!btn || !drawer) return;
 
+    function isOpen(): boolean {
+      return drawer?.getAttribute('aria-hidden') === 'false';
+    }
+
     function setOpen(open: boolean) {
+      if (!drawer || !btn) return;
       if (open) {
-        drawer?.removeAttribute('hidden');
-        btn?.setAttribute('aria-expanded', 'true');
-        btn?.setAttribute('aria-label', 'Close navigation menu');
+        drawer.removeAttribute('inert');
+        drawer.setAttribute('aria-hidden', 'false');
+        drawer.classList.remove('grid-rows-[0fr]', 'opacity-0', 'border-brand-border/0');
+        drawer.classList.add('grid-rows-[1fr]', 'opacity-100', 'border-brand-border');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-label', 'Close navigation menu');
         openIcon?.classList.add('hidden');
         closeIcon?.classList.remove('hidden');
       } else {
-        drawer?.setAttribute('hidden', '');
-        btn?.setAttribute('aria-expanded', 'false');
-        btn?.setAttribute('aria-label', 'Open navigation menu');
+        drawer.setAttribute('inert', '');
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.classList.add('grid-rows-[0fr]', 'opacity-0', 'border-brand-border/0');
+        drawer.classList.remove('grid-rows-[1fr]', 'opacity-100', 'border-brand-border');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Open navigation menu');
         openIcon?.classList.remove('hidden');
         closeIcon?.classList.add('hidden');
       }
     }
 
-    btn.addEventListener('click', () => {
-      const isHidden = drawer.hasAttribute('hidden');
-      setOpen(isHidden);
+    btn.addEventListener(
+      'click',
+      () => {
+        setOpen(!isOpen());
+      },
+      { signal }
+    );
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false), { signal });
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !drawer.hasAttribute('hidden')) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-  })();
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (isOpen() && header && !header.contains(e.target as Node)) {
+          setOpen(false);
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key === 'Escape' && isOpen()) {
+          setOpen(false);
+          btn.focus();
+        }
+      },
+      { signal }
+    );
+  }
+
+  document.addEventListener('astro:page-load', initHeader);
+  document.addEventListener('astro:before-swap', () => headerController?.abort());
 </script>

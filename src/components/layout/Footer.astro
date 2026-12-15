@@ -11,9 +11,9 @@ const whatsappHref = buildWhatsAppUrl({
 ---
 
 <footer class="bg-charcoal text-on-charcoal border-t border-white/15">
-  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin py-gutter-xl md:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
-    <div class="flex flex-col gap-gutter-md">
-      <a href="/" class="w-fit focus-visible:outline-brand">
+  <div data-reveal-stagger class="max-w-[1360px] mx-auto px-5 md:px-page-margin py-gutter-xl md:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+    <div data-reveal class="flex flex-col gap-gutter-md">
+      <a href="/" class="group w-fit focus-visible:outline-brand">
         <BrandLogo surface="dark" size="md" />
       </a>
       <p class="text-body-sm text-on-charcoal/80 text-pretty">
@@ -21,7 +21,7 @@ const whatsappHref = buildWhatsAppUrl({
       </p>
     </div>
 
-    <div class="flex flex-col gap-gutter-xs">
+    <div data-reveal class="flex flex-col gap-gutter-xs">
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Quick Links</span>
       {
         footerExploreLinks.map((link) => (
@@ -35,7 +35,7 @@ const whatsappHref = buildWhatsAppUrl({
       }
     </div>
 
-    <div class="flex flex-col gap-gutter-xs">
+    <div data-reveal class="flex flex-col gap-gutter-xs">
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">More</span>
       {
         footerServiceLinks.map((link) => (
@@ -49,7 +49,7 @@ const whatsappHref = buildWhatsAppUrl({
       }
     </div>
 
-    <div class="flex flex-col gap-gutter-xs">
+    <div data-reveal class="flex flex-col gap-gutter-xs">
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Enquiry Desk</span>
 
       {
@@ -121,10 +121,10 @@ const whatsappHref = buildWhatsAppUrl({
             href={siteConfig.location.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-label-sm uppercase text-brand-tint hover:underline pt-1 w-fit"
+            class="group inline-flex items-center gap-1 text-label-sm uppercase text-brand-tint hover:underline pt-1 w-fit"
           >
             <span>Open Google Maps</span>
-            <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowUpRight class="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </a>
         )
       }

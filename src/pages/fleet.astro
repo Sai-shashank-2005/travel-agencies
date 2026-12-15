@@ -15,7 +15,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 >
   <section class="py-14 md:py-section border-b border-white/15">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Vehicles</span>
           <h1 class="text-display-xl text-on-charcoal text-balance">
@@ -26,13 +26,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           <p class="text-body-md text-on-charcoal/80 text-pretty">
             Select from 04, 09, 14, and 21-passenger vehicles with AC and Non-AC options.
           </p>
-          <a href="/tariff" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
-            Check Full Tariff &rarr;
+          <a href="/pricing" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
+            Check Full Pricing &rarr;
           </a>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter vehicles by seating capacity">
+      <div data-reveal style="--reveal-delay: 80ms" class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter vehicles by seating capacity">
         {
           fleetCategories.map((cat, idx) => (
             <button
@@ -71,6 +71,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           return (
             <article
               id={vehicle.id}
+              data-reveal
               data-fleet-cat={vehicle.filterCategory}
               class:list={[
                 'fleet-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center',
@@ -146,10 +147,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                 <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
                   <a
                     href={`/contact?vehicle=${encodeURIComponent(vehicle.name)}`}
-                    class="inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark border border-brand/50 transition-colors duration-150"
+                    class="group/btn inline-flex items-center gap-gutter-sm px-5 py-2.5 bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark border border-brand/50 transition-colors duration-150"
                   >
                     <span>{vehicle.enquiryLabel}</span>
-                    <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover/btn:translate-x-1" aria-hidden="true" />
                   </a>
                   {
                     waHref && (
@@ -178,20 +179,27 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   </section>
 
   <EnquiryCTA
-    eyebrow="Tariffs & Booking"
+    eyebrow="Pricing & Booking"
     title="Compare AC & Non-AC Rates"
-    description="See per-kilometre rates, daily driver allowances, and toll and parking rules on our Tariff page."
-    subject="Vehicle & Tariff Enquiry"
+    description="See per-kilometre rates, daily driver allowances, and toll and parking rules on our Pricing page."
+    subject="Vehicle & Pricing Enquiry"
   />
 </BaseLayout>
 
 <script>
-  (function () {
+  function initFleetFilter() {
     const filterBtns = document.querySelectorAll<HTMLButtonElement>('.fleet-filter');
     const items = document.querySelectorAll<HTMLElement>('.fleet-item');
     const emptyMsg = document.getElementById('fleet-empty');
+    if (!filterBtns.length || !items.length) return;
 
-    function applyFilter(cat: string) {
+    const firstBtn = filterBtns[0];
+    if (firstBtn?.dataset.bound === 'true') return;
+    filterBtns.forEach((b) => {
+      b.dataset.bound = 'true';
+    });
+
+    function applyFilter(cat: string, animate = false) {
       let visibleCount = 0;
       filterBtns.forEach((btn) => {
         const isActive = btn.getAttribute('data-fleet-filter') === cat;
@@ -209,6 +217,12 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         const match = cat === 'all' || item.getAttribute('data-fleet-cat') === cat;
         if (match) {
           item.removeAttribute('hidden');
+          if (animate) {
+            item.classList.add('is-visible');
+            item.classList.remove('animate-panel-enter');
+            void item.offsetWidth;
+            item.classList.add('animate-panel-enter');
+          }
           visibleCount += 1;
         } else {
           item.setAttribute('hidden', '');
@@ -224,14 +238,16 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-fleet-filter') || 'all';
-        applyFilter(cat);
+        applyFilter(cat, true);
       });
     });
 
     const params = new URLSearchParams(window.location.search);
     const initialCat = params.get('category');
     if (initialCat && ['compact-family', 'group-van-coach'].includes(initialCat)) {
-      applyFilter(initialCat);
+      applyFilter(initialCat, false);
     }
-  })();
+  }
+
+  document.addEventListener('astro:page-load', initFleetFilter);
 </script>

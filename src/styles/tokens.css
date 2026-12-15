@@ -39,7 +39,11 @@
   --duration-state-change: 150ms;
   --duration-image-reveal: 420ms;
   --duration-surface-enter: 280ms;
+  --duration-reveal: 520ms;
+  --duration-hero-zoom: 1200ms;
+  --duration-splash: 1050ms;
   --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
   --ease-image-reveal: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }

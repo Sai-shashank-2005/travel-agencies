@@ -8,7 +8,7 @@ export const primaryNavLinks: readonly NavLink[] = [
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
   { label: 'Vehicles', href: '/fleet' },
-  { label: 'Tariff', href: '/tariff' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Services', href: '/services' },
   { label: 'Tour Packages', href: '/packages' },
 ];
@@ -21,7 +21,7 @@ export const mobileExtraNavLinks: readonly NavLink[] = [
 export const footerExploreLinks: readonly NavLink[] = [
   { label: 'About Us', href: '/about' },
   { label: 'Vehicles', href: '/fleet' },
-  { label: 'Tariff', href: '/tariff' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Services', href: '/services' },
   { label: 'Tour Packages', href: '/packages' },
 ];

@@ -27,12 +27,12 @@ const vehicleOptions = [
 
 <BaseLayout
   title="Contact"
-  description="Contact MD HOLIDAYS — Tours and Travels for 4, 9, 14, and 21 passenger vehicle rentals, AC & Non-AC tariffs, and tour packages."
+  description="Contact MD HOLIDAYS — Tours and Travels for 4, 9, 14, and 21 passenger vehicle rentals, AC & Non-AC pricing, and tour packages."
 >
   <section class="py-14 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
       <!-- Left Column: Business Contact Info -->
-      <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
+      <div data-reveal="left" class="lg:col-span-5 flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm">
           <span class="text-label-md uppercase text-brand-deep">MD HOLIDAYS · Enquiry Desk</span>
           <h1 class="text-display-lg text-charcoal text-balance">
@@ -130,7 +130,7 @@ const vehicleOptions = [
       </div>
 
       <!-- Right Column: Enquiry Form -->
-      <div class="lg:col-span-7 bg-brand-soft border border-brand-border rounded-sm p-gutter-lg md:p-gutter-xl">
+      <div data-reveal="right" class="lg:col-span-7 bg-brand-soft border border-brand-border rounded-sm p-gutter-lg md:p-gutter-xl">
         <form
           id="contact-form"
           novalidate
@@ -380,9 +380,10 @@ const vehicleOptions = [
   import { validateContactForm, type ContactFormData } from '../utils/validation';
   import { buildMailtoUrl, buildWhatsAppUrl, formatEnquiryMessage } from '../utils/whatsapp';
 
-  (function () {
+  function initContactForm() {
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
-    if (!form) return;
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
 
     const fullNameEl = document.getElementById('field-fullName') as HTMLInputElement;
     const phoneEl = document.getElementById('field-phone') as HTMLInputElement;
@@ -402,6 +403,12 @@ const vehicleOptions = [
     const copyBtn = document.getElementById('copy-enquiry-btn') as HTMLButtonElement | null;
     const emailBtn = document.getElementById('send-email-btn') as HTMLAnchorElement | null;
 
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    travelDateEl.min = `${yyyy}-${mm}-${dd}`;
+
     const params = new URLSearchParams(window.location.search);
     const paramVehicle = params.get('vehicle');
     const paramAc = params.get('acPreference');
@@ -412,7 +419,13 @@ const vehicleOptions = [
 
     if (paramPickup) pickupEl.value = paramPickup;
     if (paramDest) destinationEl.value = paramDest;
-    if (paramDate) travelDateEl.value = paramDate;
+    if (paramDate) {
+      travelDateEl.value = paramDate;
+    } else if (!travelDateEl.value) {
+      const d = new Date();
+      d.setDate(d.getDate() + 7);
+      travelDateEl.value = d.toISOString().split('T')[0] ?? '';
+    }
 
     if (paramVehicle) {
       const matchVeh = Array.from(vehicleEl.options).find(
@@ -446,6 +459,14 @@ const vehicleOptions = [
 
     let latestFormatted = '';
 
+    function revealPanel(el: HTMLElement | null) {
+      if (!el) return;
+      el.classList.remove('animate-panel-enter');
+      el.removeAttribute('hidden');
+      void el.offsetWidth;
+      el.classList.add('animate-panel-enter');
+    }
+
     function clearErrors() {
       (Object.keys(fieldMap) as (keyof ContactFormData)[]).forEach((key) => {
         fieldMap[key].removeAttribute('aria-invalid');
@@ -464,10 +485,14 @@ const vehicleOptions = [
       try {
         await navigator.clipboard.writeText(latestFormatted);
         const span = copyBtn.querySelector('span');
+        copyBtn.classList.remove('bg-white', 'text-charcoal');
+        copyBtn.classList.add('bg-brand-tint', 'text-brand-deep');
         if (span) {
-          span.textContent = 'Copied';
+          span.textContent = 'Copied!';
           window.setTimeout(() => {
             span.textContent = 'Copy Message';
+            copyBtn.classList.add('bg-white', 'text-charcoal');
+            copyBtn.classList.remove('bg-brand-tint', 'text-brand-deep');
           }, 2000);
         }
       } catch {
@@ -506,7 +531,7 @@ const vehicleOptions = [
             errSpan.removeAttribute('hidden');
           }
         });
-        errorSummary?.removeAttribute('hidden');
+        revealPanel(errorSummary);
         fieldMap[errorKeys[0]!].focus();
         return;
       }
@@ -556,8 +581,10 @@ const vehicleOptions = [
           : 'Your enquiry message is ready below. Copy and share it with MD HOLIDAYS.';
       }
 
-      successBox?.removeAttribute('hidden');
+      revealPanel(successBox);
       successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
-  })();
+  }
+
+  document.addEventListener('astro:page-load', initContactForm);
 </script>

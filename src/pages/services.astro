@@ -13,7 +13,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 >
   <section class="py-14 md:py-section bg-brand-deep text-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Services</span>
           <h1 class="text-display-xl text-white text-balance">
@@ -30,7 +30,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         </div>
       </div>
 
-      <nav aria-label="Jump to service" class="flex flex-wrap items-center gap-2 pt-gutter-sm border-t border-white/20">
+      <nav data-reveal style="--reveal-delay: 80ms" aria-label="Jump to service" class="flex flex-wrap items-center gap-2 pt-gutter-sm border-t border-white/20">
         {
           travelServices.map((service) => (
             <a
@@ -61,6 +61,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           return (
             <article
               id={service.anchor}
+              data-reveal
               class:list={[
                 'grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center',
                 idx < travelServices.length - 1 ? 'border-b border-light-outline-variant pb-12' : '',
@@ -116,10 +117,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                 <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
                   <a
                     href={contactHref}
-                    class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
+                    class="group/btn inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-brand-deep text-white rounded-sm text-label-md uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
                   >
                     <span>{service.ctaLabel}</span>
-                    <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover/btn:translate-x-1" aria-hidden="true" />
                   </a>
                   {
                     waHref && (
@@ -144,9 +145,9 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   </section>
 
   <EnquiryCTA
-    eyebrow="Rates & Booking"
-    title="Check Per-Kilometre Tariffs Before You Book"
-    description="View AC and Non-AC rates across all vehicle capacities on our Tariff page."
+    eyebrow="Pricing & Booking"
+    title="Check Per-Kilometre Pricing Before You Book"
+    description="View AC and Non-AC rates across all vehicle capacities on our Pricing page."
     subject="MD HOLIDAYS Service Enquiry"
   />
 </BaseLayout>

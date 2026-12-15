@@ -13,7 +13,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 >
   <section class="py-14 md:py-section bg-brand-soft border-b border-brand-border">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-deep">Tour Packages</span>
           <h1 class="text-display-xl text-charcoal text-balance">
@@ -27,7 +27,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter tour packages">
+      <div data-reveal style="--reveal-delay: 80ms" class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter tour packages">
         {
           packageFilters.map((filter, idx) => (
             <button
@@ -51,7 +51,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   </section>
 
   <section class="py-14 md:py-section bg-white">
-    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+    <div data-reveal-stagger class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
       {
         tourPackages.map((pkg, idx) => {
           const isDark = Boolean(pkg.featuredDark);
@@ -61,12 +61,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           });
           return (
             <article
+              data-reveal
               data-pkg-cat={pkg.category}
               class:list={[
-                'pkg-item rounded-sm overflow-hidden flex flex-col justify-between group',
+                'pkg-item rounded-sm overflow-hidden flex flex-col justify-between group hover:-translate-y-0.5 transition-all duration-200',
                 isDark
                   ? 'bg-charcoal text-on-charcoal'
-                  : 'bg-white border border-light-outline-variant',
+                  : 'bg-white border border-light-outline-variant hover:border-brand/60',
               ]}
             >
               <div>
@@ -185,10 +186,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                   }
                   <a
                     href={`/contact?package=${encodeURIComponent(pkg.title)}`}
-                    class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider bg-brand-deep text-white hover:bg-brand-dark transition-colors duration-150"
+                    class="group/btn inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider bg-brand-deep text-white hover:bg-brand-dark transition-colors duration-150"
                   >
                     <span>Enquire Package</span>
-                    <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover/btn:translate-x-1" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -208,11 +209,18 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 </BaseLayout>
 
 <script>
-  (function () {
+  function initPackageFilter() {
     const btns = document.querySelectorAll<HTMLButtonElement>('.pkg-filter');
     const items = document.querySelectorAll<HTMLElement>('.pkg-item');
+    if (!btns.length || !items.length) return;
 
-    function applyFilter(cat: string) {
+    const firstBtn = btns[0];
+    if (firstBtn?.dataset.bound === 'true') return;
+    btns.forEach((b) => {
+      b.dataset.bound = 'true';
+    });
+
+    function applyFilter(cat: string, animate = false) {
       btns.forEach((btn) => {
         const isActive = btn.getAttribute('data-pkg-filter') === cat;
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
@@ -228,6 +236,12 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
       items.forEach((item) => {
         if (cat === 'all' || item.getAttribute('data-pkg-cat') === cat) {
           item.removeAttribute('hidden');
+          if (animate) {
+            item.classList.add('is-visible');
+            item.classList.remove('animate-panel-enter');
+            void item.offsetWidth;
+            item.classList.add('animate-panel-enter');
+          }
         } else {
           item.setAttribute('hidden', '');
         }
@@ -236,7 +250,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        applyFilter(btn.getAttribute('data-pkg-filter') || 'all');
+        applyFilter(btn.getAttribute('data-pkg-filter') || 'all', true);
       });
     });
 
@@ -246,7 +260,9 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
       initialCat &&
       ['family', 'pilgrimage', 'group', 'outstation', 'customized'].includes(initialCat)
     ) {
-      applyFilter(initialCat);
+      applyFilter(initialCat, false);
     }
-  })();
+  }
+
+  document.addEventListener('astro:page-load', initPackageFilter);
 </script>

@@ -5,16 +5,16 @@ import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 ---
 
 <BaseLayout
-  title="Tariff"
-  description="MD HOLIDAYS per-kilometre AC and Non-AC tariffs for 4 Seater, 9 Seater, 14 Seater, 17 Seater, and 21 Seater vehicles, plus daily driver allowance and toll/parking rules."
+  title="Pricing"
+  description="MD HOLIDAYS per-kilometre AC and Non-AC pricing for 4 Seater, 9 Seater, 14 Seater, 17 Seater, and 21 Seater vehicles, plus daily driver allowance and toll/parking rules."
 >
   <section class="py-14 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
-          <span class="text-label-md uppercase text-brand-deep">MD HOLIDAYS · Rate Card</span>
+          <span class="text-label-md uppercase text-brand-deep">MD HOLIDAYS · Pricing &amp; Rates</span>
           <h1 class="text-display-xl text-charcoal text-balance">
-            Vehicle Tariffs
+            Vehicle Pricing
           </h1>
         </div>
         <div class="lg:col-span-4">
@@ -32,6 +32,6 @@ import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
     eyebrow="Trip Quote"
     title="Request a Trip Quote"
     description="Choose your vehicle, AC or Non-AC option, pickup point, destination, and date to send an enquiry."
-    subject="Vehicle Tariff Enquiry"
+    subject="Vehicle Pricing Enquiry"
   />
 </BaseLayout>

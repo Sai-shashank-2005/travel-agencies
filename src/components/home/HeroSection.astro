@@ -23,40 +23,40 @@ const capacities = [
       loading="eager"
       decoding="async"
       fetchpriority="high"
-      class="absolute inset-0 w-full h-full object-cover object-center"
+      class="hero-bg absolute inset-0 w-full h-full object-cover object-center"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-charcoal/92 via-charcoal/80 to-charcoal/60"></div>
 
     <div class="relative z-10 w-full max-w-[1360px] mx-auto px-5 md:px-page-margin py-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
       <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="w-8 h-0.5 bg-brand" aria-hidden="true"></span>
+        <div class="hero-stage hero-stage-1 flex items-center gap-gutter-sm">
+          <span class="hero-rule w-8 h-0.5 bg-brand origin-left" aria-hidden="true"></span>
           <span class="text-label-md uppercase text-brand-tint">
             MD HOLIDAYS · TOURS AND TRAVELS
           </span>
         </div>
 
-        <h1 class="text-display-xl text-on-charcoal text-balance">
+        <h1 class="hero-stage hero-stage-2 text-display-xl text-on-charcoal text-balance">
           Vehicle Rentals for Every Journey.
         </h1>
 
-        <p class="text-body-lg text-on-charcoal/90 max-w-xl text-pretty">
+        <p class="hero-stage hero-stage-3 text-body-lg text-on-charcoal/90 max-w-xl text-pretty">
           Hire 4 Seater Sedans, 9 Seater Taveras, 14 Seater Tempo Travellers, Mahindra Touristers, and 21 Seater High Tech Coaches for outstation, family, pilgrimage, and airport travel.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-gutter-xs">
+        <div class="hero-stage hero-stage-4 flex flex-wrap items-center gap-3 pt-gutter-xs">
           <a
             href="/fleet"
-            class="inline-flex items-center gap-2 px-5 py-3 bg-brand-deep text-white rounded-sm uppercase tracking-wider hover:bg-brand-dark border border-brand/60 transition-colors duration-150"
+            class="group inline-flex items-center gap-2 px-5 py-3 bg-brand-deep text-white rounded-sm uppercase tracking-wider hover:bg-brand-dark border border-brand/60 transition-colors duration-150"
           >
             <span class="text-label-lg">View Vehicles</span>
-            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+            <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
           </a>
           <a
-            href="/tariff"
+            href="/pricing"
             class="inline-flex items-center justify-center px-5 py-3 border border-white/60 text-on-charcoal rounded-sm uppercase tracking-wider hover:bg-white hover:text-charcoal transition-colors duration-150"
           >
-            <span class="text-label-lg">Check Tariff</span>
+            <span class="text-label-lg">Check Pricing</span>
           </a>
           <a
             href="/contact"
@@ -69,21 +69,23 @@ const capacities = [
 
       <aside
         aria-label="Available Passenger Capacities"
-        class="lg:col-span-5 bg-charcoal-soft/95 border border-white/15 rounded-sm p-gutter-lg"
+        class="hero-stage hero-stage-aside lg:col-span-5 bg-charcoal-soft/95 border border-white/15 rounded-sm p-gutter-lg"
       >
         <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
           <span class="text-label-md uppercase text-brand-tint">Available Seating</span>
-          <a href="/tariff" class="text-label-sm uppercase text-white/85 hover:text-brand-tint">
-            Full Tariff &rarr;
+          <a href="/pricing" class="group inline-flex items-center gap-1 text-label-sm uppercase text-white/85 hover:text-brand-tint transition-colors duration-150">
+            <span>Full Pricing</span>
+            <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">&rarr;</span>
           </a>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           {
-            capacities.map((item) => (
+            capacities.map((item, idx) => (
               <a
                 href="/fleet"
-                class="p-3 rounded-sm border border-white/10 bg-charcoal/80 hover:border-brand transition-colors"
+                style={`--tile-delay: ${260 + idx * 65}ms`}
+                class="hero-tile p-3 rounded-sm border border-white/10 bg-charcoal/80 hover:border-brand hover:-translate-y-0.5 transition-all duration-150"
               >
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-2xl font-bold leading-none text-brand-tint tabular-nums">
@@ -100,9 +102,68 @@ const capacities = [
           }
         </div>
         <p class="text-[12px] text-white/75 mt-3">
-          *17-Seater Mahindra Tourister rate also shown on <a href="/tariff" class="text-brand-tint underline">Tariff</a>. Toll &amp; parking paid by customer.
+          *17-Seater Mahindra Tourister rate also shown on <a href="/pricing" class="text-brand-tint underline">Pricing</a>. Toll &amp; parking paid by customer.
         </p>
       </aside>
     </div>
   </div>
 </section>
+
+<style>
+  :global(html.js-motion) .hero-bg {
+    transform: scale(1.06);
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-bg {
+    animation: heroZoomOut var(--duration-hero-zoom) var(--ease-editorial) both;
+  }
+
+  :global(html.js-motion) .hero-rule {
+    transform: scaleX(0);
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-rule {
+    animation: heroRuleDraw 480ms var(--ease-editorial) 40ms both;
+  }
+
+  :global(html.js-motion) .hero-stage,
+  :global(html.js-motion) .hero-tile {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-stage-1 {
+    animation: heroStageUp 480ms var(--ease-editorial) 40ms both;
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-stage-2 {
+    animation: heroStageUp 540ms var(--ease-editorial) 110ms both;
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-stage-3 {
+    animation: heroStageUp 520ms var(--ease-editorial) 190ms both;
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-stage-4 {
+    animation: heroStageUp 500ms var(--ease-editorial) 270ms both;
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-stage-aside {
+    animation: heroStageUp 540ms var(--ease-editorial) 210ms both;
+  }
+
+  :global(html.js-motion:not([data-splash='active'])) .hero-tile {
+    animation: heroStageUp 440ms var(--ease-editorial) var(--tile-delay, 260ms) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg,
+    .hero-rule,
+    .hero-stage,
+    .hero-tile {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+  }
+</style>
