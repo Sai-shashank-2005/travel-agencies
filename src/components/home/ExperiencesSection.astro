@@ -7,9 +7,9 @@ import { travelServices } from '../../data/services';
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
-        <span class="text-label-md uppercase text-brand-deep">What We Offer</span>
+        <span class="text-label-md uppercase text-brand-deep">Confirmed Services</span>
         <h2 class="text-display-lg text-charcoal text-balance">
-          Travel Services &amp; Tour Packages
+          Vehicle Rental Services
         </h2>
       </div>
       <div class="flex flex-wrap gap-4">
@@ -21,16 +21,16 @@ import { travelServices } from '../../data/services';
           <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
         </a>
         <a
-          href="/packages"
+          href="/pricing"
           class="group inline-flex items-center gap-1.5 text-brand-deep hover:text-charcoal text-label-lg uppercase transition-colors duration-150"
         >
-          <span>Tour Packages</span>
+          <span>Check Pricing</span>
           <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
         </a>
       </div>
     </div>
 
-    <div data-reveal-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+    <div data-reveal-stagger class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
       {
         travelServices.map((service) => (
           <a
@@ -39,7 +39,10 @@ import { travelServices } from '../../data/services';
             class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200"
           >
             <div class="flex flex-col gap-2">
-              <span class="text-label-sm uppercase text-brand-deep">{service.eyebrow}</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-label-sm uppercase text-brand-deep">{service.eyebrow}</span>
+                <span class="text-label-sm text-light-on-surface-variant tabular-nums">{service.number}</span>
+              </div>
               <h3 class="text-headline-sm text-charcoal group-hover:text-brand-deep transition-colors">
                 {service.title}
               </h3>

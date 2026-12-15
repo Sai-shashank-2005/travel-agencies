@@ -1,7 +1,7 @@
 import type { ImageAsset } from './images';
 import { siteImages } from './images';
 
-export type GalleryCategory = 'all' | 'fleet' | 'travel';
+export type GalleryCategory = 'all' | 'compact-family' | 'group-van-coach';
 
 export interface GalleryItem {
   readonly id: string;
@@ -12,73 +12,52 @@ export interface GalleryItem {
 }
 
 export const galleryFilters: readonly { id: GalleryCategory; label: string }[] = [
-  { id: 'all', label: 'All Photos' },
-  { id: 'fleet', label: 'Vehicles' },
-  { id: 'travel', label: 'Travel Services' },
+  { id: 'all', label: 'All Vehicles (6)' },
+  { id: 'compact-family', label: '04–09 Seaters (2)' },
+  { id: 'group-van-coach', label: '14–21 Seaters (4)' },
 ];
 
 export const galleryItems: readonly GalleryItem[] = [
   {
     id: 'sedan-vehicle',
-    category: 'fleet',
-    caption: 'Representative 4 Seater Sedan for airport pickups, city rides, and small families.',
-    label: '04 PASSENGERS · 4 SEATER SEDAN',
+    category: 'compact-family',
+    caption: 'Representative 4-seater Sedan · AC ₹14/km · Non-AC ₹13/km · Driver Bata ₹500/day.',
+    label: '04 PASSENGERS · 4-SEATER SEDAN',
     image: siteImages.sedan,
   },
   {
     id: 'tavera-vehicle',
-    category: 'fleet',
-    caption: 'Representative 9 Seater Tavera for family holidays and outstation travel.',
-    label: '09 PASSENGERS · 9 SEATER TAVERA',
+    category: 'compact-family',
+    caption: 'Representative 9-seater Tavera · AC ₹17/km · Non-AC ₹16/km · Driver Bata ₹500/day.',
+    label: '09 PASSENGERS · 9-SEATER TAVERA',
     image: siteImages.tavera,
   },
   {
     id: 'tempo-vehicle',
-    category: 'fleet',
-    caption: 'Representative 14 Seater Tempo Traveller for group trips and pilgrimage tours.',
+    category: 'group-van-coach',
+    caption: 'Representative 14-seater Tempo Traveller · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
     label: '14 PASSENGERS · TEMPO TRAVELLER',
     image: siteImages.tempoTraveller,
   },
   {
-    id: 'tourister-vehicle',
-    category: 'fleet',
-    caption: 'Representative Mahindra Tourister minibus for group travel and tours.',
-    label: 'GROUP MINIBUS · MAHINDRA TOURISTER',
+    id: 'tourister-14-vehicle',
+    category: 'group-van-coach',
+    caption: 'Representative 14-seater Mahindra Tourister · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
+    label: '14 PASSENGERS · MAHINDRA TOURISTER',
+    image: siteImages.mahindraTourister,
+  },
+  {
+    id: 'tourister-17-vehicle',
+    category: 'group-van-coach',
+    caption: 'Representative 17-seater Mahindra Tourister · AC ₹23/km · Non-AC ₹22/km · Driver Bata ₹700/day.',
+    label: '17 PASSENGERS · MAHINDRA TOURISTER',
     image: siteImages.mahindraTourister,
   },
   {
     id: 'coach-vehicle',
-    category: 'fleet',
-    caption: 'Representative 21 Seater High Tech Coach for large groups and tour charters.',
-    label: '21 PASSENGERS · HIGH TECH COACH',
+    category: 'group-van-coach',
+    caption: 'Representative 21-seater High-Tech Coach · AC ₹30/km · Non-AC ₹26/km · Driver Bata ₹700/day.',
+    label: '21 PASSENGERS · HIGH-TECH COACH',
     image: siteImages.highTechCoach,
-  },
-  {
-    id: 'outstation-road',
-    category: 'travel',
-    caption: 'Scenic hill highways for one-way and multi-day outstation trips.',
-    label: 'OUTSTATION TRIPS',
-    image: siteImages.heroOutstation,
-  },
-  {
-    id: 'airport-transfer',
-    category: 'travel',
-    caption: 'Timely airport pickups and drops for individuals and families.',
-    label: 'AIRPORT TRANSPORTATION',
-    image: siteImages.airportPickup,
-  },
-  {
-    id: 'pilgrimage-travel',
-    category: 'travel',
-    caption: 'Comfortable group and family travel for temple and pilgrimage visits.',
-    label: 'PILGRIMAGE TOURS',
-    image: siteImages.pilgrimage,
-  },
-  {
-    id: 'mountain-travel',
-    category: 'travel',
-    caption: 'Customized tour packages planned around your route and group size.',
-    label: 'CUSTOMIZED TOUR PACKAGES',
-    image: siteImages.mountainJourney,
   },
 ];

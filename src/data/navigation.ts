@@ -10,20 +10,19 @@ export const primaryNavLinks: readonly NavLink[] = [
   { label: 'Vehicles', href: '/fleet' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Services', href: '/services' },
-  { label: 'Tour Packages', href: '/packages' },
+  { label: 'Gallery', href: '/gallery' },
 ];
 
 export const mobileExtraNavLinks: readonly NavLink[] = [
-  { label: 'Gallery', href: '/gallery' },
   { label: 'Location', href: '/location' },
 ];
 
 export const footerExploreLinks: readonly NavLink[] = [
+  { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
   { label: 'Vehicles', href: '/fleet' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Services', href: '/services' },
-  { label: 'Tour Packages', href: '/packages' },
 ];
 
 export const footerServiceLinks: readonly NavLink[] = [

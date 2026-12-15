@@ -4,18 +4,50 @@ import { ArrowRight } from '@lucide/astro';
 import { siteImages } from '../../data/images';
 
 const capacities = [
-  { numeral: '04', vehicle: '4 Seater Sedan', rate: 'AC ₹14/km · Non-AC ₹13/km' },
-  { numeral: '09', vehicle: '9 Seater Tavera', rate: 'AC ₹17/km · Non-AC ₹16/km' },
-  { numeral: '14', vehicle: 'Tempo Traveller & Tourister*', rate: 'AC ₹24/km · Non-AC ₹23/km' },
-  { numeral: '21', vehicle: '21 Seater High Tech Coach', rate: 'AC ₹30/km · Non-AC ₹26/km' },
+  {
+    numeral: '04',
+    vehicle: '4-seater Sedan',
+    rate: 'AC ₹14/km · Non-AC ₹13/km',
+    bata: 'Driver Bata ₹500/day',
+    href: '/fleet#4-seater-sedan',
+  },
+  {
+    numeral: '09',
+    vehicle: '9-seater Tavera',
+    rate: 'AC ₹17/km · Non-AC ₹16/km',
+    bata: 'Driver Bata ₹500/day',
+    href: '/fleet#9-seater-tavera',
+  },
+  {
+    numeral: '14',
+    vehicle: 'Tempo Traveller & Tourister',
+    rate: 'AC ₹24/km · Non-AC ₹23/km',
+    bata: 'Driver Bata ₹600/day',
+    href: '/fleet#14-seater-tempo-traveller',
+  },
+  {
+    numeral: '17',
+    vehicle: '17-seater Mahindra Tourister',
+    rate: 'AC ₹23/km · Non-AC ₹22/km',
+    bata: 'Driver Bata ₹700/day',
+    href: '/fleet#17-seater-mahindra-tourister',
+  },
+  {
+    numeral: '21',
+    vehicle: '21-seater High-Tech Coach',
+    rate: 'AC ₹30/km · Non-AC ₹26/km',
+    bata: 'Driver Bata ₹700/day',
+    href: '/fleet#21-seater-high-tech-coach',
+    fullWidth: true,
+  },
 ];
 ---
 
 <section class="relative bg-charcoal text-on-charcoal overflow-hidden">
-  <div class="relative min-h-[480px] md:min-h-[540px] flex items-center">
+  <div class="relative min-h-[500px] md:min-h-[560px] flex items-center">
     <Image
-      src={siteImages.heroOutstation.src}
-      alt={siteImages.heroOutstation.alt}
+      src={siteImages.heroRoad.src}
+      alt={siteImages.heroRoad.alt}
       widths={[480, 768, 1280]}
       sizes="100vw"
       format="webp"
@@ -25,10 +57,10 @@ const capacities = [
       fetchpriority="high"
       class="hero-bg absolute inset-0 w-full h-full object-cover object-center"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-charcoal/92 via-charcoal/80 to-charcoal/60"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/84 to-charcoal/65"></div>
 
     <div class="relative z-10 w-full max-w-[1360px] mx-auto px-5 md:px-page-margin py-14 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+      <div class="lg:col-span-6 flex flex-col gap-gutter-md">
         <div class="hero-stage hero-stage-1 flex items-center gap-gutter-sm">
           <span class="hero-rule w-8 h-0.5 bg-brand origin-left" aria-hidden="true"></span>
           <span class="text-label-md uppercase text-brand-tint">
@@ -37,11 +69,11 @@ const capacities = [
         </div>
 
         <h1 class="hero-stage hero-stage-2 text-display-xl text-on-charcoal text-balance">
-          Vehicle Rentals for Every Journey.
+          AC &amp; Non-AC Vehicle Rentals for Every Group Size.
         </h1>
 
         <p class="hero-stage hero-stage-3 text-body-lg text-on-charcoal/90 max-w-xl text-pretty">
-          Hire 4 Seater Sedans, 9 Seater Taveras, 14 Seater Tempo Travellers, Mahindra Touristers, and 21 Seater High Tech Coaches for outstation, family, pilgrimage, and airport travel.
+          Choose from 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 14 &amp; 17-seater Mahindra Tourister, and 21-seater High-Tech Coach with clear per-kilometre pricing and daily driver allowance.
         </p>
 
         <div class="hero-stage hero-stage-4 flex flex-wrap items-center gap-3 pt-gutter-xs">
@@ -68,41 +100,47 @@ const capacities = [
       </div>
 
       <aside
-        aria-label="Available Passenger Capacities"
-        class="hero-stage hero-stage-aside lg:col-span-5 bg-charcoal-soft/95 border border-white/15 rounded-sm p-gutter-lg"
+        aria-label="Confirmed Vehicle Seating and Pricing"
+        class="hero-stage hero-stage-aside lg:col-span-6 bg-charcoal-soft/95 border border-white/15 rounded-sm p-gutter-lg"
       >
         <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-          <span class="text-label-md uppercase text-brand-tint">Available Seating</span>
+          <span class="text-label-md uppercase text-brand-tint">Confirmed Fleet &amp; Rates</span>
           <a href="/pricing" class="group inline-flex items-center gap-1 text-label-sm uppercase text-white/85 hover:text-brand-tint transition-colors duration-150">
             <span>Full Pricing</span>
             <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">&rarr;</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {
             capacities.map((item, idx) => (
               <a
-                href="/fleet"
+                href={item.href}
                 style={`--tile-delay: ${260 + idx * 65}ms`}
-                class="hero-tile p-3 rounded-sm border border-white/10 bg-charcoal/80 hover:border-brand hover:-translate-y-0.5 transition-all duration-150"
+                class:list={[
+                  'hero-tile p-3 rounded-sm border border-white/10 bg-charcoal/80 hover:border-brand hover:-translate-y-0.5 transition-all duration-150',
+                  item.fullWidth ? 'sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2' : '',
+                ]}
               >
                 <div class="flex items-baseline gap-1.5">
                   <span class="text-2xl font-bold leading-none text-brand-tint tabular-nums">
                     {item.numeral}
                   </span>
                   <span class="text-[11px] font-label font-bold uppercase tracking-wider text-white/95">
-                    PASSENGERS
+                    SEATER
                   </span>
                 </div>
-                <p class="text-body-sm font-semibold text-white mt-1.5">{item.vehicle}</p>
-                <p class="text-[12px] text-white/80 mt-0.5 tabular-nums">{item.rate}</p>
+                <div class:list={[item.fullWidth ? 'sm:text-right' : 'mt-1.5']}>
+                  <p class="text-body-sm font-semibold text-white">{item.vehicle}</p>
+                  <p class="text-[12px] text-white/85 mt-0.5 tabular-nums">{item.rate}</p>
+                  <p class="text-[11px] text-brand-tint/90 mt-0.5 tabular-nums">{item.bata}</p>
+                </div>
               </a>
             ))
           }
         </div>
-        <p class="text-[12px] text-white/75 mt-3">
-          *17-Seater Mahindra Tourister rate also shown on <a href="/pricing" class="text-brand-tint underline">Pricing</a>. Toll &amp; parking paid by customer.
+        <p class="text-[12px] text-white/80 mt-3 pt-2.5 border-t border-white/10">
+          Toll charges and parking charges are paid by the customer.
         </p>
       </aside>
     </div>
