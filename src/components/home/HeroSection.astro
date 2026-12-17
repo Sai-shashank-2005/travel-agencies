@@ -118,7 +118,7 @@ const capacities = [
                 href={item.href}
                 style={`--tile-delay: ${260 + idx * 65}ms`}
                 class:list={[
-                  'hero-tile p-3 rounded-sm border border-white/10 bg-charcoal/80 hover:border-brand hover:-translate-y-0.5 transition-all duration-150',
+                  'hero-tile p-3 rounded-sm border border-white/10 bg-charcoal/80 hover:border-brand hover:-translate-y-0.5 transition-[transform,border-color] duration-150',
                   item.fullWidth ? 'sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2' : '',
                 ]}
               >
@@ -139,7 +139,7 @@ const capacities = [
             ))
           }
         </div>
-        <p class="text-[12px] text-white/80 mt-3 pt-2.5 border-t border-white/10">
+        <p class="text-[12px] text-white/85 mt-3 pt-2.5 border-t border-white/10">
           Toll charges and parking charges are paid by the customer.
         </p>
       </aside>

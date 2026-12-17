@@ -5,7 +5,7 @@ import { vehicles, getVehicleTariff } from '../../data/vehicles';
 import VehicleSpecs from '../shared/VehicleSpecs.astro';
 ---
 
-<section class="bg-charcoal text-on-charcoal py-14 md:py-section border-t border-white/10">
+<section class="content-auto bg-charcoal text-on-charcoal py-14 md:py-section border-t border-white/10">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-white/15 pb-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
@@ -28,7 +28,7 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
         vehicles.map((vehicle) => {
           const tariff = getVehicleTariff(vehicle);
           return (
-            <article data-reveal class="bg-charcoal-soft border border-white/15 hover:border-brand/50 rounded-sm overflow-hidden flex flex-col justify-between group hover:-translate-y-0.5 transition-all duration-200">
+            <article data-reveal class="bg-charcoal-soft border border-white/15 hover:border-brand/50 rounded-sm overflow-hidden flex flex-col justify-between group hover:-translate-y-0.5 transition-[transform,border-color] duration-200">
               <div>
                 <div class="aspect-[4/3] overflow-hidden bg-charcoal">
                   <Image

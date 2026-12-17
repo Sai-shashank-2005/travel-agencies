@@ -73,6 +73,19 @@
     overflow-x: hidden;
   }
 
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
   [hidden] {
     display: none !important;
   }
@@ -81,6 +94,30 @@
     outline: 2px solid var(--color-brand-pink-deep);
     outline-offset: 2px;
   }
+
+  .bg-charcoal :focus-visible,
+  .bg-charcoal-soft :focus-visible,
+  .bg-brand-deep :focus-visible,
+  .bg-brand-dark :focus-visible,
+  footer :focus-visible {
+    outline-color: var(--color-brand-pink-tint);
+  }
+
+  .bg-white :focus-visible,
+  .bg-brand-soft :focus-visible,
+  .bg-light-surface :focus-visible {
+    outline-color: var(--color-brand-pink-deep);
+  }
+}
+
+#mobile-menu,
+#gallery-lightbox {
+  overscroll-behavior: contain;
+}
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
 }
 
 /* Clean, readable typography scale */

@@ -12,7 +12,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
 >
   <section class="py-14 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-deep">Gallery</span>
           <h1 class="text-display-xl text-charcoal text-balance">
@@ -26,13 +26,12 @@ import { galleryFilters, galleryItems } from '../data/gallery';
         </div>
       </div>
 
-      <div data-reveal style="--reveal-delay: 80ms" class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter gallery photos">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter gallery photos">
         {
           galleryFilters.map((filter, idx) => (
             <button
               type="button"
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
               data-gal-filter={filter.id}
               class:list={[
                 'gal-filter px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider transition-colors duration-150 cursor-pointer',
@@ -46,6 +45,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
           ))
         }
       </div>
+      <p id="gallery-status" class="sr-only" aria-live="polite"></p>
     </div>
   </section>
 
@@ -56,7 +56,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
           <figure
             data-reveal
             data-gal-cat={item.category}
-            class="gal-item flex flex-col gap-2 bg-white border border-light-outline-variant hover:border-brand/50 rounded-sm overflow-hidden p-3 hover:-translate-y-0.5 transition-all duration-200"
+            class="gal-item flex flex-col gap-2 bg-white border border-light-outline-variant hover:border-brand/50 rounded-sm overflow-hidden p-3 hover:-translate-y-0.5 transition-[transform,border-color] duration-200"
           >
             <button
               type="button"
@@ -75,6 +75,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
                 quality={78}
                 loading={idx < 3 ? 'eager' : 'lazy'}
                 decoding="async"
+                fetchpriority={idx === 0 ? 'high' : undefined}
                 class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
               />
               <span
@@ -101,6 +102,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
     role="dialog"
     aria-modal="true"
     aria-labelledby="lightbox-location"
+    aria-describedby="lightbox-caption"
     class="fixed inset-0 z-50 bg-charcoal/95 text-on-charcoal flex flex-col justify-between p-5 md:p-8 opacity-0 pointer-events-none transition-opacity duration-200 ease-out"
   >
     <div class="flex items-center justify-between gap-gutter-md max-w-[1360px] w-full mx-auto">
@@ -129,6 +131,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
         <img
           id="lightbox-img"
           alt=""
+          decoding="async"
           class="max-h-[72vh] max-w-full w-auto h-auto object-contain rounded-sm transition-opacity duration-200"
         />
       </div>
@@ -145,7 +148,7 @@ import { galleryFilters, galleryItems } from '../data/gallery';
 
     <div class="max-w-[1360px] w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-t border-white/15 pt-4">
       <p id="lightbox-caption" class="text-body-md text-white/90"></p>
-      <span id="lightbox-counter" class="text-label-sm text-white/65 tabular-nums"></span>
+      <span id="lightbox-counter" class="text-label-sm text-white/85 tabular-nums"></span>
     </div>
   </div>
 
@@ -176,9 +179,10 @@ import { galleryFilters, galleryItems } from '../data/gallery';
     const lbLocation = document.getElementById('lightbox-location');
     const lbCaption = document.getElementById('lightbox-caption');
     const lbCounter = document.getElementById('lightbox-counter');
-    const lbClose = document.getElementById('lightbox-close');
-    const lbPrev = document.getElementById('lightbox-prev');
-    const lbNext = document.getElementById('lightbox-next');
+    const lbClose = document.getElementById('lightbox-close') as HTMLButtonElement | null;
+    const lbPrev = document.getElementById('lightbox-prev') as HTMLButtonElement | null;
+    const lbNext = document.getElementById('lightbox-next') as HTMLButtonElement | null;
+    const statusMsg = document.getElementById('gallery-status');
 
     let currentVisibleIndexes: number[] = triggers.map((_, idx) => idx);
     let currentPos = 0;
@@ -202,9 +206,11 @@ import { galleryFilters, galleryItems } from '../data/gallery';
         'click',
         () => {
           const cat = btn.getAttribute('data-gal-filter') || 'all';
+          const toAnimate: HTMLElement[] = [];
+
           filterBtns.forEach((b) => {
             const active = b === btn;
-            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
             if (active) {
               b.classList.add('bg-brand-deep', 'text-white');
               b.classList.remove('border', 'border-light-outline-variant', 'text-charcoal');
@@ -219,13 +225,23 @@ import { galleryFilters, galleryItems } from '../data/gallery';
               item.removeAttribute('hidden');
               item.classList.add('is-visible');
               item.classList.remove('animate-panel-enter');
-              void item.offsetWidth;
-              item.classList.add('animate-panel-enter');
+              toAnimate.push(item);
             } else {
               item.setAttribute('hidden', '');
             }
           });
+
+          if (toAnimate.length) {
+            requestAnimationFrame(() => {
+              toAnimate.forEach((el) => el.classList.add('animate-panel-enter'));
+            });
+          }
+
           updateVisibleIndexes();
+          if (statusMsg) {
+            const count = currentVisibleIndexes.length;
+            statusMsg.textContent = `Showing ${count} ${count === 1 ? 'photo' : 'photos'}.`;
+          }
         },
         { signal }
       );
@@ -242,6 +258,10 @@ import { galleryFilters, galleryItems } from '../data/gallery';
       const swapContent = () => {
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt;
+        if (img.naturalWidth && img.naturalHeight) {
+          lbImg.width = img.naturalWidth;
+          lbImg.height = img.naturalHeight;
+        }
         if (lbLocation) lbLocation.textContent = trigger.getAttribute('data-location') || '';
         if (lbCaption) lbCaption.textContent = trigger.getAttribute('data-caption') || '';
         if (lbCounter) lbCounter.textContent = `${currentPos + 1} / ${currentVisibleIndexes.length}`;
@@ -294,13 +314,32 @@ import { galleryFilters, galleryItems } from '../data/gallery';
       { signal }
     );
 
+    const dialogFocusable = [lbClose, lbPrev, lbNext].filter((el): el is HTMLButtonElement => Boolean(el));
+
     document.addEventListener(
       'keydown',
       (e) => {
         if (!isLightboxOpen()) return;
-        if (e.key === 'Escape') closeLightbox();
-        else if (e.key === 'ArrowLeft') showSlide(currentPos - 1, true);
-        else if (e.key === 'ArrowRight') showSlide(currentPos + 1, true);
+        if (e.key === 'Escape') {
+          closeLightbox();
+        } else if (e.key === 'ArrowLeft') {
+          showSlide(currentPos - 1, true);
+        } else if (e.key === 'ArrowRight') {
+          showSlide(currentPos + 1, true);
+        } else if (e.key === 'Tab' && dialogFocusable.length > 0) {
+          const first = dialogFocusable[0];
+          const last = dialogFocusable[dialogFocusable.length - 1];
+          const active = document.activeElement as HTMLElement | null;
+          if (e.shiftKey) {
+            if (active === first || !lightbox.contains(active)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else if (active === last || !lightbox.contains(active)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       },
       { signal }
     );

@@ -29,7 +29,7 @@ const vehicleOptions = [
   <section class="py-14 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
       <!-- Left Column: Business Contact Info -->
-      <div data-reveal="left" class="lg:col-span-5 flex flex-col gap-gutter-xl">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm">
           <span class="text-label-md uppercase text-brand-deep">MD HOLIDAYS · Enquiry Desk</span>
           <h1 class="text-display-lg text-charcoal text-balance">
@@ -127,7 +127,7 @@ const vehicleOptions = [
       </div>
 
       <!-- Right Column: Enquiry Form -->
-      <div data-reveal="right" class="lg:col-span-7 bg-brand-soft border border-brand-border rounded-sm p-gutter-lg md:p-gutter-xl">
+      <div class="lg:col-span-7 bg-brand-soft border border-brand-border rounded-sm p-gutter-lg md:p-gutter-xl">
         <form
           id="contact-form"
           novalidate
@@ -146,9 +146,9 @@ const vehicleOptions = [
                 type="text"
                 required
                 autocomplete="name"
-                placeholder="Your full name"
+                placeholder="Your full name…"
                 aria-describedby="error-fullName"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
               />
               <span id="error-fullName" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -161,11 +161,12 @@ const vehicleOptions = [
                 id="field-phone"
                 name="phone"
                 type="tel"
+                inputmode="tel"
                 required
                 autocomplete="tel"
-                placeholder="+91 98000 00000"
+                placeholder="+91 98000 00000…"
                 aria-describedby="error-phone"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
               />
               <span id="error-phone" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -181,7 +182,7 @@ const vehicleOptions = [
                 name="vehicle"
                 required
                 aria-describedby="error-vehicle"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
               >
                 {
                   vehicleOptions.map((opt) => (
@@ -201,7 +202,7 @@ const vehicleOptions = [
                 name="acPreference"
                 required
                 aria-describedby="error-acPreference"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
               >
                 <option value="AC">AC</option>
                 <option value="Non-AC">Non-AC</option>
@@ -220,10 +221,11 @@ const vehicleOptions = [
                 id="field-pickup"
                 name="pickup"
                 type="text"
+                autocomplete="off"
                 required
-                placeholder="City or pickup address"
+                placeholder="City or pickup address…"
                 aria-describedby="error-pickup"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
               />
               <span id="error-pickup" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -236,10 +238,11 @@ const vehicleOptions = [
                 id="field-destination"
                 name="destination"
                 type="text"
+                autocomplete="off"
                 required
-                placeholder="Your destination city or route"
+                placeholder="Your destination city or route…"
                 aria-describedby="error-destination"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
               />
               <span id="error-destination" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -254,9 +257,10 @@ const vehicleOptions = [
                 id="field-travelDate"
                 name="travelDate"
                 type="date"
+                autocomplete="off"
                 required
                 aria-describedby="error-travelDate"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
               />
               <span id="error-travelDate" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -269,12 +273,14 @@ const vehicleOptions = [
                 id="field-passengers"
                 name="passengers"
                 type="number"
+                inputmode="numeric"
+                autocomplete="off"
                 min="1"
                 max="100"
                 required
                 value="4"
                 aria-describedby="error-passengers"
-                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none tabular-nums"
+                class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25 tabular-nums"
               />
               <span id="error-passengers" class="field-error text-body-sm text-light-error" hidden></span>
             </div>
@@ -288,8 +294,9 @@ const vehicleOptions = [
               id="field-message"
               name="message"
               rows="4"
-              placeholder="Share return date, stops, or any questions..."
-              class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+              autocomplete="off"
+              placeholder="Share return date, stops, or any questions…"
+              class="w-full px-gutter-md py-gutter-sm bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
             ></textarea>
           </div>
 
@@ -355,6 +362,7 @@ const vehicleOptions = [
                 <Copy class="w-4 h-4" aria-hidden="true" />
                 <span>Copy Message</span>
               </button>
+              <span id="copy-status" class="sr-only" aria-live="polite"></span>
 
               <a
                 id="send-email-btn"
@@ -398,6 +406,7 @@ const vehicleOptions = [
     const previewBox = document.getElementById('enquiry-preview');
     const waBtn = document.getElementById('send-whatsapp-btn') as HTMLAnchorElement | null;
     const copyBtn = document.getElementById('copy-enquiry-btn') as HTMLButtonElement | null;
+    const copyStatus = document.getElementById('copy-status');
     const emailBtn = document.getElementById('send-email-btn') as HTMLAnchorElement | null;
 
     function toLocalYmd(d: Date): string {
@@ -413,6 +422,7 @@ const vehicleOptions = [
     const params = new URLSearchParams(window.location.search);
     const paramVehicle = params.get('vehicle');
     const paramAc = params.get('acPreference');
+    const paramService = params.get('service');
     const paramPickup = params.get('pickup');
     const paramDest = params.get('destination');
     const paramDate = params.get('travelDate');
@@ -447,6 +457,10 @@ const vehicleOptions = [
       if (matchAc) acEl.value = matchAc.value;
     }
 
+    if (paramService && !messageEl.value) {
+      messageEl.value = `Service Type: ${paramService}`;
+    }
+
     const fieldMap: Record<keyof ContactFormData, HTMLElement> = {
       fullName: fullNameEl,
       phone: phoneEl,
@@ -465,8 +479,9 @@ const vehicleOptions = [
       if (!el) return;
       el.classList.remove('animate-panel-enter');
       el.removeAttribute('hidden');
-      void el.offsetWidth;
-      el.classList.add('animate-panel-enter');
+      requestAnimationFrame(() => {
+        el.classList.add('animate-panel-enter');
+      });
     }
 
     function clearErrors() {
@@ -491,8 +506,10 @@ const vehicleOptions = [
         copyBtn.classList.add('bg-brand-tint', 'text-brand-deep');
         if (span) {
           span.textContent = 'Copied!';
+          if (copyStatus) copyStatus.textContent = 'Enquiry message copied to clipboard.';
           window.setTimeout(() => {
             span.textContent = 'Copy Message';
+            if (copyStatus) copyStatus.textContent = '';
             copyBtn.classList.add('bg-white', 'text-charcoal');
             copyBtn.classList.remove('bg-brand-tint', 'text-brand-deep');
           }, 2000);

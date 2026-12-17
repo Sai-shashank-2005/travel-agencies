@@ -31,7 +31,7 @@ const fleetHighlights = [
   description="About MD HOLIDAYS — Tours and Travels. Confirmed fleet of 4, 9, 14, 17, and 21-seater vehicles with AC and Non-AC per-kilometre rates and daily driver allowance."
 >
   <section class="py-14 md:py-section border-b border-light-outline-variant bg-white">
-    <div data-reveal class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
       <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
         <span class="text-label-md uppercase text-brand-deep">About MD HOLIDAYS · Tours and Travels</span>
         <h1 class="text-display-xl text-charcoal text-balance">
@@ -59,6 +59,8 @@ const fleetHighlights = [
             format="webp"
             quality={78}
             loading="eager"
+            decoding="async"
+            fetchpriority="high"
             class="w-full h-full object-cover object-center"
           />
         </div>
