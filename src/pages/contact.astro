@@ -413,6 +413,7 @@ const vehicleOptions = [
     const params = new URLSearchParams(window.location.search);
     const paramVehicle = params.get('vehicle');
     const paramAc = params.get('acPreference');
+    const paramService = params.get('service');
     const paramPickup = params.get('pickup');
     const paramDest = params.get('destination');
     const paramDate = params.get('travelDate');
@@ -445,6 +446,10 @@ const vehicleOptions = [
         (opt) => opt.value.toLowerCase() === paramAc.toLowerCase()
       );
       if (matchAc) acEl.value = matchAc.value;
+    }
+
+    if (paramService && !messageEl.value) {
+      messageEl.value = `Service Type: ${paramService}`;
     }
 
     const fieldMap: Record<keyof ContactFormData, HTMLElement> = {

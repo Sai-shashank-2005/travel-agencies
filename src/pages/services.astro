@@ -4,12 +4,13 @@ import { ArrowRight, MessageCircle, Check } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import { travelServices } from '../data/services';
+import { vehicles, getVehicleTariff } from '../data/vehicles';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 ---
 
 <BaseLayout
   title="Services"
-  description="MD HOLIDAYS vehicle rental services: 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 14 & 17-seater Mahindra Tourister, and 21-seater High-Tech Coach with AC and Non-AC pricing."
+  description="MD HOLIDAYS travel services: all devotional & pilgrimage trips, airport pickup & drop, package trips & custom tours, outstation travel, family events, and group tours."
 >
   <section class="py-14 md:py-section bg-brand-deep text-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
@@ -17,16 +18,21 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Services</span>
           <h1 class="text-display-xl text-white text-balance">
-            AC &amp; Non-AC Vehicle Rental Services
+            Travel Services for Every Journey
           </h1>
         </div>
         <div class="lg:col-span-4 flex flex-col gap-3">
           <p class="text-body-md text-white/90 text-pretty">
-            Book 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 14 &amp; 17-seater Mahindra Tourister, and 21-seater High-Tech Coach with transparent per-km rates.
+            From devotional temple circuits and punctual airport transfers to custom holiday packages and large group tours, choose the service that fits your trip.
           </p>
-          <a href="/fleet" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
-            View All Vehicles &rarr;
-          </a>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#available-vehicles" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
+              Available Vehicles &darr;
+            </a>
+            <a href="/pricing" class="text-label-md uppercase text-white/90 hover:text-brand-tint hover:underline w-fit">
+              View Pricing &rarr;
+            </a>
+          </div>
         </div>
       </div>
 
@@ -54,9 +60,11 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
             subject: service.enquirySubject,
             vehicle: service.vehiclePrefill,
           });
-          const contactHref = service.vehiclePrefill
-            ? `/contact?vehicle=${encodeURIComponent(service.vehiclePrefill)}`
-            : `/contact`;
+          const contactParams = new URLSearchParams({
+            service: service.title,
+            ...(service.vehiclePrefill ? { vehicle: service.vehiclePrefill } : {}),
+          });
+          const contactHref = `/contact?${contactParams.toString()}`;
 
           return (
             <article
@@ -141,6 +149,63 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           );
         })
       }
+    </div>
+  </section>
+
+  <!-- Compact Vehicle Reference Strip -->
+  <section id="available-vehicles" class="py-14 md:py-section bg-brand-soft border-t border-brand-border">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
+      <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="text-label-md uppercase text-brand-deep">Fleet Options</span>
+          <h2 class="text-display-lg text-charcoal text-balance">
+            Vehicles Available for Every Service
+          </h2>
+          <p class="text-body-md text-light-on-surface-variant max-w-2xl text-pretty">
+            Any of our 4 to 21-passenger AC and Non-AC vehicles can be booked for devotional trips, airport transfers, package tours, or outstation travel.
+          </p>
+        </div>
+        <a
+          href="/fleet"
+          class="group inline-flex items-center gap-1.5 text-label-lg uppercase text-brand-deep hover:text-charcoal transition-colors duration-150 shrink-0"
+        >
+          <span>Full Vehicle Details</span>
+          <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
+        </a>
+      </div>
+
+      <div data-reveal-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+        {
+          vehicles.map((vehicle) => {
+            const tariff = getVehicleTariff(vehicle);
+            return (
+              <a
+                data-reveal
+                href={`/fleet#${vehicle.id}`}
+                class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex items-center justify-between gap-gutter-md hover:-translate-y-0.5 transition-all duration-150"
+              >
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-bold text-brand-deep tabular-nums">{vehicle.passengers.numeral}</span>
+                    <span class="text-[10px] font-label font-bold uppercase tracking-wider text-light-on-surface-variant">
+                      {vehicle.passengers.label} · {vehicle.vehicleClass}
+                    </span>
+                  </div>
+                  <h3 class="text-title-md text-charcoal group-hover:text-brand-deep transition-colors">
+                    {vehicle.name}
+                  </h3>
+                  {tariff && (
+                    <p class="text-body-sm text-light-on-surface-variant tabular-nums">
+                      AC ₹{tariff.acRatePerKm}/km · Non-AC ₹{tariff.nonAcRatePerKm}/km
+                    </p>
+                  )}
+                </div>
+                <ArrowRight class="w-4 h-4 text-brand-deep shrink-0 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            );
+          })
+        }
+      </div>
     </div>
   </section>
 
