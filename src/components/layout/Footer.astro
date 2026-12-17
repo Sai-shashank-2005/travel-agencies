@@ -10,44 +10,44 @@ const whatsappHref = buildWhatsAppUrl({
 });
 ---
 
-<footer class="bg-charcoal text-on-charcoal border-t border-white/15">
+<footer class="content-auto bg-charcoal text-on-charcoal border-t border-white/15">
   <div data-reveal-stagger class="max-w-[1360px] mx-auto px-5 md:px-page-margin py-gutter-xl md:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
     <div data-reveal class="flex flex-col gap-gutter-md">
-      <a href="/" class="group w-fit focus-visible:outline-brand">
+      <a href="/" class="group w-fit focus-visible:outline-brand-tint">
         <BrandLogo surface="dark" size="md" />
       </a>
-      <p class="text-body-sm text-on-charcoal/80 text-pretty">
+      <p class="text-body-sm text-on-charcoal/85 text-pretty">
         {siteConfig.brandTagline}
       </p>
     </div>
 
-    <div data-reveal class="flex flex-col gap-gutter-xs">
+    <nav data-reveal aria-label="Quick links" class="flex flex-col gap-gutter-xs">
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Quick Links</span>
       {
         footerExploreLinks.map((link) => (
           <a
             href={link.href}
-            class="text-body-sm text-on-charcoal/80 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+            class="text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
           >
             {link.label}
           </a>
         ))
       }
-    </div>
+    </nav>
 
-    <div data-reveal class="flex flex-col gap-gutter-xs">
+    <nav data-reveal aria-label="More pages" class="flex flex-col gap-gutter-xs">
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">More</span>
       {
         footerServiceLinks.map((link) => (
           <a
             href={link.href}
-            class="text-body-sm text-on-charcoal/80 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+            class="text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
           >
             {link.label}
           </a>
         ))
       }
-    </div>
+    </nav>
 
     <div data-reveal class="flex flex-col gap-gutter-xs">
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Enquiry Desk</span>
@@ -100,14 +100,14 @@ const whatsappHref = buildWhatsAppUrl({
 
       {
         siteConfig.location.address ? (
-          <div class="flex items-start gap-2 text-body-sm text-on-charcoal/75 pt-1">
+          <div class="flex items-start gap-2 text-body-sm text-on-charcoal/85 pt-1">
             <MapPin class="w-3.5 h-3.5 text-brand-tint shrink-0 mt-1" aria-hidden="true" />
             <span>{siteConfig.location.address}</span>
           </div>
         ) : (
           <a
             href="/location"
-            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/80 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
           >
             <MapPin class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
             <span>Office Location &amp; Map</span>
@@ -132,7 +132,7 @@ const whatsappHref = buildWhatsAppUrl({
   </div>
 
   <div class="border-t border-white/10 py-gutter-md">
-    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-charcoal/70">
+    <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-charcoal/85">
       <span class="text-body-sm">
         &copy; {new Date().getFullYear()} {siteConfig.brandName} — {siteConfig.brandDescription}.
       </span>

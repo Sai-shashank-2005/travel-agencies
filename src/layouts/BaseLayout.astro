@@ -83,6 +83,11 @@ const structuredData: Record<string, unknown> = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       media="print"
@@ -125,7 +130,7 @@ const structuredData: Record<string, unknown> = {
 
     <div class="min-h-screen flex flex-col">
       <Header />
-      <main id="main-content" class="flex-1">
+      <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
         <slot />
       </main>
       <Footer />
@@ -135,7 +140,7 @@ const structuredData: Record<string, unknown> = {
       id="back-to-top-btn"
       type="button"
       aria-label="Scroll back to top"
-      class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-charcoal/90 text-white border border-white/20 shadow-md hover:bg-brand-deep hover:border-brand transition-all duration-200 opacity-0 translate-y-2 pointer-events-none cursor-pointer"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-charcoal/90 text-white border border-white/20 shadow-md hover:bg-brand-deep hover:border-brand transition-[opacity,transform,background-color,border-color] duration-200 opacity-0 translate-y-2 pointer-events-none cursor-pointer"
     >
       <ArrowUp class="w-4 h-4" aria-hidden="true" />
     </button>
@@ -189,11 +194,7 @@ const structuredData: Record<string, unknown> = {
           signal.addEventListener('abort', () => observer.disconnect(), { once: true });
         }
 
-        if (document.documentElement.dataset.splash === 'active') {
-          window.addEventListener('mdh:splash-done', startReveals, { once: true, signal });
-        } else {
-          startReveals();
-        }
+        startReveals();
 
         // Back-to-top button
         const topBtn = document.getElementById('back-to-top-btn');
@@ -203,6 +204,8 @@ const structuredData: Record<string, unknown> = {
             topBtn.classList.toggle('opacity-0', !visible);
             topBtn.classList.toggle('translate-y-2', !visible);
             topBtn.classList.toggle('pointer-events-none', !visible);
+            topBtn.setAttribute('aria-hidden', visible ? 'false' : 'true');
+            topBtn.tabIndex = visible ? 0 : -1;
           };
 
           toggleTopBtn();
@@ -210,7 +213,8 @@ const structuredData: Record<string, unknown> = {
           topBtn.addEventListener(
             'click',
             () => {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
             },
             { signal }
           );

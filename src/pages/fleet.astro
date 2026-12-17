@@ -15,7 +15,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 >
   <section class="py-14 md:py-section border-b border-white/15">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Vehicles</span>
           <h1 class="text-display-xl text-on-charcoal text-balance">
@@ -32,13 +32,12 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         </div>
       </div>
 
-      <div data-reveal style="--reveal-delay: 80ms" class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter vehicles by seating capacity">
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter vehicles by seating capacity">
         {
           fleetCategories.map((cat, idx) => (
             <button
               type="button"
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
               data-fleet-filter={cat.id}
               class:list={[
                 'fleet-filter px-gutter-lg py-gutter-sm rounded-sm text-label-md uppercase tracking-wider border transition-colors duration-150 cursor-pointer',
@@ -52,6 +51,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           ))
         }
       </div>
+      <p id="fleet-status" class="sr-only" aria-live="polite"></p>
     </div>
   </section>
 
@@ -93,6 +93,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                   quality={80}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   decoding="async"
+                  fetchpriority={index === 0 ? 'high' : undefined}
                   class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
                 />
               </div>
@@ -159,7 +160,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         })
       }
 
-      <p id="fleet-empty" hidden class="text-body-md text-on-charcoal/70 text-center py-12">
+      <p id="fleet-empty" hidden class="text-body-md text-on-charcoal/85 text-center py-12">
         No vehicles match this filter.
       </p>
     </div>
@@ -178,6 +179,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     const filterBtns = document.querySelectorAll<HTMLButtonElement>('.fleet-filter');
     const items = document.querySelectorAll<HTMLElement>('.fleet-item');
     const emptyMsg = document.getElementById('fleet-empty');
+    const statusMsg = document.getElementById('fleet-status');
     if (!filterBtns.length || !items.length) return;
 
     const firstBtn = filterBtns[0];
@@ -188,9 +190,11 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 
     function applyFilter(cat: string, animate = false) {
       let visibleCount = 0;
+      const toAnimate: HTMLElement[] = [];
+
       filterBtns.forEach((btn) => {
         const isActive = btn.getAttribute('data-fleet-filter') === cat;
-        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         btn.classList.toggle('bg-brand-deep', isActive);
         btn.classList.toggle('text-white', isActive);
         btn.classList.toggle('border-brand/60', isActive);
@@ -205,14 +209,23 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           if (animate) {
             item.classList.add('is-visible');
             item.classList.remove('animate-panel-enter');
-            void item.offsetWidth;
-            item.classList.add('animate-panel-enter');
+            toAnimate.push(item);
           }
           visibleCount += 1;
         } else {
           item.setAttribute('hidden', '');
         }
       });
+
+      if (toAnimate.length) {
+        requestAnimationFrame(() => {
+          toAnimate.forEach((el) => el.classList.add('animate-panel-enter'));
+        });
+      }
+
+      if (statusMsg) {
+        statusMsg.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'vehicle' : 'vehicles'}.`;
+      }
 
       if (emptyMsg) {
         if (visibleCount === 0) emptyMsg.removeAttribute('hidden');

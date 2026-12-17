@@ -6,7 +6,7 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
 <div
   id="landing-splash"
   transition:persist="landing-splash"
-  aria-label="Welcome to MD HOLIDAYS Tours and Travels"
+  role="presentation"
   class="fixed inset-0 z-[60] bg-charcoal text-on-charcoal flex-col items-center justify-center px-6 select-none"
 >
   <div
@@ -25,6 +25,7 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
         format="webp"
         quality={90}
         loading="eager"
+        decoding="async"
         class="w-full h-full object-contain"
       />
     </div>
@@ -45,7 +46,7 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
       <div class="splash-route-bar w-full h-full bg-gradient-to-r from-brand via-brand-tint to-brand origin-left"></div>
     </div>
 
-    <span class="splash-meta text-label-sm uppercase tracking-[0.2em] text-white/60">
+    <span class="splash-meta text-label-sm uppercase tracking-[0.2em] text-white/85">
       04 · 09 · 14 · 17 · 21 Passenger Vehicles
     </span>
   </div>
@@ -53,7 +54,8 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
   <button
     id="splash-skip-btn"
     type="button"
-    class="absolute bottom-6 right-6 z-10 px-3.5 py-1.5 rounded-sm border border-white/20 text-label-sm uppercase tracking-wider text-white/75 hover:text-white hover:border-brand-tint transition-colors duration-150 cursor-pointer"
+    aria-label="Skip intro overlay"
+    class="absolute bottom-6 right-6 z-10 px-3.5 py-1.5 rounded-sm border border-white/25 text-label-sm uppercase tracking-wider text-white/90 hover:text-white hover:border-brand-tint transition-colors duration-150 cursor-pointer"
   >
     Skip
   </button>
@@ -149,10 +151,10 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
 
       window.setTimeout(() => {
         splash?.classList.remove('is-exiting');
-      }, 420);
+      }, 320);
     }
 
-    const autoTimer = window.setTimeout(dismissSplash, 820);
+    const autoTimer = window.setTimeout(dismissSplash, 450);
 
     skipBtn?.addEventListener('click', (e) => {
       e.stopPropagation();

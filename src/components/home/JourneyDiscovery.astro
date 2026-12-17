@@ -14,7 +14,7 @@ const vehicleTabs = [
 
 <section
   id="journey-discovery"
-  class="bg-white border-b border-light-outline-variant py-14 md:py-section"
+  class="content-auto bg-white border-b border-light-outline-variant py-14 md:py-section"
 >
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
@@ -31,16 +31,15 @@ const vehicleTabs = [
 
     <div data-reveal style="--reveal-delay: 80ms" class="flex flex-col gap-gutter-lg">
       <div
-        role="tablist"
-        aria-label="Vehicle selection"
+        role="group"
+        aria-label="Quick vehicle selection"
         class="flex flex-wrap items-center gap-x-gutter-lg gap-y-2 border-b border-light-outline-variant"
       >
         {
           vehicleTabs.map((tab, idx) => (
             <button
               type="button"
-              role="tab"
-              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
               data-journey-tab={tab.id}
               class:list={[
                 'journey-tab pb-gutter-sm border-b-2 uppercase tracking-wider transition-colors duration-150 cursor-pointer whitespace-nowrap',
@@ -66,9 +65,10 @@ const vehicleTabs = [
             id="journey-pickup-input"
             name="pickup"
             type="text"
-            placeholder="Pickup city or point"
+            autocomplete="off"
+            placeholder="Pickup city or point…"
             required
-            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
           />
         </label>
 
@@ -78,9 +78,10 @@ const vehicleTabs = [
             id="journey-dest-input"
             name="destination"
             type="text"
-            placeholder="Destination"
+            autocomplete="off"
+            placeholder="Destination…"
             required
-            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
           />
         </label>
 
@@ -90,7 +91,7 @@ const vehicleTabs = [
             id="journey-date-input"
             name="travelDate"
             type="date"
-            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
           />
         </label>
 
@@ -99,7 +100,7 @@ const vehicleTabs = [
           <select
             id="journey-vehicle-input"
             name="vehicle"
-            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
           >
             <option value="4-seater Sedan">4-seater Sedan (AC ₹14 / Non-AC ₹13)</option>
             <option value="9-seater Tavera">9-seater Tavera (AC ₹17 / Non-AC ₹16)</option>
@@ -115,7 +116,7 @@ const vehicleTabs = [
           <select
             id="journey-ac-input"
             name="acPreference"
-            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus:border-brand-deep outline-none"
+            class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
           >
             <option value="AC">AC</option>
             <option value="Non-AC">Non-AC</option>
@@ -210,7 +211,7 @@ const vehicleTabs = [
     function selectTab(vehicleId: string) {
       tabs.forEach((t) => {
         const match = t.getAttribute('data-journey-tab') === vehicleId;
-        t.setAttribute('aria-selected', match ? 'true' : 'false');
+        t.setAttribute('aria-pressed', match ? 'true' : 'false');
         t.classList.toggle('border-brand-deep', match);
         t.classList.toggle('text-brand-deep', match);
         t.classList.toggle('border-transparent', !match);
@@ -244,7 +245,7 @@ const vehicleTabs = [
 
         if (modeLabel) modeLabel.textContent = vehicle;
         if (summaryText) {
-          summaryText.textContent = `${pickup} -> ${dest} · ${acPreference}${date ? ` · ${date}` : ''}`;
+          summaryText.textContent = `${pickup} → ${dest} · ${acPreference}${date ? ` · ${date}` : ''}`;
         }
 
         if (waLink && waNum) {
@@ -265,8 +266,9 @@ const vehicleTabs = [
 
         feedback.classList.remove('animate-panel-enter');
         feedback.removeAttribute('hidden');
-        void feedback.offsetWidth;
-        feedback.classList.add('animate-panel-enter');
+        requestAnimationFrame(() => {
+          feedback.classList.add('animate-panel-enter');
+        });
       });
     }
   }

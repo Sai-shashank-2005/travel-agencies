@@ -14,7 +14,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 >
   <section class="py-14 md:py-section bg-brand-deep text-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
-      <div data-reveal class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
         <div class="lg:col-span-8 flex flex-col gap-gutter-xs">
           <span class="text-label-md uppercase text-brand-tint">MD HOLIDAYS Services</span>
           <h1 class="text-display-xl text-white text-balance">
@@ -36,7 +36,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         </div>
       </div>
 
-      <nav data-reveal style="--reveal-delay: 80ms" aria-label="Jump to service" class="flex flex-wrap items-center gap-2 pt-gutter-sm border-t border-white/20">
+      <nav aria-label="Jump to service" class="flex flex-wrap items-center gap-2 pt-gutter-sm border-t border-white/20">
         {
           travelServices.map((service) => (
             <a
@@ -90,6 +90,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                   quality={78}
                   loading={idx === 0 ? 'eager' : 'lazy'}
                   decoding="async"
+                  fetchpriority={idx === 0 ? 'high' : undefined}
                   class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
                 />
               </div>
@@ -153,7 +154,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   </section>
 
   <!-- Compact Vehicle Reference Strip -->
-  <section id="available-vehicles" class="py-14 md:py-section bg-brand-soft border-t border-brand-border">
+  <section id="available-vehicles" class="content-auto py-14 md:py-section bg-brand-soft border-t border-brand-border">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
       <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs">
@@ -182,7 +183,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
               <a
                 data-reveal
                 href={`/fleet#${vehicle.id}`}
-                class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex items-center justify-between gap-gutter-md hover:-translate-y-0.5 transition-all duration-150"
+                class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex items-center justify-between gap-gutter-md hover:-translate-y-0.5 transition-[transform,border-color] duration-150"
               >
                 <div class="flex flex-col gap-1">
                   <div class="flex items-baseline gap-1.5">

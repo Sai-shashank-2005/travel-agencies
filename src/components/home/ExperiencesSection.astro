@@ -3,7 +3,7 @@ import { ArrowRight } from '@lucide/astro';
 import { travelServices } from '../../data/services';
 ---
 
-<section class="bg-brand-soft border-y border-brand-border py-14 md:py-section">
+<section class="content-auto bg-brand-soft border-y border-brand-border py-14 md:py-section">
   <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
     <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
       <div class="flex flex-col gap-gutter-xs">
@@ -36,7 +36,7 @@ import { travelServices } from '../../data/services';
           <a
             data-reveal
             href={`/services#${service.anchor}`}
-            class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200"
+            class="group bg-white border border-light-outline-variant hover:border-brand rounded-sm p-gutter-lg flex flex-col justify-between gap-gutter-md hover:-translate-y-0.5 hover:shadow-xs transition-[transform,border-color,box-shadow] duration-200"
           >
             <div class="flex flex-col gap-2">
               <div class="flex items-center justify-between gap-2">
