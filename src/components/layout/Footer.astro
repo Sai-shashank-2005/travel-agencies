@@ -53,15 +53,15 @@ const whatsappHref = buildWhatsAppUrl({
       <span class="text-label-md uppercase text-brand-tint mb-gutter-xs">Enquiry Desk</span>
 
       {
-        siteConfig.phoneDisplay && siteConfig.phoneHref && (
+        siteConfig.phoneNumbers.map((entry) => (
           <a
-            href={`tel:${siteConfig.phoneHref}`}
+            href={`tel:${entry.href}`}
             class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint tabular-nums transition-colors duration-150 w-fit py-0.5"
           >
             <Phone class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
-            <span>{siteConfig.phoneDisplay}</span>
+            <span>{entry.display}</span>
           </a>
-        )
+        ))
       }
 
       {

@@ -44,14 +44,18 @@ const vehicleOptions = [
           <div class="flex flex-col gap-gutter-sm">
             <span class="text-label-md uppercase text-brand-tint">Phone &amp; WhatsApp</span>
             {
-              siteConfig.phoneDisplay && siteConfig.phoneHref ? (
-                <a
-                  href={`tel:${siteConfig.phoneHref}`}
-                  class="inline-flex items-center gap-gutter-sm text-headline-sm text-white hover:text-brand-tint transition-colors duration-150 tabular-nums w-fit"
-                >
-                  <Phone class="w-5 h-5 text-brand-tint shrink-0" aria-hidden="true" />
-                  <span>{siteConfig.phoneDisplay}</span>
-                </a>
+              siteConfig.phoneNumbers.length > 0 ? (
+                <div class="flex flex-col gap-1.5">
+                  {siteConfig.phoneNumbers.map((entry) => (
+                    <a
+                      href={`tel:${entry.href}`}
+                      class="inline-flex items-center gap-gutter-sm text-headline-sm text-white hover:text-brand-tint transition-colors duration-150 tabular-nums w-fit"
+                    >
+                      <Phone class="w-5 h-5 text-brand-tint shrink-0" aria-hidden="true" />
+                      <span>{entry.display}</span>
+                    </a>
+                  ))}
+                </div>
               ) : (
                 <p class="text-body-md text-white/80">
                   Submit the enquiry form to prepare your booking request.
@@ -79,7 +83,9 @@ const vehicleOptions = [
           </div>
 
           <div class="border-t border-white/15 pt-gutter-lg flex flex-col gap-gutter-sm">
-            <span class="text-label-md uppercase text-brand-tint">Billing Summary</span>
+            <span class="text-label-md uppercase text-brand-tint">
+              {siteConfig.email ? 'Email' : 'Billing Summary'}
+            </span>
             {
               siteConfig.email && defaultMailto ? (
                 <a

@@ -1,5 +1,5 @@
 ---
-import { MapPin, ArrowUpRight, Navigation, Phone, MessageCircle } from '@lucide/astro';
+import { MapPin, ArrowUpRight, Navigation, Phone, Mail, MessageCircle } from '@lucide/astro';
 import { siteConfig } from '../../data/site';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 
@@ -67,13 +67,29 @@ const whatsappHref = buildWhatsAppUrl({
           }
 
           {
-            siteConfig.phoneDisplay && siteConfig.phoneHref && (
+            siteConfig.phoneNumbers.length > 0 && (
+              <div class="flex flex-col gap-1.5">
+                {siteConfig.phoneNumbers.map((entry) => (
+                  <a
+                    href={`tel:${entry.href}`}
+                    class="inline-flex items-center gap-2 text-body-md text-on-charcoal hover:text-brand-tint tabular-nums w-fit"
+                  >
+                    <Phone class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
+                    <span>{entry.display}</span>
+                  </a>
+                ))}
+              </div>
+            )
+          }
+
+          {
+            siteConfig.email && (
               <a
-                href={`tel:${siteConfig.phoneHref}`}
-                class="inline-flex items-center gap-2 text-body-md text-on-charcoal hover:text-brand-tint tabular-nums w-fit"
+                href={`mailto:${siteConfig.email}`}
+                class="inline-flex items-center gap-2 text-body-md text-on-charcoal hover:text-brand-tint break-all w-fit"
               >
-                <Phone class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
-                <span>{siteConfig.phoneDisplay}</span>
+                <Mail class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
+                <span>{siteConfig.email}</span>
               </a>
             )
           }
