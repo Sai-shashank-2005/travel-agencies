@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import { ArrowUp } from '@lucide/astro';
 import '../styles/global.css';
@@ -6,6 +7,9 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import LandingSplash from '../components/shared/LandingSplash.astro';
 import { seoDefaults, siteConfig } from '../data/site';
+import { siteImages } from '../data/images';
+import { tariffData } from '../data/tariffs';
+import mdHolidaysLogo from '../assets/brand/md-holidays-logo.jpg';
 
 interface Props {
   title: string;
@@ -13,6 +17,8 @@ interface Props {
   canonicalPath?: string;
   bodyClass?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -21,11 +27,46 @@ const {
   canonicalPath = Astro.url.pathname,
   bodyClass = 'bg-light-surface text-light-on-surface',
   ogImage,
+  ogImageAlt = 'MD HOLIDAYS — Tours and Travels AC and Non-AC vehicle rentals',
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title.includes(seoDefaults.siteName) ? title : `${title}${seoDefaults.titleSuffix}`;
 const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://mdholidays.example';
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+
+const [defaultOgAsset, appleIconAsset, schemaLogoAsset] = await Promise.all([
+  ogImage
+    ? Promise.resolve(null)
+    : getImage({
+        src: siteImages.heroRoad.src,
+        width: 1200,
+        height: 630,
+        fit: 'cover',
+        position: 'center',
+        format: 'jpeg',
+        quality: 76,
+      }),
+  getImage({
+    src: mdHolidaysLogo,
+    width: 180,
+    height: 180,
+    format: 'png',
+  }),
+  getImage({
+    src: mdHolidaysLogo,
+    width: 512,
+    height: 512,
+    format: 'jpeg',
+    quality: 85,
+  }),
+]);
+
+const resolvedOgImageUrl = new URL(ogImage ?? defaultOgAsset!.src, siteOrigin).toString();
+const resolvedLogoUrl = new URL(schemaLogoAsset.src, siteOrigin).toString();
+
+const normalizedPath = canonicalPath.replace(/\/+$/, '') || '/';
+const isHomePage = normalizedPath === '/';
 
 const structuredData: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -33,6 +74,8 @@ const structuredData: Record<string, unknown> = {
   name: `${siteConfig.brandName} — ${siteConfig.brandDescription}`,
   description: seoDefaults.defaultDescription,
   url: siteOrigin,
+  image: resolvedOgImageUrl,
+  logo: resolvedLogoUrl,
   serviceType: [
     '4-seater Sedan rental',
     '9-seater Tavera rental',
@@ -41,8 +84,36 @@ const structuredData: Record<string, unknown> = {
     '17-seater Mahindra Tourister rental',
     '21-seater High-Tech Coach rental',
   ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Vehicle Rental Rates',
+    itemListElement: tariffData.map((row) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: row.associatedVehicle,
+        description: `${row.seatCategoryLabel} · AC ₹${row.acRatePerKm}/km · Non-AC ₹${row.nonAcRatePerKm}/km · Driver Bata ₹${row.driverAllowancePerDay}/day`,
+      },
+      priceCurrency: 'INR',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: row.nonAcRatePerKm,
+        priceCurrency: 'INR',
+        unitText: 'per km',
+      },
+    })),
+  },
   ...(siteConfig.phoneDisplay ? { telephone: siteConfig.phoneDisplay } : {}),
   ...(siteConfig.email ? { email: siteConfig.email } : {}),
+  ...(siteConfig.phoneNumbers.length > 0
+    ? {
+        contactPoint: siteConfig.phoneNumbers.map((entry) => ({
+          '@type': 'ContactPoint',
+          telephone: entry.display,
+          contactType: 'reservations',
+        })),
+      }
+    : {}),
   ...(siteConfig.location.address
     ? {
         address: {
@@ -52,6 +123,28 @@ const structuredData: Record<string, unknown> = {
       }
     : {}),
 };
+
+const breadcrumbData =
+  !isHomePage && !noindex
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${siteOrigin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: title,
+            item: canonicalUrl,
+          },
+        ],
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -61,23 +154,30 @@ const structuredData: Record<string, unknown> = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#dc3e78" />
+    <meta name="apple-mobile-web-app-title" content="MD HOLIDAYS" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleIconAsset.src} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={seoDefaults.siteName} />
     <meta property="og:locale" content={seoDefaults.locale} />
-    {ogImage && <meta property="og:image" content={new URL(ogImage, siteOrigin).toString()} />}
+    <meta property="og:image" content={resolvedOgImageUrl} />
+    {!ogImage && <meta property="og:image:width" content="1200" />}
+    {!ogImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogImageAlt} />
 
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    {ogImage && <meta name="twitter:image" content={new URL(ogImage, siteOrigin).toString()} />}
+    <meta name="twitter:image" content={resolvedOgImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Single, clean Google Font family for fast loading and readability -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -100,7 +200,8 @@ const structuredData: Record<string, unknown> = {
       />
     </noscript>
 
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    {breadcrumbData && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />}
     <ClientRouter />
 
     <script is:inline>
@@ -140,6 +241,8 @@ const structuredData: Record<string, unknown> = {
       id="back-to-top-btn"
       type="button"
       aria-label="Scroll back to top"
+      aria-hidden="true"
+      tabindex="-1"
       class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-11 h-11 rounded-sm bg-charcoal/90 text-white border border-white/20 shadow-md hover:bg-brand-deep hover:border-brand transition-[opacity,transform,background-color,border-color] duration-200 opacity-0 translate-y-2 pointer-events-none cursor-pointer"
     >
       <ArrowUp class="w-4 h-4" aria-hidden="true" />
@@ -186,7 +289,7 @@ const structuredData: Record<string, unknown> = {
                 }
               });
             },
-            { threshold: 0.02, rootMargin: '0px 0px -12px 0px' }
+            { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
           );
 
           revealNodes.forEach((el) => observer.observe(el));
@@ -199,7 +302,9 @@ const structuredData: Record<string, unknown> = {
         // Back-to-top button
         const topBtn = document.getElementById('back-to-top-btn');
         if (topBtn) {
+          let scrollTicking = false;
           const toggleTopBtn = () => {
+            scrollTicking = false;
             const visible = window.scrollY > 480;
             topBtn.classList.toggle('opacity-0', !visible);
             topBtn.classList.toggle('translate-y-2', !visible);
@@ -207,9 +312,14 @@ const structuredData: Record<string, unknown> = {
             topBtn.setAttribute('aria-hidden', visible ? 'false' : 'true');
             topBtn.tabIndex = visible ? 0 : -1;
           };
+          const onScroll = () => {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            window.requestAnimationFrame(toggleTopBtn);
+          };
 
           toggleTopBtn();
-          window.addEventListener('scroll', toggleTopBtn, { passive: true, signal });
+          window.addEventListener('scroll', onScroll, { passive: true, signal });
           topBtn.addEventListener(
             'click',
             () => {

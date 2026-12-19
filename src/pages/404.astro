@@ -1,0 +1,51 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you requested could not be found on MD HOLIDAYS — Tours and Travels."
+  noindex={true}
+>
+  <section class="py-20 md:py-28 bg-white">
+    <div class="max-w-[760px] mx-auto px-5 md:px-page-margin flex flex-col items-start gap-gutter-lg">
+      <span class="px-3 py-1 bg-brand-tint text-brand-deep rounded-sm text-label-md uppercase">
+        Error 404
+      </span>
+      <h1 class="text-display-xl text-charcoal text-balance">
+        We Couldn&rsquo;t Find That Page
+      </h1>
+      <p class="text-body-lg text-light-on-surface-variant text-pretty">
+        The link you followed may be outdated or moved. Use the links below to browse our vehicles, pricing, or send a trip enquiry.
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-gutter-xs">
+        <a
+          href="/"
+          class="group inline-flex items-center gap-2 px-5 py-3 bg-brand-deep text-white rounded-sm uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150"
+        >
+          <span class="text-label-lg">Back to Home</span>
+          <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
+        </a>
+        <a
+          href="/fleet"
+          class="inline-flex items-center justify-center px-5 py-3 border border-light-outline-variant text-charcoal rounded-sm uppercase tracking-wider hover:border-brand-deep hover:text-brand-deep transition-colors duration-150"
+        >
+          <span class="text-label-lg">View Vehicles</span>
+        </a>
+        <a
+          href="/pricing"
+          class="inline-flex items-center justify-center px-5 py-3 border border-light-outline-variant text-charcoal rounded-sm uppercase tracking-wider hover:border-brand-deep hover:text-brand-deep transition-colors duration-150"
+        >
+          <span class="text-label-lg">Check Pricing</span>
+        </a>
+        <a
+          href="/contact"
+          class="inline-flex items-center px-3 py-3 text-brand-deep hover:underline transition-colors duration-150"
+        >
+          <span class="text-label-lg uppercase">Contact Us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

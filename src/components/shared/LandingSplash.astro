@@ -6,7 +6,10 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
 <div
   id="landing-splash"
   transition:persist="landing-splash"
-  role="presentation"
+  role="region"
+  aria-label="MD HOLIDAYS welcome overlay"
+  aria-hidden="true"
+  inert
   class="fixed inset-0 z-[60] bg-charcoal text-on-charcoal flex-col items-center justify-center px-6 select-none"
 >
   <div
@@ -20,10 +23,11 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
       <Image
         src={mdHolidaysLogo}
         alt=""
-        widths={[128, 192]}
+        width={160}
+        widths={[96, 160]}
         sizes="80px"
         format="webp"
-        quality={90}
+        quality={85}
         loading="eager"
         decoding="async"
         class="w-full h-full object-contain"
@@ -55,7 +59,7 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
     id="splash-skip-btn"
     type="button"
     aria-label="Skip intro overlay"
-    class="absolute bottom-6 right-6 z-10 px-3.5 py-1.5 rounded-sm border border-white/25 text-label-sm uppercase tracking-wider text-white/90 hover:text-white hover:border-brand-tint transition-colors duration-150 cursor-pointer"
+    class="absolute bottom-6 right-6 z-10 inline-flex items-center justify-center px-4 py-2.5 min-h-[40px] rounded-sm border border-white/25 text-label-sm uppercase tracking-wider text-white/90 hover:text-white hover:border-brand-tint transition-colors duration-150 cursor-pointer"
   >
     Skip
   </button>
@@ -133,6 +137,9 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
     const isActive = document.documentElement.dataset.splash === 'active';
     if (!isActive) return;
 
+    splash.removeAttribute('inert');
+    splash.setAttribute('aria-hidden', 'false');
+
     let dismissed = false;
 
     function dismissSplash() {
@@ -146,15 +153,17 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
       }
 
       splash?.classList.add('is-exiting');
+      splash?.setAttribute('aria-hidden', 'true');
+      splash?.setAttribute('inert', '');
       delete document.documentElement.dataset.splash;
       window.dispatchEvent(new CustomEvent('mdh:splash-done'));
 
       window.setTimeout(() => {
         splash?.classList.remove('is-exiting');
-      }, 320);
+      }, 420);
     }
 
-    const autoTimer = window.setTimeout(dismissSplash, 450);
+    const autoTimer = window.setTimeout(dismissSplash, 260);
 
     skipBtn?.addEventListener('click', (e) => {
       e.stopPropagation();

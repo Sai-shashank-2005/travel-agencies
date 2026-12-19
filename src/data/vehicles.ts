@@ -140,7 +140,7 @@ export const vehicles: readonly VehicleClass[] = [
     ],
     tariffId: '17-seater',
     enquiryLabel: 'Enquire 17-seater Tourister',
-    image: siteImages.mahindraTourister,
+    image: siteImages.mahindraTourister17,
   },
   {
     id: '21-seater-high-tech-coach',

@@ -89,11 +89,18 @@ function isCurrent(href: string): boolean {
     const closeIcon = document.getElementById('menu-icon-close');
 
     if (header) {
+      let shadowTicking = false;
       const updateHeaderShadow = () => {
+        shadowTicking = false;
         header.classList.toggle('shadow-sm', window.scrollY > 12);
       };
+      const onScroll = () => {
+        if (shadowTicking) return;
+        shadowTicking = true;
+        window.requestAnimationFrame(updateHeaderShadow);
+      };
       updateHeaderShadow();
-      window.addEventListener('scroll', updateHeaderShadow, { passive: true, signal });
+      window.addEventListener('scroll', onScroll, { passive: true, signal });
     }
 
     if (!btn || !drawer) return;

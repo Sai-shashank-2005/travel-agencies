@@ -54,12 +54,13 @@ const fleetHighlights = [
           <Image
             src={siteImages.tempoTraveller.src}
             alt={siteImages.tempoTraveller.alt}
-            widths={[480, 768]}
+            width={960}
+            widths={[400, 640, 960]}
             sizes="(min-width: 1024px) 40vw, 100vw"
             format="webp"
-            quality={78}
+            quality={74}
             loading="eager"
-            decoding="async"
+            decoding="sync"
             fetchpriority="high"
             class="w-full h-full object-cover object-center"
           />
@@ -126,10 +127,11 @@ const fleetHighlights = [
           <Image
             src={siteImages.tavera.src}
             alt={siteImages.tavera.alt}
-            widths={[480, 768]}
+            width={640}
+            widths={[400, 640, 960]}
             sizes="(min-width: 1024px) 48vw, 100vw"
             format="webp"
-            quality={78}
+            quality={74}
             loading="lazy"
             decoding="async"
             class="w-full h-full object-cover object-center"

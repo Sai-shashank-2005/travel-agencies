@@ -6,9 +6,10 @@ interface Props {
   surface?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg';
   showText?: boolean;
+  loading?: 'eager' | 'lazy';
 }
 
-const { surface = 'light', size = 'md', showText = true } = Astro.props;
+const { surface = 'light', size = 'md', showText = true, loading = 'eager' } = Astro.props;
 
 const boxClass =
   size === 'sm'
@@ -16,6 +17,8 @@ const boxClass =
     : size === 'lg'
       ? 'w-16 h-16'
       : 'w-13 h-13';
+
+const sizesAttr = size === 'sm' ? '44px' : size === 'lg' ? '64px' : '52px';
 
 const frameClass =
   surface === 'dark'
@@ -31,11 +34,12 @@ const subColor = surface === 'dark' ? 'text-brand-tint' : 'text-brand-deep';
     <Image
       src={mdHolidaysLogo}
       alt={showText ? '' : 'MD HOLIDAYS TOURS AND TRAVELS'}
+      width={160}
       widths={[96, 160]}
-      sizes="64px"
+      sizes={sizesAttr}
       format="webp"
-      quality={90}
-      loading="eager"
+      quality={85}
+      loading={loading}
       decoding="async"
       class="w-full h-full object-contain"
     />

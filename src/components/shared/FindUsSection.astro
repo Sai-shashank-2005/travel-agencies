@@ -72,7 +72,7 @@ const whatsappHref = buildWhatsAppUrl({
                 {siteConfig.phoneNumbers.map((entry) => (
                   <a
                     href={`tel:${entry.href}`}
-                    class="inline-flex items-center gap-2 text-body-md text-on-charcoal hover:text-brand-tint tabular-nums w-fit"
+                    class="inline-flex items-center gap-2 py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 text-body-md text-on-charcoal hover:text-brand-tint tabular-nums w-fit"
                   >
                     <Phone class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
                     <span>{entry.display}</span>
@@ -86,7 +86,7 @@ const whatsappHref = buildWhatsAppUrl({
             siteConfig.email && (
               <a
                 href={`mailto:${siteConfig.email}`}
-                class="inline-flex items-center gap-2 text-body-md text-on-charcoal hover:text-brand-tint break-all w-fit"
+                class="inline-flex items-center gap-2 py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 text-body-md text-on-charcoal hover:text-brand-tint break-all w-fit"
               >
                 <Mail class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
                 <span>{siteConfig.email}</span>

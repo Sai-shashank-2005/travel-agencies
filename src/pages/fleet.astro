@@ -26,7 +26,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           <p class="text-body-md text-on-charcoal/80 text-pretty">
             Select from 04, 09, 14, 17, and 21-passenger vehicles with AC and Non-AC options.
           </p>
-          <a href="/pricing" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
+          <a href="/pricing" class="inline-flex items-center py-2 min-h-[36px] md:py-0.5 md:min-h-0 text-label-md uppercase text-brand-tint hover:underline w-fit">
             Check Full Pricing &rarr;
           </a>
         </div>
@@ -87,12 +87,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                 <Image
                   src={vehicle.image.src}
                   alt={vehicle.image.alt}
-                  widths={[480, 768, 1024]}
+                  width={960}
+                  widths={[400, 640, 960]}
                   sizes="(min-width: 1024px) 48vw, 100vw"
                   format="webp"
-                  quality={80}
+                  quality={74}
                   loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  decoding={index === 0 ? 'sync' : 'async'}
                   fetchpriority={index === 0 ? 'high' : undefined}
                   class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
                 />
@@ -175,6 +176,8 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
 </BaseLayout>
 
 <script>
+  let fleetController: AbortController | null = null;
+
   function initFleetFilter() {
     const filterBtns = document.querySelectorAll<HTMLButtonElement>('.fleet-filter');
     const items = document.querySelectorAll<HTMLElement>('.fleet-item');
@@ -182,11 +185,9 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     const statusMsg = document.getElementById('fleet-status');
     if (!filterBtns.length || !items.length) return;
 
-    const firstBtn = filterBtns[0];
-    if (firstBtn?.dataset.bound === 'true') return;
-    filterBtns.forEach((b) => {
-      b.dataset.bound = 'true';
-    });
+    fleetController?.abort();
+    fleetController = new AbortController();
+    const { signal } = fleetController;
 
     function applyFilter(cat: string, animate = false) {
       let visibleCount = 0;
@@ -234,10 +235,14 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
     }
 
     filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-fleet-filter') || 'all';
-        applyFilter(cat, true);
-      });
+      btn.addEventListener(
+        'click',
+        () => {
+          const cat = btn.getAttribute('data-fleet-filter') || 'all';
+          applyFilter(cat, true);
+        },
+        { signal }
+      );
     });
 
     const params = new URLSearchParams(window.location.search);
@@ -248,4 +253,5 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
   }
 
   document.addEventListener('astro:page-load', initFleetFilter);
+  document.addEventListener('astro:before-swap', () => fleetController?.abort());
 </script>

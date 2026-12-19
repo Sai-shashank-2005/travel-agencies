@@ -7,10 +7,17 @@ const rawSiteUrl = process.env.SITE_URL?.trim();
 export default defineConfig({
   site: rawSiteUrl || 'https://mdholidays.example',
   output: 'static',
+  build: {
+    inlineStylesheets: 'always',
+  },
   redirects: {
     '/tariff': '/pricing',
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith('/tariff/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

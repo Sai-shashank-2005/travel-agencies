@@ -26,10 +26,10 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
             From devotional temple circuits and punctual airport transfers to custom holiday packages and large group tours, choose the service that fits your trip.
           </p>
           <div class="flex flex-wrap items-center gap-4">
-            <a href="#available-vehicles" class="text-label-md uppercase text-brand-tint hover:underline w-fit">
+            <a href="#available-vehicles" class="inline-flex items-center py-2 min-h-[36px] md:py-0.5 md:min-h-0 text-label-md uppercase text-brand-tint hover:underline w-fit">
               Available Vehicles &darr;
             </a>
-            <a href="/pricing" class="text-label-md uppercase text-white/90 hover:text-brand-tint hover:underline w-fit">
+            <a href="/pricing" class="inline-flex items-center py-2 min-h-[36px] md:py-0.5 md:min-h-0 text-label-md uppercase text-white/90 hover:text-brand-tint hover:underline w-fit">
               View Pricing &rarr;
             </a>
           </div>
@@ -41,7 +41,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
           travelServices.map((service) => (
             <a
               href={`#${service.anchor}`}
-              class="px-3 py-1.5 border border-white/25 rounded-sm text-label-sm uppercase text-white/90 hover:border-white hover:bg-white/10 transition-colors duration-150"
+              class="inline-flex items-center px-3 py-2 min-h-[36px] border border-white/25 rounded-sm text-label-sm uppercase text-white/90 hover:border-white hover:bg-white/10 transition-colors duration-150"
             >
               {service.number} · {service.title}
             </a>
@@ -84,12 +84,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                 <Image
                   src={service.image.src}
                   alt={service.image.alt}
-                  widths={[480, 768]}
+                  width={960}
+                  widths={[400, 640, 960]}
                   sizes="(min-width: 1024px) 48vw, 100vw"
                   format="webp"
-                  quality={78}
+                  quality={74}
                   loading={idx === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  decoding={idx === 0 ? 'sync' : 'async'}
                   fetchpriority={idx === 0 ? 'high' : undefined}
                   class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
                 />
@@ -168,7 +169,7 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
         </div>
         <a
           href="/fleet"
-          class="group inline-flex items-center gap-1.5 text-label-lg uppercase text-brand-deep hover:text-charcoal transition-colors duration-150 shrink-0"
+          class="group inline-flex items-center gap-1.5 py-2 min-h-[36px] md:py-0.5 md:min-h-0 text-label-lg uppercase text-brand-deep hover:text-charcoal transition-colors duration-150 shrink-0"
         >
           <span>Full Vehicle Details</span>
           <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />

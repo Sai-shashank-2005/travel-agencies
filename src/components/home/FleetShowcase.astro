@@ -16,7 +16,7 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
       </div>
       <a
         href="/fleet"
-        class="group inline-flex items-center gap-gutter-sm text-brand-tint hover:text-white transition-colors duration-150"
+        class="group inline-flex items-center gap-gutter-sm py-2 min-h-[36px] md:py-0.5 md:min-h-0 w-fit text-brand-tint hover:text-white transition-colors duration-150"
       >
         <span class="text-label-lg uppercase">All Vehicle Details</span>
         <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
@@ -34,10 +34,11 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
                   <Image
                     src={vehicle.image.src}
                     alt={vehicle.image.alt}
+                    width={640}
                     widths={[400, 640]}
                     sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw"
                     format="webp"
-                    quality={78}
+                    quality={74}
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
@@ -70,7 +71,7 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
                 </a>
                 <a
                   href={`/fleet#${vehicle.id}`}
-                  class="text-label-sm uppercase text-brand-tint hover:underline"
+                  class="inline-flex items-center py-2 min-h-[36px] md:py-0.5 md:min-h-0 text-label-sm uppercase text-brand-tint hover:underline"
                 >
                   View Details
                 </a>
