@@ -118,6 +118,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
   </div>
 
   <!-- Mobile Stacked Cards -->
+  <h2 class="sr-only md:hidden">Vehicle Rates by Seating Capacity</h2>
   <div data-reveal-stagger class="grid grid-cols-1 gap-gutter-md md:hidden">
     {
       tariffData.map((row) => {
@@ -223,7 +224,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
           </div>
           <a
             href="/contact"
-            class="group inline-flex items-center gap-2 text-label-md uppercase text-brand-deep hover:underline w-fit"
+            class="group inline-flex items-center gap-2 py-2 min-h-[36px] text-label-md uppercase text-brand-deep hover:underline w-fit"
           >
             <span>Send Booking Enquiry</span>
             <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />
@@ -245,7 +246,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
         </a>
         <a
           href="/pricing"
-          class="group inline-flex items-center gap-2 text-label-lg uppercase text-brand-deep hover:underline"
+          class="group inline-flex items-center gap-2 py-2 min-h-[36px] text-label-lg uppercase text-brand-deep hover:underline"
         >
           <span>View Full Pricing &amp; Rules</span>
           <ArrowRight class="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true" />

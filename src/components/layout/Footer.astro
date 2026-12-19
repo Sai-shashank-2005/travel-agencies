@@ -27,7 +27,7 @@ const whatsappHref = buildWhatsAppUrl({
         footerExploreLinks.map((link) => (
           <a
             href={link.href}
-            class="text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+            class="inline-flex items-center text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-1.5 min-h-[36px] md:py-0.5 md:min-h-0"
           >
             {link.label}
           </a>
@@ -41,7 +41,7 @@ const whatsappHref = buildWhatsAppUrl({
         footerServiceLinks.map((link) => (
           <a
             href={link.href}
-            class="text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+            class="inline-flex items-center text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-1.5 min-h-[36px] md:py-0.5 md:min-h-0"
           >
             {link.label}
           </a>
@@ -56,7 +56,7 @@ const whatsappHref = buildWhatsAppUrl({
         siteConfig.phoneNumbers.map((entry) => (
           <a
             href={`tel:${entry.href}`}
-            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint tabular-nums transition-colors duration-150 w-fit py-0.5"
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint tabular-nums transition-colors duration-150 w-fit py-1.5 min-h-[36px] md:py-0.5 md:min-h-0"
           >
             <Phone class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
             <span>{entry.display}</span>
@@ -70,7 +70,7 @@ const whatsappHref = buildWhatsAppUrl({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint transition-colors duration-150 w-fit py-1.5 min-h-[36px] md:py-0.5 md:min-h-0"
           >
             <MessageCircle class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
             <span>WhatsApp Enquiry</span>
@@ -78,7 +78,7 @@ const whatsappHref = buildWhatsAppUrl({
         ) : (
           <a
             href="/contact"
-            class="inline-flex items-center gap-1.5 text-body-sm text-brand-tint hover:underline w-fit py-0.5"
+            class="inline-flex items-center gap-1.5 text-body-sm text-brand-tint hover:underline w-fit py-1.5 min-h-[36px] md:py-0.5 md:min-h-0"
           >
             <MessageCircle class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Send Online Enquiry</span>
@@ -90,7 +90,7 @@ const whatsappHref = buildWhatsAppUrl({
         siteConfig.email && (
           <a
             href={`mailto:${siteConfig.email}`}
-            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5 break-all"
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/90 hover:text-brand-tint transition-colors duration-150 w-fit py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 break-all"
           >
             <Mail class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
             <span>{siteConfig.email}</span>
@@ -107,7 +107,7 @@ const whatsappHref = buildWhatsAppUrl({
         ) : (
           <a
             href="/location"
-            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-0.5"
+            class="inline-flex items-center gap-2 text-body-sm text-on-charcoal/85 hover:text-brand-tint transition-colors duration-150 w-fit py-1.5 min-h-[36px] md:py-0.5 md:min-h-0"
           >
             <MapPin class="w-3.5 h-3.5 text-brand-tint shrink-0" aria-hidden="true" />
             <span>Office Location &amp; Map</span>
@@ -121,7 +121,7 @@ const whatsappHref = buildWhatsAppUrl({
             href={siteConfig.location.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="group inline-flex items-center gap-1 text-label-sm uppercase text-brand-tint hover:underline pt-1 w-fit"
+            class="group inline-flex items-center gap-1 text-label-sm uppercase text-brand-tint hover:underline pt-1 py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 w-fit"
           >
             <span>Open Google Maps</span>
             <ArrowUpRight class="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

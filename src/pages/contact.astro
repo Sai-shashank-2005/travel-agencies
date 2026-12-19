@@ -49,7 +49,7 @@ const vehicleOptions = [
                   {siteConfig.phoneNumbers.map((entry) => (
                     <a
                       href={`tel:${entry.href}`}
-                      class="inline-flex items-center gap-gutter-sm text-headline-sm text-white hover:text-brand-tint transition-colors duration-150 tabular-nums w-fit"
+                      class="inline-flex items-center gap-gutter-sm py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 text-headline-sm text-white hover:text-brand-tint transition-colors duration-150 tabular-nums w-fit"
                     >
                       <Phone class="w-5 h-5 text-brand-tint shrink-0" aria-hidden="true" />
                       <span>{entry.display}</span>
@@ -69,7 +69,7 @@ const vehicleOptions = [
                   href={defaultWhatsApp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-gutter-sm text-body-md text-brand-tint hover:underline transition-colors duration-150 w-fit"
+                  class="inline-flex items-center gap-gutter-sm py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 text-body-md text-brand-tint hover:underline transition-colors duration-150 w-fit"
                 >
                   <MessageCircle class="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
@@ -90,7 +90,7 @@ const vehicleOptions = [
               siteConfig.email && defaultMailto ? (
                 <a
                   href={defaultMailto}
-                  class="inline-flex items-center gap-gutter-sm text-body-md text-white hover:text-brand-tint transition-colors duration-150 break-all w-fit"
+                  class="inline-flex items-center gap-gutter-sm py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 text-body-md text-white hover:text-brand-tint transition-colors duration-150 break-all w-fit"
                 >
                   <Mail class="w-4 h-4 text-brand-tint shrink-0" aria-hidden="true" />
                   <span>{siteConfig.email}</span>
@@ -117,13 +117,13 @@ const vehicleOptions = [
                   href={siteConfig.location.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-label-sm uppercase text-brand-tint hover:underline w-fit"
+                  class="inline-flex items-center gap-1.5 py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 text-label-sm uppercase text-brand-tint hover:underline w-fit"
                 >
                   <span>Open Google Maps</span>
                   <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               ) : (
-                <a href="/location" class="text-label-sm uppercase text-brand-tint hover:underline w-fit">
+                <a href="/location" class="inline-flex items-center py-1.5 min-h-[36px] md:py-0.5 md:min-h-0 text-label-sm uppercase text-brand-tint hover:underline w-fit">
                   Location Details &rarr;
                 </a>
               )
@@ -141,6 +141,9 @@ const vehicleOptions = [
           data-email={siteConfig.email ?? ''}
           class="flex flex-col gap-gutter-lg"
         >
+          <p class="text-body-sm text-light-on-surface-variant -mb-2">
+            Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.
+          </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
             <div class="flex flex-col gap-gutter-xs">
               <label for="field-fullName" class="text-label-md uppercase text-charcoal">
@@ -607,7 +610,8 @@ const vehicleOptions = [
       }
 
       revealPanel(successBox);
-      successBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      successBox?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
     });
   }
 

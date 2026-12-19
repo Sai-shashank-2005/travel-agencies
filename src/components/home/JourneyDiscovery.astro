@@ -42,7 +42,7 @@ const vehicleTabs = [
               aria-pressed={idx === 0 ? 'true' : 'false'}
               data-journey-tab={tab.id}
               class:list={[
-                'journey-tab pb-gutter-sm border-b-2 uppercase tracking-wider transition-colors duration-150 cursor-pointer whitespace-nowrap',
+                'journey-tab py-2 min-h-[36px] border-b-2 uppercase tracking-wider transition-colors duration-150 cursor-pointer whitespace-nowrap',
                 idx === 0
                   ? 'border-brand-deep text-brand-deep'
                   : 'border-transparent text-light-on-surface-variant hover:text-charcoal',
@@ -56,6 +56,7 @@ const vehicleTabs = [
 
       <form
         id="journey-form"
+        aria-label="Quick vehicle quote form"
         data-whatsapp={siteConfig.whatsappNumber ?? ''}
         class="bg-brand-soft border border-brand-border rounded-sm p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-gutter-md items-end"
       >
@@ -173,6 +174,10 @@ const vehicleTabs = [
 </section>
 
 <script>
+  import { buildWhatsAppUrl } from '../../utils/whatsapp';
+
+  let journeyController: AbortController | null = null;
+
   function toLocalYmd(d: Date): string {
     const yyyy = d.getFullYear();
     const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -182,8 +187,11 @@ const vehicleTabs = [
 
   function initJourneyDiscovery() {
     const form = document.getElementById('journey-form') as HTMLFormElement | null;
-    if (!form || form.dataset.bound === 'true') return;
-    form.dataset.bound = 'true';
+    if (!form) return;
+
+    journeyController?.abort();
+    journeyController = new AbortController();
+    const { signal } = journeyController;
 
     const tabs = document.querySelectorAll<HTMLButtonElement>('.journey-tab');
     const pickupInput = document.getElementById('journey-pickup-input') as HTMLInputElement | null;
@@ -220,58 +228,79 @@ const vehicleTabs = [
     }
 
     tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const vehicleId = tab.getAttribute('data-journey-tab') || '4-seater Sedan';
-        selectTab(vehicleId);
-        if (vehicleInput) {
-          vehicleInput.value = vehicleId;
-        }
-      });
+      tab.addEventListener(
+        'click',
+        () => {
+          const vehicleId = tab.getAttribute('data-journey-tab') || '4-seater Sedan';
+          selectTab(vehicleId);
+          if (vehicleInput) {
+            vehicleInput.value = vehicleId;
+          }
+        },
+        { signal }
+      );
     });
 
-    vehicleInput?.addEventListener('change', () => {
-      selectTab(vehicleInput.value);
-    });
+    vehicleInput?.addEventListener(
+      'change',
+      () => {
+        selectTab(vehicleInput.value);
+      },
+      { signal }
+    );
 
     if (feedback) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const pickup = pickupInput?.value.trim() || 'Pickup TBD';
-        const dest = destInput?.value.trim() || 'Destination TBD';
-        const date = dateInput?.value || '';
-        const vehicle = vehicleInput?.value || '4-seater Sedan';
-        const acPreference = acInput?.value || 'AC';
-        const waNum = (form.getAttribute('data-whatsapp') || '').replace(/\D/g, '');
+      form.addEventListener(
+        'submit',
+        (e) => {
+          e.preventDefault();
+          const pickup = pickupInput?.value.trim() || 'Pickup TBD';
+          const dest = destInput?.value.trim() || 'Destination TBD';
+          const date = dateInput?.value || '';
+          const vehicle = vehicleInput?.value || '4-seater Sedan';
+          const acPreference = acInput?.value || 'AC';
+          const waNum = (form.getAttribute('data-whatsapp') || '').trim() || null;
 
-        if (modeLabel) modeLabel.textContent = vehicle;
-        if (summaryText) {
-          summaryText.textContent = `${pickup} → ${dest} · ${acPreference}${date ? ` · ${date}` : ''}`;
-        }
+          if (modeLabel) modeLabel.textContent = vehicle;
+          if (summaryText) {
+            summaryText.textContent = `${pickup} → ${dest} · ${acPreference}${date ? ` · ${date}` : ''}`;
+          }
 
-        if (waLink && waNum) {
-          const msg = encodeURIComponent(
-            `Hello MD HOLIDAYS (Tours and Travels), I would like to enquire about a vehicle rental.\nVehicle: ${vehicle}\nAC/Non-AC: ${acPreference}\nPickup: ${pickup}\nDestination: ${dest}${date ? `\nDate: ${date}` : ''}`
-          );
-          waLink.href = `https://wa.me/${waNum}?text=${msg}`;
-        }
+          if (waLink && waNum) {
+            const url = buildWhatsAppUrl(
+              {
+                subject: `${vehicle} (${acPreference})`,
+                vehicle,
+                acPreference,
+                pickup,
+                destination: dest,
+                travelDate: date || undefined,
+              },
+              waNum
+            );
+            if (url) waLink.href = url;
+          }
 
-        const params = new URLSearchParams({
-          pickup,
-          destination: dest,
-          vehicle,
-          acPreference,
-        });
-        if (date) params.set('travelDate', date);
-        if (contactLink) contactLink.href = `/contact?${params.toString()}`;
+          const params = new URLSearchParams({
+            pickup,
+            destination: dest,
+            vehicle,
+            acPreference,
+          });
+          if (date) params.set('travelDate', date);
+          if (contactLink) contactLink.href = `/contact?${params.toString()}`;
 
-        feedback.classList.remove('animate-panel-enter');
-        feedback.removeAttribute('hidden');
-        requestAnimationFrame(() => {
-          feedback.classList.add('animate-panel-enter');
-        });
-      });
+          feedback.classList.remove('animate-panel-enter');
+          feedback.removeAttribute('hidden');
+          requestAnimationFrame(() => {
+            feedback.classList.add('animate-panel-enter');
+          });
+        },
+        { signal }
+      );
     }
   }
 
   document.addEventListener('astro:page-load', initJourneyDiscovery);
+  document.addEventListener('astro:before-swap', () => journeyController?.abort());
 </script>
