@@ -34,10 +34,11 @@ import VehicleSpecs from '../shared/VehicleSpecs.astro';
                   <Image
                     src={vehicle.image.src}
                     alt={vehicle.image.alt}
+                    width={640}
                     widths={[400, 640]}
                     sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 100vw"
                     format="webp"
-                    quality={78}
+                    quality={74}
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"

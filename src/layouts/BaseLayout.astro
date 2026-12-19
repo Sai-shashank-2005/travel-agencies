@@ -186,7 +186,7 @@ const structuredData: Record<string, unknown> = {
                 }
               });
             },
-            { threshold: 0.02, rootMargin: '0px 0px -12px 0px' }
+            { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
           );
 
           revealNodes.forEach((el) => observer.observe(el));
@@ -199,7 +199,9 @@ const structuredData: Record<string, unknown> = {
         // Back-to-top button
         const topBtn = document.getElementById('back-to-top-btn');
         if (topBtn) {
+          let scrollTicking = false;
           const toggleTopBtn = () => {
+            scrollTicking = false;
             const visible = window.scrollY > 480;
             topBtn.classList.toggle('opacity-0', !visible);
             topBtn.classList.toggle('translate-y-2', !visible);
@@ -207,9 +209,14 @@ const structuredData: Record<string, unknown> = {
             topBtn.setAttribute('aria-hidden', visible ? 'false' : 'true');
             topBtn.tabIndex = visible ? 0 : -1;
           };
+          const onScroll = () => {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            window.requestAnimationFrame(toggleTopBtn);
+          };
 
           toggleTopBtn();
-          window.addEventListener('scroll', toggleTopBtn, { passive: true, signal });
+          window.addEventListener('scroll', onScroll, { passive: true, signal });
           topBtn.addEventListener(
             'click',
             () => {

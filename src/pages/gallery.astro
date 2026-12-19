@@ -69,12 +69,13 @@ import { galleryFilters, galleryItems } from '../data/gallery';
               <Image
                 src={item.image.src}
                 alt={item.image.alt}
-                widths={[400, 640]}
+                width={960}
+                widths={[400, 640, 960]}
                 sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
                 format="webp"
-                quality={78}
-                loading={idx < 3 ? 'eager' : 'lazy'}
-                decoding="async"
+                quality={74}
+                loading={idx < 2 ? 'eager' : 'lazy'}
+                decoding={idx === 0 ? 'sync' : 'async'}
                 fetchpriority={idx === 0 ? 'high' : undefined}
                 class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
               />

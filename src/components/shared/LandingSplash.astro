@@ -20,10 +20,11 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
       <Image
         src={mdHolidaysLogo}
         alt=""
-        widths={[128, 192]}
+        width={160}
+        widths={[96, 160]}
         sizes="80px"
         format="webp"
-        quality={90}
+        quality={85}
         loading="eager"
         decoding="async"
         class="w-full h-full object-contain"
@@ -154,7 +155,7 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
       }, 320);
     }
 
-    const autoTimer = window.setTimeout(dismissSplash, 450);
+    const autoTimer = window.setTimeout(dismissSplash, 260);
 
     skipBtn?.addEventListener('click', (e) => {
       e.stopPropagation();

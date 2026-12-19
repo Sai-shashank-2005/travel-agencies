@@ -87,12 +87,13 @@ import { buildWhatsAppUrl } from '../utils/whatsapp';
                 <Image
                   src={vehicle.image.src}
                   alt={vehicle.image.alt}
-                  widths={[480, 768, 1024]}
+                  width={960}
+                  widths={[400, 640, 960]}
                   sizes="(min-width: 1024px) 48vw, 100vw"
                   format="webp"
-                  quality={80}
+                  quality={74}
                   loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  decoding={index === 0 ? 'sync' : 'async'}
                   fetchpriority={index === 0 ? 'high' : undefined}
                   class="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300 ease-out"
                 />

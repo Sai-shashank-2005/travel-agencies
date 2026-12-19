@@ -48,12 +48,13 @@ const capacities = [
     <Image
       src={siteImages.heroRoad.src}
       alt={siteImages.heroRoad.alt}
-      widths={[480, 768, 1280]}
+      width={1280}
+      widths={[480, 640, 960, 1280]}
       sizes="100vw"
       format="webp"
-      quality={78}
+      quality={62}
       loading="eager"
-      decoding="async"
+      decoding="sync"
       fetchpriority="high"
       class="hero-bg absolute inset-0 w-full h-full object-cover object-center"
     />
@@ -148,50 +149,20 @@ const capacities = [
 </section>
 
 <style>
-  :global(html.js-motion) .hero-bg {
-    transform: scale(1.06);
-  }
-
   :global(html.js-motion:not([data-splash='active'])) .hero-bg {
     animation: heroZoomOut var(--duration-hero-zoom) var(--ease-editorial) both;
-  }
-
-  :global(html.js-motion) .hero-rule {
-    transform: scaleX(0);
   }
 
   :global(html.js-motion:not([data-splash='active'])) .hero-rule {
     animation: heroRuleDraw 480ms var(--ease-editorial) 40ms both;
   }
 
-  :global(html.js-motion) .hero-stage,
-  :global(html.js-motion) .hero-tile {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
-  }
-
-  :global(html.js-motion:not([data-splash='active'])) .hero-stage-1 {
-    animation: heroStageUp 480ms var(--ease-editorial) 40ms both;
-  }
-
-  :global(html.js-motion:not([data-splash='active'])) .hero-stage-2 {
-    animation: heroStageUp 540ms var(--ease-editorial) 110ms both;
-  }
-
-  :global(html.js-motion:not([data-splash='active'])) .hero-stage-3 {
-    animation: heroStageUp 520ms var(--ease-editorial) 190ms both;
-  }
-
-  :global(html.js-motion:not([data-splash='active'])) .hero-stage-4 {
-    animation: heroStageUp 500ms var(--ease-editorial) 270ms both;
-  }
-
   :global(html.js-motion:not([data-splash='active'])) .hero-stage-aside {
-    animation: heroStageUp 540ms var(--ease-editorial) 210ms both;
+    animation: heroStageUp 480ms var(--ease-editorial) 60ms both;
   }
 
   :global(html.js-motion:not([data-splash='active'])) .hero-tile {
-    animation: heroStageUp 440ms var(--ease-editorial) var(--tile-delay, 260ms) both;
+    animation: heroStageUp 360ms var(--ease-editorial) var(--tile-delay, 120ms) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
