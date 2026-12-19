@@ -51,7 +51,7 @@ export const galleryItems: readonly GalleryItem[] = [
     category: 'group-van-coach',
     caption: 'Representative 17-seater Mahindra Tourister · AC ₹23/km · Non-AC ₹22/km · Driver Bata ₹700/day.',
     label: '17 PASSENGERS · MAHINDRA TOURISTER',
-    image: siteImages.mahindraTourister,
+    image: siteImages.mahindraTourister17,
   },
   {
     id: 'coach-vehicle',

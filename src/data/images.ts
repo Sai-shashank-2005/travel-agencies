@@ -4,6 +4,7 @@ import vehicle4Sedan from '../assets/images/vehicle-4-sedan.jpg';
 import vehicle9Tavera from '../assets/images/vehicle-9-tavera.jpg';
 import vehicle14Tempo from '../assets/images/vehicle-14-tempo.jpg';
 import vehicle14Tourister from '../assets/images/vehicle-14-tourister.jpg';
+import vehicle17Tourister from '../assets/images/vehicle-17-tourister.jpg';
 import vehicle21Coach from '../assets/images/vehicle-21-coach.jpg';
 import heroOutstationRoad from '../assets/images/hero-outstation-road.jpg';
 
@@ -50,10 +51,17 @@ export const siteImages = {
   },
   mahindraTourister: {
     src: vehicle14Tourister,
-    alt: 'Representative Mahindra Tourister passenger minibus',
+    alt: 'Representative 14-seater Mahindra Tourister passenger minibus',
     source: 'Wikimedia Commons — File:Mahindra_Tourister,_Pune.jpg',
     license: 'CC BY 2.0',
     author: 'shankar s.',
+  },
+  mahindraTourister17: {
+    src: vehicle17Tourister,
+    alt: 'Representative 17-seater Mahindra Tourister Excelo passenger minibus',
+    source: 'Owner-supplied Mahindra Tourister Excelo photograph (enhanced)',
+    license: 'Owner-supplied',
+    author: 'MD HOLIDAYS',
   },
   highTechCoach: {
     src: vehicle21Coach,
