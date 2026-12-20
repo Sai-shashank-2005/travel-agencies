@@ -4,11 +4,14 @@ import { X, ChevronLeft, ChevronRight, Maximize2 } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import { galleryFilters, galleryItems } from '../data/gallery';
+import { pageSeo } from '../data/seo';
 ---
 
 <BaseLayout
-  title="Gallery"
-  description="Photo gallery for MD HOLIDAYS — Tours and Travels showing representative vehicle categories across 4 to 21 passengers."
+  title={pageSeo.gallery.title}
+  description={pageSeo.gallery.description}
+  schemaType={pageSeo.gallery.schemaType}
+  breadcrumbLabel={pageSeo.gallery.breadcrumbLabel}
 >
   <section class="py-14 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">

@@ -6,11 +6,19 @@ import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import { travelServices } from '../data/services';
 import { vehicles, getVehicleTariff } from '../data/vehicles';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { pageSeo } from '../data/seo';
+import { buildServicesItemListSchema, normalizeOrigin } from '../utils/seo';
+
+const siteOrigin = normalizeOrigin(Astro.site);
+const servicesSchema = buildServicesItemListSchema(siteOrigin, travelServices);
 ---
 
 <BaseLayout
-  title="Services"
-  description="MD HOLIDAYS travel services: all devotional & pilgrimage trips, airport pickup & drop, package trips & custom tours, outstation travel, family events, and group tours."
+  title={pageSeo.services.title}
+  description={pageSeo.services.description}
+  schemaType={pageSeo.services.schemaType}
+  breadcrumbLabel={pageSeo.services.breadcrumbLabel}
+  extraSchemas={[servicesSchema]}
 >
   <section class="py-14 md:py-section bg-brand-deep text-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">

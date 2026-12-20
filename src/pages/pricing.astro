@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TariffTable from '../components/shared/TariffTable.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { pageSeo } from '../data/seo';
 ---
 
 <BaseLayout
-  title="Pricing"
-  description="MD HOLIDAYS per-kilometre AC and Non-AC pricing for 4-seater, 9-seater, 14-seater, 17-seater, and 21-seater vehicles, plus daily driver allowance and customer-paid toll and parking rules."
+  title={pageSeo.pricing.title}
+  description={pageSeo.pricing.description}
+  schemaType={pageSeo.pricing.schemaType}
+  breadcrumbLabel={pageSeo.pricing.breadcrumbLabel}
 >
   <section class="py-14 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">

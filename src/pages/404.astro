@@ -1,11 +1,12 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { pageSeo } from '../data/seo';
 ---
 
 <BaseLayout
-  title="Page Not Found"
-  description="The page you requested could not be found on MD HOLIDAYS — Tours and Travels."
+  title={pageSeo.notFound.title}
+  description={pageSeo.notFound.description}
   noindex={true}
 >
   <section class="py-20 md:py-28 bg-white">

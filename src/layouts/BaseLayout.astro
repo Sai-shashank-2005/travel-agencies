@@ -6,10 +6,21 @@ import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import LandingSplash from '../components/shared/LandingSplash.astro';
-import { seoDefaults, siteConfig } from '../data/site';
+import { seoDefaults } from '../data/site';
+import { seoConfig, type WebPageSchemaType } from '../data/seo';
 import { siteImages } from '../data/images';
-import { tariffData } from '../data/tariffs';
 import mdHolidaysLogo from '../assets/brand/md-holidays-logo.jpg';
+import {
+  buildBreadcrumbSchema,
+  buildCanonicalUrl,
+  buildOrganizationSchema,
+  buildPageGraph,
+  buildWebPageSchema,
+  buildWebSiteSchema,
+  normalizeOrigin,
+  type BreadcrumbItem,
+  type JsonLdNode,
+} from '../utils/seo';
 
 interface Props {
   title: string;
@@ -19,6 +30,10 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  schemaType?: WebPageSchemaType;
+  breadcrumbLabel?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+  extraSchemas?: readonly JsonLdNode[];
 }
 
 const {
@@ -27,13 +42,17 @@ const {
   canonicalPath = Astro.url.pathname,
   bodyClass = 'bg-light-surface text-light-on-surface',
   ogImage,
-  ogImageAlt = 'MD HOLIDAYS — Tours and Travels AC and Non-AC vehicle rentals',
+  ogImageAlt = seoConfig.defaultOgImageAlt,
   noindex = false,
+  schemaType = 'WebPage',
+  breadcrumbLabel = title,
+  breadcrumbs,
+  extraSchemas = [],
 } = Astro.props;
 
 const fullTitle = title.includes(seoDefaults.siteName) ? title : `${title}${seoDefaults.titleSuffix}`;
-const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://mdholidays.example';
-const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+const siteOrigin = normalizeOrigin(Astro.site);
+const canonicalUrl = buildCanonicalUrl(canonicalPath, siteOrigin);
 
 const [defaultOgAsset, appleIconAsset, schemaLogoAsset] = await Promise.all([
   ogImage
@@ -62,88 +81,46 @@ const [defaultOgAsset, appleIconAsset, schemaLogoAsset] = await Promise.all([
   }),
 ]);
 
-const resolvedOgImageUrl = new URL(ogImage ?? defaultOgAsset!.src, siteOrigin).toString();
-const resolvedLogoUrl = new URL(schemaLogoAsset.src, siteOrigin).toString();
+const resolvedOgImageUrl = new URL(ogImage ?? defaultOgAsset!.src, `${siteOrigin}/`).toString();
+const resolvedLogoUrl = new URL(schemaLogoAsset.src, `${siteOrigin}/`).toString();
 
 const normalizedPath = canonicalPath.replace(/\/+$/, '') || '/';
 const isHomePage = normalizedPath === '/';
 
-const structuredData: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'TravelAgency',
-  name: `${siteConfig.brandName} — ${siteConfig.brandDescription}`,
-  description: seoDefaults.defaultDescription,
-  url: siteOrigin,
-  image: resolvedOgImageUrl,
-  logo: resolvedLogoUrl,
-  serviceType: [
-    '4-seater Sedan rental',
-    '9-seater Tavera rental',
-    '14-seater Tempo Traveller rental',
-    '17-seater Mahindra Tourister rental',
-    '21-seater High-Tech Coach rental',
-  ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Vehicle Rental Rates',
-    itemListElement: tariffData.map((row) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: row.associatedVehicle,
-        description: `${row.seatCategoryLabel} · AC ₹${row.acRatePerKm}/km · Non-AC ₹${row.nonAcRatePerKm}/km · Driver Bata ₹${row.driverAllowancePerDay}/day`,
-      },
-      priceCurrency: 'INR',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: row.nonAcRatePerKm,
-        priceCurrency: 'INR',
-        unitText: 'per km',
-      },
-    })),
-  },
-  ...(siteConfig.phoneDisplay ? { telephone: siteConfig.phoneDisplay } : {}),
-  ...(siteConfig.email ? { email: siteConfig.email } : {}),
-  ...(siteConfig.phoneNumbers.length > 0
-    ? {
-        contactPoint: siteConfig.phoneNumbers.map((entry) => ({
-          '@type': 'ContactPoint',
-          telephone: entry.display,
-          contactType: 'reservations',
-        })),
-      }
-    : {}),
-  ...(siteConfig.location.address
-    ? {
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: siteConfig.location.address,
-        },
-      }
-    : {}),
-};
+const resolvedBreadcrumbs: readonly BreadcrumbItem[] =
+  breadcrumbs ??
+  (isHomePage || noindex
+    ? []
+    : [
+        { name: 'Home', path: '/' },
+        { name: breadcrumbLabel, path: canonicalPath },
+      ]);
 
-const breadcrumbData =
-  !isHomePage && !noindex
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${siteOrigin}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: title,
-            item: canonicalUrl,
-          },
-        ],
-      }
-    : null;
+const graphNodes: JsonLdNode[] = noindex
+  ? []
+  : [
+      buildOrganizationSchema({
+        origin: siteOrigin,
+        imageUrl: resolvedOgImageUrl,
+        logoUrl: resolvedLogoUrl,
+      }),
+      buildWebSiteSchema(siteOrigin),
+      buildWebPageSchema({
+        origin: siteOrigin,
+        canonicalUrl,
+        title: fullTitle,
+        description,
+        schemaType,
+        hasBreadcrumb: resolvedBreadcrumbs.length > 0,
+      }),
+      ...(resolvedBreadcrumbs.length > 0
+        ? [buildBreadcrumbSchema(siteOrigin, canonicalUrl, resolvedBreadcrumbs)]
+        : []),
+      ...extraSchemas,
+    ];
+
+const structuredData = graphNodes.length > 0 ? buildPageGraph(graphNodes) : null;
+const ga4Id = seoConfig.analytics.ga4Id;
 ---
 
 <!doctype html>
@@ -153,11 +130,19 @@ const breadcrumbData =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : seoConfig.robotsIndexDirective} />
+    {seoConfig.verification.google && (
+      <meta name="google-site-verification" content={seoConfig.verification.google} />
+    )}
+    {seoConfig.verification.bing && (
+      <meta name="msvalidate.01" content={seoConfig.verification.bing} />
+    )}
     <meta name="theme-color" content="#dc3e78" />
     <meta name="apple-mobile-web-app-title" content="MD HOLIDAYS" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href={appleIconAsset.src} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary" />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph / Social Sharing -->
@@ -199,8 +184,20 @@ const breadcrumbData =
       />
     </noscript>
 
-    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
-    {breadcrumbData && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    {ga4Id && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}></script>
+        <script is:inline define:vars={{ ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+        </script>
+      </>
+    )}
     <ClientRouter />
 
     <script is:inline>

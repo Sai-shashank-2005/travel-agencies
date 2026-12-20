@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import BrandLogo from '../components/shared/BrandLogo.astro';
 import { siteImages } from '../data/images';
+import { pageSeo } from '../data/seo';
 
 const fleetHighlights = [
   {
@@ -27,8 +28,10 @@ const fleetHighlights = [
 ---
 
 <BaseLayout
-  title="About Us"
-  description="About MD HOLIDAYS — Tours and Travels. Confirmed fleet of 4, 9, 14, 17, and 21-seater vehicles with AC and Non-AC per-kilometre rates and daily driver allowance."
+  title={pageSeo.about.title}
+  description={pageSeo.about.description}
+  schemaType={pageSeo.about.schemaType}
+  breadcrumbLabel={pageSeo.about.breadcrumbLabel}
 >
   <section class="py-14 md:py-section border-b border-light-outline-variant bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">

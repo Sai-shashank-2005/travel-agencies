@@ -3,6 +3,7 @@ import { Phone, Mail, MessageCircle, MapPin, CircleCheck, CircleAlert, Copy, Arr
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
 import { buildWhatsAppUrl, buildMailtoUrl } from '../utils/whatsapp';
+import { pageSeo } from '../data/seo';
 
 const defaultWhatsApp = buildWhatsAppUrl({
   subject: 'General Travel Enquiry via Contact Page',
@@ -22,8 +23,10 @@ const vehicleOptions = [
 ---
 
 <BaseLayout
-  title="Contact"
-  description="Contact MD HOLIDAYS — Tours and Travels for 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 17-seater Mahindra Tourister, and 21-seater High-Tech Coach rentals."
+  title={pageSeo.contact.title}
+  description={pageSeo.contact.description}
+  schemaType={pageSeo.contact.schemaType}
+  breadcrumbLabel={pageSeo.contact.breadcrumbLabel}
 >
   <section class="py-14 md:py-section bg-white">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
