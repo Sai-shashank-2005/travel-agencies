@@ -2,11 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FindUsSection from '../components/shared/FindUsSection.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { pageSeo } from '../data/seo';
 ---
 
 <BaseLayout
-  title="Location"
-  description="MD HOLIDAYS — Tours and Travels location details and direct vehicle enquiry options."
+  title={pageSeo.location.title}
+  description={pageSeo.location.description}
+  schemaType={pageSeo.location.schemaType}
+  breadcrumbLabel={pageSeo.location.breadcrumbLabel}
 >
   <FindUsSection isStandalonePage={true} />
 

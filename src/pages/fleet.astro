@@ -6,11 +6,19 @@ import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import VehicleSpecs from '../components/shared/VehicleSpecs.astro';
 import { fleetCategories, vehicles, getVehicleTariff } from '../data/vehicles';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { pageSeo } from '../data/seo';
+import { buildFleetItemListSchema, normalizeOrigin } from '../utils/seo';
+
+const siteOrigin = normalizeOrigin(Astro.site);
+const fleetSchema = buildFleetItemListSchema(siteOrigin, vehicles);
 ---
 
 <BaseLayout
-  title="Vehicles"
-  description="MD HOLIDAYS vehicles: 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 17-seater Mahindra Tourister, and 21-seater High-Tech Coach."
+  title={pageSeo.fleet.title}
+  description={pageSeo.fleet.description}
+  schemaType={pageSeo.fleet.schemaType}
+  breadcrumbLabel={pageSeo.fleet.breadcrumbLabel}
+  extraSchemas={[fleetSchema]}
   bodyClass="bg-charcoal text-on-charcoal"
 >
   <section class="py-14 md:py-section border-b border-white/15">

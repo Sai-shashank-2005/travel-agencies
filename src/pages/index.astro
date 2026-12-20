@@ -6,11 +6,13 @@ import TariffPreviewSection from '../components/home/TariffPreviewSection.astro'
 import ExperiencesSection from '../components/home/ExperiencesSection.astro';
 import JourneyDiscovery from '../components/home/JourneyDiscovery.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
+import { pageSeo } from '../data/seo';
 ---
 
 <BaseLayout
-  title="MD HOLIDAYS — Tours and Travels | AC & Non-AC Vehicle Rentals"
-  description="MD HOLIDAYS — Tours and Travels. Rent 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 17-seater Mahindra Tourister, and 21-seater High-Tech Coach with clear AC and Non-AC per-kilometre pricing."
+  title={pageSeo.home.title}
+  description={pageSeo.home.description}
+  schemaType={pageSeo.home.schemaType}
 >
   <HeroSection />
   <FleetShowcase />
