@@ -42,8 +42,8 @@ export const siteImages = {
   },
   tempoTraveller: {
     src: vehicle14Tempo,
-    alt: 'Representative 14-seater Force Traveller van',
-    source: 'Owner-supplied 14-seater Force Traveller photograph (enhanced)',
+    alt: 'Representative 14-seater Tempo Traveller van',
+    source: 'Owner-supplied 14-seater Tempo Traveller photograph (enhanced)',
     license: 'Owner-supplied',
     author: 'MD HOLIDAYS',
   },

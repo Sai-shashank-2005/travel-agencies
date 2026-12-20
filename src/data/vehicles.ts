@@ -77,11 +77,11 @@ export const vehicles: readonly VehicleClass[] = [
     image: siteImages.tavera,
   },
   {
-    id: '14-seater-force-traveller',
-    name: '14-seater Force Traveller',
-    vehicleClass: 'Force Traveller',
+    id: '14-seater-tempo-traveller',
+    name: '14-seater Tempo Traveller',
+    vehicleClass: 'Tempo Traveller',
     filterCategory: 'group-van-coach',
-    description: '14-passenger Force Traveller available in AC and Non-AC options for group travel.',
+    description: '14-passenger Tempo Traveller available in AC and Non-AC options for group travel.',
     passengers: {
       numeral: '14',
       label: 'PASSENGERS',
@@ -95,7 +95,7 @@ export const vehicles: readonly VehicleClass[] = [
       'Toll and parking charges paid by customer',
     ],
     tariffId: '14-seater',
-    enquiryLabel: 'Enquire Force Traveller',
+    enquiryLabel: 'Enquire Tempo Traveller',
     image: siteImages.tempoTraveller,
   },
   {

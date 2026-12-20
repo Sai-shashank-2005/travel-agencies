@@ -67,7 +67,7 @@ export const travelServices: readonly ServiceOffering[] = [
     ],
     enquirySubject: 'Package Trip & Custom Tour',
     ctaLabel: 'Enquire Package Trip',
-    vehiclePrefill: '14-seater Force Traveller',
+    vehiclePrefill: '14-seater Tempo Traveller',
     image: siteImages.heroRoad,
   },
   {
@@ -103,7 +103,7 @@ export const travelServices: readonly ServiceOffering[] = [
     ],
     enquirySubject: 'Family Holiday & Event Travel',
     ctaLabel: 'Plan Family Travel',
-    vehiclePrefill: '14-seater Force Traveller',
+    vehiclePrefill: '14-seater Tempo Traveller',
     image: siteImages.tempoTraveller,
   },
   {
@@ -115,7 +115,7 @@ export const travelServices: readonly ServiceOffering[] = [
     description:
       'Single-vehicle group transport for colleagues, college excursions, club outings, and large tour charters.',
     highlights: [
-      '14-seater Force Traveller, 17-seater Tourister, and 21-seater High-Tech Coach options',
+      '14-seater Tempo Traveller, 17-seater Tourister, and 21-seater High-Tech Coach options',
       'Coordinated group pickup and drop points for smooth departures',
       'Clear per-km rates with toll and parking billed transparently',
     ],
