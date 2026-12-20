@@ -33,10 +33,10 @@ export const galleryItems: readonly GalleryItem[] = [
     image: siteImages.tavera,
   },
   {
-    id: 'force-traveller-vehicle',
+    id: 'tempo-traveller-vehicle',
     category: 'group-van-coach',
-    caption: 'Representative 14-seater Force Traveller · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
-    label: '14 PASSENGERS · FORCE TRAVELLER',
+    caption: 'Representative 14-seater Tempo Traveller · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
+    label: '14 PASSENGERS · TEMPO TRAVELLER',
     image: siteImages.tempoTraveller,
   },
   {

@@ -90,19 +90,19 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
   }
 
   .splash-emblem {
-    animation: splashEmblemIn 380ms var(--ease-editorial) both;
+    animation: splashEmblemIn 650ms var(--ease-editorial) 80ms both;
   }
 
   .splash-wordmark {
-    animation: splashTextUp 400ms var(--ease-editorial) 90ms both;
+    animation: splashTextUp 650ms var(--ease-editorial) 280ms both;
   }
 
   .splash-route-bar {
-    animation: heroRuleDraw 620ms var(--ease-editorial) 160ms both;
+    animation: heroRuleDraw 1850ms var(--ease-editorial) 480ms both;
   }
 
   .splash-meta {
-    animation: splashTextUp 360ms var(--ease-editorial) 240ms both;
+    animation: splashTextUp 550ms var(--ease-editorial) 700ms both;
   }
 
   @keyframes splashEmblemIn {
@@ -163,7 +163,7 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
       }, 420);
     }
 
-    const autoTimer = window.setTimeout(dismissSplash, 260);
+    const autoTimer = window.setTimeout(dismissSplash, 2600);
 
     skipBtn?.addEventListener('click', (e) => {
       e.stopPropagation();

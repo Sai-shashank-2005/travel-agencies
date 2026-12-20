@@ -84,6 +84,6 @@ export const seoDefaults = {
   siteName: 'MD HOLIDAYS',
   titleSuffix: ' — MD HOLIDAYS | Tours and Travels',
   defaultDescription:
-    'MD HOLIDAYS — Tours and Travels. Rent 4-seater Sedan, 9-seater Tavera, 14-seater Force Traveller, 17-seater Mahindra Tourister, and 21-seater High-Tech Coach with clear AC and Non-AC per-kilometre pricing.',
+    'MD HOLIDAYS — Tours and Travels. Rent 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 17-seater Mahindra Tourister, and 21-seater High-Tech Coach with clear AC and Non-AC per-kilometre pricing.',
   locale: 'en_IN',
 };
