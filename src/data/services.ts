@@ -67,7 +67,7 @@ export const travelServices: readonly ServiceOffering[] = [
     ],
     enquirySubject: 'Package Trip & Custom Tour',
     ctaLabel: 'Enquire Package Trip',
-    vehiclePrefill: '14-seater Tempo Traveller',
+    vehiclePrefill: '14-seater Force Traveller',
     image: siteImages.heroRoad,
   },
   {
@@ -86,7 +86,7 @@ export const travelServices: readonly ServiceOffering[] = [
     enquirySubject: 'Outstation Trip',
     ctaLabel: 'Book Outstation Trip',
     vehiclePrefill: '9-seater Tavera',
-    image: siteImages.mahindraTourister,
+    image: siteImages.tavera,
   },
   {
     id: 'family-event-travel',
@@ -103,7 +103,7 @@ export const travelServices: readonly ServiceOffering[] = [
     ],
     enquirySubject: 'Family Holiday & Event Travel',
     ctaLabel: 'Plan Family Travel',
-    vehiclePrefill: '14-seater Mahindra Tourister',
+    vehiclePrefill: '14-seater Force Traveller',
     image: siteImages.tempoTraveller,
   },
   {
@@ -115,7 +115,7 @@ export const travelServices: readonly ServiceOffering[] = [
     description:
       'Single-vehicle group transport for colleagues, college excursions, club outings, and large tour charters.',
     highlights: [
-      '14 & 17-seater Tourister vans and 21-seater High-Tech Coach options',
+      '14-seater Force Traveller, 17-seater Tourister, and 21-seater High-Tech Coach options',
       'Coordinated group pickup and drop points for smooth departures',
       'Clear per-km rates with toll and parking billed transparently',
     ],

@@ -26,9 +26,9 @@ export interface VehicleClass {
 }
 
 export const fleetCategories: readonly { id: FleetFilterCategory; label: string }[] = [
-  { id: 'all', label: 'All Vehicles (6)' },
+  { id: 'all', label: 'All Vehicles (5)' },
   { id: 'compact-family', label: '04–09 Passengers (2)' },
-  { id: 'group-van-coach', label: '14–21 Passengers (4)' },
+  { id: 'group-van-coach', label: '14–21 Passengers (3)' },
 ];
 
 export const vehicles: readonly VehicleClass[] = [
@@ -77,11 +77,11 @@ export const vehicles: readonly VehicleClass[] = [
     image: siteImages.tavera,
   },
   {
-    id: '14-seater-tempo-traveller',
-    name: '14-seater Tempo Traveller',
-    vehicleClass: 'Tempo Traveller',
+    id: '14-seater-force-traveller',
+    name: '14-seater Force Traveller',
+    vehicleClass: 'Force Traveller',
     filterCategory: 'group-van-coach',
-    description: '14-passenger Tempo Traveller available in AC and Non-AC options for group travel.',
+    description: '14-passenger Force Traveller available in AC and Non-AC options for group travel.',
     passengers: {
       numeral: '14',
       label: 'PASSENGERS',
@@ -95,30 +95,8 @@ export const vehicles: readonly VehicleClass[] = [
       'Toll and parking charges paid by customer',
     ],
     tariffId: '14-seater',
-    enquiryLabel: 'Enquire Tempo Traveller',
+    enquiryLabel: 'Enquire Force Traveller',
     image: siteImages.tempoTraveller,
-  },
-  {
-    id: '14-seater-mahindra-tourister',
-    name: '14-seater Mahindra Tourister',
-    vehicleClass: 'Minibus',
-    filterCategory: 'group-van-coach',
-    description: '14-passenger Mahindra Tourister minibus available in AC and Non-AC options.',
-    passengers: {
-      numeral: '14',
-      label: 'PASSENGERS',
-      seatingSummary: '14 Passengers',
-    },
-    acAvailable: true,
-    nonAcAvailable: true,
-    rentalTerms: [
-      'AC ₹24/km · Non-AC ₹23/km',
-      'Daily driver allowance (Driver Bata): ₹600/day',
-      'Toll and parking charges paid by customer',
-    ],
-    tariffId: '14-seater',
-    enquiryLabel: 'Enquire 14-seater Tourister',
-    image: siteImages.mahindraTourister,
   },
   {
     id: '17-seater-mahindra-tourister',
