@@ -3,7 +3,6 @@ import type { ImageMetadata } from 'astro';
 import vehicle4Sedan from '../assets/images/vehicle-4-sedan.jpg';
 import vehicle9Tavera from '../assets/images/vehicle-9-tavera.jpg';
 import vehicle14Tempo from '../assets/images/vehicle-14-tempo.jpg';
-import vehicle14Tourister from '../assets/images/vehicle-14-tourister.jpg';
 import vehicle17Tourister from '../assets/images/vehicle-17-tourister.jpg';
 import vehicle21Coach from '../assets/images/vehicle-21-coach.jpg';
 import heroOutstationRoad from '../assets/images/hero-outstation-road.jpg';
@@ -17,7 +16,6 @@ export interface ImageAsset {
 }
 
 /**
- * Verified, genuine photographs sourced from Wikimedia Commons.
  * Vehicle images are representative category photographs for each vehicle type.
  */
 export const siteImages = {
@@ -38,23 +36,16 @@ export const siteImages = {
   tavera: {
     src: vehicle9Tavera,
     alt: 'Representative 9-seater Chevrolet Tavera multi-utility vehicle',
-    source: 'Wikimedia Commons — File:Chevrolet_Tavera_(depan),_Denpasar.jpg',
-    license: 'CC BY-SA 4.0',
-    author: 'Sabung.hamster',
+    source: 'Owner-supplied Chevrolet Tavera photograph (enhanced)',
+    license: 'Owner-supplied',
+    author: 'MD HOLIDAYS',
   },
   tempoTraveller: {
     src: vehicle14Tempo,
-    alt: 'Representative 14-seater Force Tempo Traveller van',
-    source: 'Wikimedia Commons — File:Force_Traveller,_Leh-Manali_Highway.jpg',
-    license: 'CC BY-SA 3.0',
-    author: 'Yann Forget',
-  },
-  mahindraTourister: {
-    src: vehicle14Tourister,
-    alt: 'Representative 14-seater Mahindra Tourister passenger minibus',
-    source: 'Wikimedia Commons — File:Mahindra_Tourister,_Pune.jpg',
-    license: 'CC BY 2.0',
-    author: 'shankar s.',
+    alt: 'Representative 14-seater Force Traveller van',
+    source: 'Owner-supplied 14-seater Force Traveller photograph (enhanced)',
+    license: 'Owner-supplied',
+    author: 'MD HOLIDAYS',
   },
   mahindraTourister17: {
     src: vehicle17Tourister,
@@ -65,9 +56,9 @@ export const siteImages = {
   },
   highTechCoach: {
     src: vehicle21Coach,
-    alt: 'Representative 21-seater High-Tech Coach for group travel',
-    source: 'Wikimedia Commons — File:20230606_Tashkent153.jpg',
-    license: 'CC BY-SA 4.0',
-    author: 'Jean Housen',
+    alt: 'MD Travels 21-seater High-Tech Coach for group travel',
+    source: 'Owner-supplied MD Travels 21-seater coach photograph (enhanced)',
+    license: 'Owner-supplied',
+    author: 'MD HOLIDAYS',
   },
 } satisfies Record<string, ImageAsset>;

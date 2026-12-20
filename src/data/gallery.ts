@@ -12,9 +12,9 @@ export interface GalleryItem {
 }
 
 export const galleryFilters: readonly { id: GalleryCategory; label: string }[] = [
-  { id: 'all', label: 'All Vehicles (6)' },
+  { id: 'all', label: 'All Vehicles (5)' },
   { id: 'compact-family', label: '04–09 Seaters (2)' },
-  { id: 'group-van-coach', label: '14–21 Seaters (4)' },
+  { id: 'group-van-coach', label: '14–21 Seaters (3)' },
 ];
 
 export const galleryItems: readonly GalleryItem[] = [
@@ -33,18 +33,11 @@ export const galleryItems: readonly GalleryItem[] = [
     image: siteImages.tavera,
   },
   {
-    id: 'tempo-vehicle',
+    id: 'force-traveller-vehicle',
     category: 'group-van-coach',
-    caption: 'Representative 14-seater Tempo Traveller · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
-    label: '14 PASSENGERS · TEMPO TRAVELLER',
+    caption: 'Representative 14-seater Force Traveller · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
+    label: '14 PASSENGERS · FORCE TRAVELLER',
     image: siteImages.tempoTraveller,
-  },
-  {
-    id: 'tourister-14-vehicle',
-    category: 'group-van-coach',
-    caption: 'Representative 14-seater Mahindra Tourister · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
-    label: '14 PASSENGERS · MAHINDRA TOURISTER',
-    image: siteImages.mahindraTourister,
   },
   {
     id: 'tourister-17-vehicle',
