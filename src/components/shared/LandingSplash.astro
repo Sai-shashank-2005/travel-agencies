@@ -141,10 +141,14 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
     splash.setAttribute('aria-hidden', 'false');
 
     let dismissed = false;
+    const controller = new AbortController();
+    let autoTimer = 0;
 
     function dismissSplash() {
       if (dismissed) return;
       dismissed = true;
+      window.clearTimeout(autoTimer);
+      controller.abort();
 
       try {
         sessionStorage.setItem('mdh_splash_seen', '1');
@@ -163,28 +167,27 @@ import mdHolidaysLogo from '../../assets/brand/md-holidays-logo.jpg';
       }, 420);
     }
 
-    const autoTimer = window.setTimeout(dismissSplash, 2600);
+    autoTimer = window.setTimeout(dismissSplash, 2600);
 
-    skipBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      window.clearTimeout(autoTimer);
-      dismissSplash();
-    });
+    skipBtn?.addEventListener(
+      'click',
+      (e) => {
+        e.stopPropagation();
+        dismissSplash();
+      },
+      { signal: controller.signal }
+    );
 
-    splash.addEventListener('click', () => {
-      window.clearTimeout(autoTimer);
-      dismissSplash();
-    });
+    splash.addEventListener('click', dismissSplash, { signal: controller.signal });
 
     document.addEventListener(
       'keydown',
       (e) => {
-        if (e.key === 'Escape' && !dismissed) {
-          window.clearTimeout(autoTimer);
+        if (e.key === 'Escape') {
           dismissSplash();
         }
       },
-      { once: true }
+      { signal: controller.signal }
     );
   })();
 </script>

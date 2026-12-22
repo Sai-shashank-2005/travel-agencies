@@ -1,15 +1,11 @@
 ---
 import { Menu, X } from '@lucide/astro';
-import { primaryNavLinks } from '../../data/navigation';
+import { primaryNavLinks, isCurrentPath, normalizePath } from '../../data/navigation';
 import BrandLogo from '../shared/BrandLogo.astro';
 import MobileMenu from './MobileMenu.astro';
 
-const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-
-function isCurrent(href: string): boolean {
-  const normalized = href.replace(/\/+$/, '') || '/';
-  return currentPath === normalized;
-}
+const currentPath = normalizePath(Astro.url.pathname);
+const isCurrent = (href: string) => isCurrentPath(currentPath, href);
 ---
 
 <header

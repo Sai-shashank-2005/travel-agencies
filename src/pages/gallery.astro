@@ -194,6 +194,7 @@ import { pageSeo } from '../data/seo';
     let currentVisibleIndexes: number[] = triggers.map((_, idx) => idx);
     let currentPos = 0;
     let lastFocused: HTMLElement | null = null;
+    let fadeTimer = 0;
 
     function isLightboxOpen(): boolean {
       return lightbox?.getAttribute('aria-hidden') === 'false';
@@ -256,6 +257,7 @@ import { pageSeo } from '../data/seo';
 
     function showSlide(pos: number, fade = false) {
       if (!currentVisibleIndexes.length) return;
+      window.clearTimeout(fadeTimer);
       currentPos = (pos + currentVisibleIndexes.length) % currentVisibleIndexes.length;
       const triggerIdx = currentVisibleIndexes[currentPos];
       const trigger = triggers[triggerIdx];
@@ -263,7 +265,7 @@ import { pageSeo } from '../data/seo';
       if (!trigger || !img || !lbImg) return;
 
       const swapContent = () => {
-        lbImg.src = img.currentSrc || img.src;
+        lbImg.src = img.src || img.currentSrc;
         lbImg.alt = img.alt;
         if (img.naturalWidth && img.naturalHeight) {
           lbImg.width = img.naturalWidth;
@@ -281,7 +283,7 @@ import { pageSeo } from '../data/seo';
 
       if (fade) {
         lbImg.classList.add('opacity-30');
-        window.setTimeout(swapContent, 90);
+        fadeTimer = window.setTimeout(swapContent, 90);
       } else {
         swapContent();
       }
@@ -301,10 +303,12 @@ import { pageSeo } from '../data/seo';
     }
 
     function closeLightbox() {
+      window.clearTimeout(fadeTimer);
       lightbox?.setAttribute('inert', '');
       lightbox?.setAttribute('aria-hidden', 'true');
       lightbox?.classList.add('opacity-0', 'pointer-events-none');
       lightbox?.classList.remove('opacity-100');
+      lbImg?.classList.remove('opacity-30');
       lbImg?.setAttribute('hidden', '');
       document.body.style.overflow = '';
       lastFocused?.focus();
@@ -355,6 +359,8 @@ import { pageSeo } from '../data/seo';
       },
       { signal }
     );
+
+    signal.addEventListener('abort', () => window.clearTimeout(fadeTimer), { once: true });
   }
 
   document.addEventListener('astro:page-load', initGallery);

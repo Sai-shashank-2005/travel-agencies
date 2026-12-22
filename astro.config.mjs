@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 const rawSiteUrl = process.env.SITE_URL?.trim();
 
 export default defineConfig({
-  site: rawSiteUrl || 'https://mdholidays.example',
+  site: rawSiteUrl || 'https://mdholidays.net',
   output: 'static',
   build: {
     inlineStylesheets: 'always',

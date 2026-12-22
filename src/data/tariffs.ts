@@ -80,3 +80,16 @@ export const tariffConditions = {
 export function getTariffById(id: string): TariffRow | undefined {
   return tariffData.find((row) => row.id === id);
 }
+
+export function getTariffByVehicleName(name: string): TariffRow | undefined {
+  const normalized = name.trim().toLowerCase();
+  return tariffData.find(
+    (row) =>
+      row.associatedVehicle.toLowerCase() === normalized ||
+      row.enquiryVehicle.toLowerCase() === normalized
+  );
+}
+
+export function formatTariffNote(row: TariffRow): string {
+  return `AC ₹${row.acRatePerKm}/km · Non-AC ₹${row.nonAcRatePerKm}/km · Driver Bata ₹${row.driverAllowancePerDay}/day`;
+}

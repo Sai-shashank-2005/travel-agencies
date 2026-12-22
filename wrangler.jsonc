@@ -1,9 +1,16 @@
 {
   "name": "travel-agencies",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-12-15",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
+  },
+  "vars": {
+    "CONTACT_TO_EMAIL": "travelsmdholidays@gmail.com",
+    "ALLOWED_ORIGINS": "https://mdholidays.net,https://www.mdholidays.net"
   }
 }

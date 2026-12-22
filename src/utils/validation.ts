@@ -12,6 +12,13 @@ export interface ContactFormData {
 
 export type ContactFieldErrors = Partial<Record<keyof ContactFormData, string>>;
 
+export function toLocalYmd(d: Date = new Date()): string {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 export function validateContactForm(data: ContactFormData): ContactFieldErrors {
   const errors: ContactFieldErrors = {};
 
@@ -40,18 +47,16 @@ export function validateContactForm(data: ContactFormData): ContactFieldErrors {
     errors.destination = 'Please enter your destination.';
   }
 
-  if (!data.travelDate.trim()) {
-    errors.travelDate = 'Please select your journey date.';
+  const travelDate = data.travelDate.trim();
+  if (!travelDate || !/^\d{4}-\d{2}-\d{2}$/.test(travelDate)) {
+    errors.travelDate = 'Please select a valid journey date.';
+  } else if (travelDate < toLocalYmd()) {
+    errors.travelDate = 'Please choose today or a future journey date.';
   }
 
-  const passengerCount = Number(data.passengers);
-  if (
-    !data.passengers.trim() ||
-    Number.isNaN(passengerCount) ||
-    !Number.isInteger(passengerCount) ||
-    passengerCount < 1 ||
-    passengerCount > 100
-  ) {
+  const passengersTrimmed = data.passengers.trim();
+  const passengerCount = /^\d+$/.test(passengersTrimmed) ? Number(passengersTrimmed) : NaN;
+  if (Number.isNaN(passengerCount) || passengerCount < 1 || passengerCount > 100) {
     errors.passengers = 'Please enter a valid passenger count between 1 and 100.';
   }
 

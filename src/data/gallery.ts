@@ -1,5 +1,6 @@
 import type { ImageAsset } from './images';
 import { siteImages } from './images';
+import { formatTariffNote, getTariffById } from './tariffs';
 
 export type GalleryCategory = 'all' | 'compact-family' | 'group-van-coach';
 
@@ -11,46 +12,56 @@ export interface GalleryItem {
   readonly image: ImageAsset;
 }
 
-export const galleryFilters: readonly { id: GalleryCategory; label: string }[] = [
-  { id: 'all', label: 'All Vehicles (5)' },
-  { id: 'compact-family', label: '04–09 Seaters (2)' },
-  { id: 'group-van-coach', label: '14–21 Seaters (3)' },
-];
+function buildGalleryCaption(vehicleLabel: string, tariffId: string): string {
+  const tariff = getTariffById(tariffId);
+  return tariff
+    ? `Representative ${vehicleLabel} · ${formatTariffNote(tariff)}.`
+    : `Representative ${vehicleLabel}.`;
+}
 
 export const galleryItems: readonly GalleryItem[] = [
   {
     id: 'sedan-vehicle',
     category: 'compact-family',
-    caption: 'Representative 4-seater Sedan · AC ₹14/km · Non-AC ₹13/km · Driver Bata ₹500/day.',
+    caption: buildGalleryCaption('4-seater Sedan', '4-seater'),
     label: '04 PASSENGERS · 4-SEATER SEDAN',
     image: siteImages.sedan,
   },
   {
     id: 'tavera-vehicle',
     category: 'compact-family',
-    caption: 'Representative 9-seater Tavera · AC ₹17/km · Non-AC ₹16/km · Driver Bata ₹500/day.',
+    caption: buildGalleryCaption('9-seater Tavera', '9-seater'),
     label: '09 PASSENGERS · 9-SEATER TAVERA',
     image: siteImages.tavera,
   },
   {
     id: 'tempo-traveller-vehicle',
     category: 'group-van-coach',
-    caption: 'Representative 14-seater Tempo Traveller · AC ₹24/km · Non-AC ₹23/km · Driver Bata ₹600/day.',
+    caption: buildGalleryCaption('14-seater Tempo Traveller', '14-seater'),
     label: '14 PASSENGERS · TEMPO TRAVELLER',
     image: siteImages.tempoTraveller,
   },
   {
     id: 'tourister-17-vehicle',
     category: 'group-van-coach',
-    caption: 'Representative 17-seater Mahindra Tourister · AC ₹23/km · Non-AC ₹22/km · Driver Bata ₹700/day.',
+    caption: buildGalleryCaption('17-seater Mahindra Tourister', '17-seater'),
     label: '17 PASSENGERS · MAHINDRA TOURISTER',
     image: siteImages.mahindraTourister17,
   },
   {
     id: 'coach-vehicle',
     category: 'group-van-coach',
-    caption: 'Representative 21-seater High-Tech Coach · AC ₹30/km · Non-AC ₹26/km · Driver Bata ₹700/day.',
+    caption: buildGalleryCaption('21-seater High-Tech Coach', '21-seater'),
     label: '21 PASSENGERS · HIGH-TECH COACH',
     image: siteImages.highTechCoach,
   },
+];
+
+const compactCount = galleryItems.filter((item) => item.category === 'compact-family').length;
+const groupCount = galleryItems.filter((item) => item.category === 'group-van-coach').length;
+
+export const galleryFilters: readonly { id: GalleryCategory; label: string }[] = [
+  { id: 'all', label: `All Vehicles (${galleryItems.length})` },
+  { id: 'compact-family', label: `04–09 Seaters (${compactCount})` },
+  { id: 'group-van-coach', label: `14–21 Seaters (${groupCount})` },
 ];

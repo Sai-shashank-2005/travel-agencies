@@ -1,6 +1,6 @@
 import type { ImageAsset } from './images';
 import { siteImages } from './images';
-import { getTariffById, type TariffRow } from './tariffs';
+import { getTariffById, tariffConditions, type TariffRow } from './tariffs';
 
 export type FleetFilterCategory = 'all' | 'compact-family' | 'group-van-coach';
 
@@ -25,11 +25,15 @@ export interface VehicleClass {
   readonly image: ImageAsset;
 }
 
-export const fleetCategories: readonly { id: FleetFilterCategory; label: string }[] = [
-  { id: 'all', label: 'All Vehicles (5)' },
-  { id: 'compact-family', label: '04–09 Passengers (2)' },
-  { id: 'group-van-coach', label: '14–21 Passengers (3)' },
-];
+function buildRentalTerms(tariffId: string): readonly string[] {
+  const tariff = getTariffById(tariffId);
+  if (!tariff) return [tariffConditions.tollAndParkingNotice];
+  return [
+    `AC ₹${tariff.acRatePerKm}/km · Non-AC ₹${tariff.nonAcRatePerKm}/km`,
+    `Daily driver allowance (Driver Bata): ₹${tariff.driverAllowancePerDay}/day`,
+    'Toll and parking charges paid by customer',
+  ];
+}
 
 export const vehicles: readonly VehicleClass[] = [
   {
@@ -45,11 +49,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    rentalTerms: [
-      'AC ₹14/km · Non-AC ₹13/km',
-      'Daily driver allowance (Driver Bata): ₹500/day',
-      'Toll and parking charges paid by customer',
-    ],
+    rentalTerms: buildRentalTerms('4-seater'),
     tariffId: '4-seater',
     enquiryLabel: 'Enquire 4-seater Sedan',
     image: siteImages.sedan,
@@ -67,11 +67,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    rentalTerms: [
-      'AC ₹17/km · Non-AC ₹16/km',
-      'Daily driver allowance (Driver Bata): ₹500/day',
-      'Toll and parking charges paid by customer',
-    ],
+    rentalTerms: buildRentalTerms('9-seater'),
     tariffId: '9-seater',
     enquiryLabel: 'Enquire 9-seater Tavera',
     image: siteImages.tavera,
@@ -89,11 +85,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    rentalTerms: [
-      'AC ₹24/km · Non-AC ₹23/km',
-      'Daily driver allowance (Driver Bata): ₹600/day',
-      'Toll and parking charges paid by customer',
-    ],
+    rentalTerms: buildRentalTerms('14-seater'),
     tariffId: '14-seater',
     enquiryLabel: 'Enquire Tempo Traveller',
     image: siteImages.tempoTraveller,
@@ -111,11 +103,7 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    rentalTerms: [
-      'AC ₹23/km · Non-AC ₹22/km',
-      'Daily driver allowance (Driver Bata): ₹700/day',
-      'Toll and parking charges paid by customer',
-    ],
+    rentalTerms: buildRentalTerms('17-seater'),
     tariffId: '17-seater',
     enquiryLabel: 'Enquire 17-seater Tourister',
     image: siteImages.mahindraTourister17,
@@ -133,15 +121,20 @@ export const vehicles: readonly VehicleClass[] = [
     },
     acAvailable: true,
     nonAcAvailable: true,
-    rentalTerms: [
-      'AC ₹30/km · Non-AC ₹26/km',
-      'Daily driver allowance (Driver Bata): ₹700/day',
-      'Toll and parking charges paid by customer',
-    ],
+    rentalTerms: buildRentalTerms('21-seater'),
     tariffId: '21-seater',
     enquiryLabel: 'Enquire 21-seater Coach',
     image: siteImages.highTechCoach,
   },
+];
+
+const compactCount = vehicles.filter((v) => v.filterCategory === 'compact-family').length;
+const groupCount = vehicles.filter((v) => v.filterCategory === 'group-van-coach').length;
+
+export const fleetCategories: readonly { id: FleetFilterCategory; label: string }[] = [
+  { id: 'all', label: `All Vehicles (${vehicles.length})` },
+  { id: 'compact-family', label: `04–09 Passengers (${compactCount})` },
+  { id: 'group-van-coach', label: `14–21 Passengers (${groupCount})` },
 ];
 
 export function getVehicleTariff(vehicle: VehicleClass): TariffRow | undefined {

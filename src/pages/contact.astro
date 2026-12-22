@@ -2,6 +2,7 @@
 import { Phone, Mail, MessageCircle, MapPin, CircleCheck, CircleAlert, Copy, ArrowUpRight } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../data/site';
+import { tariffData } from '../data/tariffs';
 import { buildWhatsAppUrl, buildMailtoUrl } from '../utils/whatsapp';
 import { pageSeo } from '../data/seo';
 
@@ -13,11 +14,10 @@ const defaultMailto = buildMailtoUrl({
 });
 
 const vehicleOptions = [
-  { value: '4-seater Sedan', label: '4-seater Sedan (AC ₹14/km · Non-AC ₹13/km)' },
-  { value: '9-seater Tavera', label: '9-seater Tavera (AC ₹17/km · Non-AC ₹16/km)' },
-  { value: '14-seater Tempo Traveller', label: '14-seater Tempo Traveller (AC ₹24/km · Non-AC ₹23/km)' },
-  { value: '17-seater Mahindra Tourister', label: '17-seater Mahindra Tourister (AC ₹23/km · Non-AC ₹22/km)' },
-  { value: '21-seater High-Tech Coach', label: '21-seater High-Tech Coach (AC ₹30/km · Non-AC ₹26/km)' },
+  ...tariffData.map((row) => ({
+    value: row.associatedVehicle,
+    label: `${row.associatedVehicle} (AC ₹${row.acRatePerKm}/km · Non-AC ₹${row.nonAcRatePerKm}/km)`,
+  })),
   { value: 'Need Vehicle Recommendation', label: 'Need Help Choosing a Vehicle' },
 ];
 ---
@@ -38,7 +38,7 @@ const vehicleOptions = [
             Contact &amp; Trip Enquiry
           </h1>
           <p class="text-body-md text-light-on-surface-variant text-pretty">
-            Enter your vehicle choice, AC or Non-AC preference, pickup point, destination, date, and passenger count to prepare your enquiry message.
+            Enter your vehicle choice, AC or Non-AC preference, pickup point, destination, date, and passenger count to send your enquiry directly by email.
           </p>
         </div>
 
@@ -311,6 +311,17 @@ const vehicleOptions = [
             ></textarea>
           </div>
 
+          <div class="hidden" aria-hidden="true">
+            <label for="field-website">Website</label>
+            <input
+              id="field-website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
           <div id="form-error-summary" hidden role="alert" class="p-gutter-md bg-light-error-container text-light-on-error-container rounded-sm flex items-center gap-gutter-sm text-body-sm">
             <CircleAlert class="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Please check the highlighted fields above.</span>
@@ -318,13 +329,14 @@ const vehicleOptions = [
 
           <div class="flex flex-wrap items-center gap-gutter-md">
             <button
+              id="submit-enquiry-btn"
               type="submit"
-              class="px-gutter-xl py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-wider hover:bg-brand-dark transition-colors duration-150 cursor-pointer"
+              class="px-gutter-xl py-gutter-md bg-brand-deep text-white rounded-sm text-label-lg uppercase tracking-wider hover:bg-brand-dark disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
             >
-              Prepare Trip Enquiry
+              Send Trip Enquiry
             </button>
             <span class="text-body-sm text-light-on-surface-variant">
-              Prepares your trip enquiry message ready to send or copy.
+              Emails your enquiry to MD HOLIDAYS with WhatsApp and copy options ready.
             </span>
           </div>
 
@@ -336,9 +348,10 @@ const vehicleOptions = [
             class="p-gutter-lg bg-charcoal text-on-charcoal rounded-sm flex flex-col gap-gutter-md"
           >
             <div class="flex items-start gap-gutter-sm">
-              <CircleCheck class="w-5 h-5 text-brand-tint shrink-0 mt-0.5" aria-hidden="true" />
+              <CircleCheck id="enquiry-status-icon-ok" class="w-5 h-5 text-brand-tint shrink-0 mt-0.5" aria-hidden="true" />
+              <CircleAlert id="enquiry-status-icon-warn" class="w-5 h-5 text-brand-tint shrink-0 mt-0.5 hidden" aria-hidden="true" />
               <div class="flex flex-col gap-1">
-                <strong class="text-title-md text-white">
+                <strong id="enquiry-status-title" class="text-title-md text-white">
                   Enquiry Message Ready
                 </strong>
                 <p id="enquiry-handoff-note" class="text-body-sm text-white/80">
@@ -393,8 +406,9 @@ const vehicleOptions = [
 </BaseLayout>
 
 <script>
-  import { validateContactForm, type ContactFormData } from '../utils/validation';
+  import { toLocalYmd, validateContactForm, type ContactFormData } from '../utils/validation';
   import { buildMailtoUrl, buildWhatsAppUrl, formatEnquiryMessage } from '../utils/whatsapp';
+  import { formatTariffNote, getTariffByVehicleName } from '../data/tariffs';
 
   function initContactForm() {
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
@@ -410,22 +424,20 @@ const vehicleOptions = [
     const travelDateEl = document.getElementById('field-travelDate') as HTMLInputElement;
     const passengersEl = document.getElementById('field-passengers') as HTMLInputElement;
     const messageEl = document.getElementById('field-message') as HTMLTextAreaElement;
+    const websiteEl = document.getElementById('field-website') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('submit-enquiry-btn') as HTMLButtonElement | null;
 
     const errorSummary = document.getElementById('form-error-summary');
     const successBox = document.getElementById('contact-success');
+    const statusTitle = document.getElementById('enquiry-status-title');
+    const statusIconOk = document.getElementById('enquiry-status-icon-ok');
+    const statusIconWarn = document.getElementById('enquiry-status-icon-warn');
     const handoffNote = document.getElementById('enquiry-handoff-note');
     const previewBox = document.getElementById('enquiry-preview');
     const waBtn = document.getElementById('send-whatsapp-btn') as HTMLAnchorElement | null;
     const copyBtn = document.getElementById('copy-enquiry-btn') as HTMLButtonElement | null;
     const copyStatus = document.getElementById('copy-status');
     const emailBtn = document.getElementById('send-email-btn') as HTMLAnchorElement | null;
-
-    function toLocalYmd(d: Date): string {
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
-    }
 
     const today = new Date();
     travelDateEl.min = toLocalYmd(today);
@@ -495,42 +507,83 @@ const vehicleOptions = [
       });
     }
 
+    function clearFieldError(key: keyof ContactFormData) {
+      fieldMap[key].removeAttribute('aria-invalid');
+      fieldMap[key].classList.remove('border-light-error');
+      const errSpan = document.getElementById(`error-${key}`);
+      if (errSpan) {
+        errSpan.textContent = '';
+        errSpan.setAttribute('hidden', '');
+      }
+    }
+
     function clearErrors() {
-      (Object.keys(fieldMap) as (keyof ContactFormData)[]).forEach((key) => {
-        fieldMap[key].removeAttribute('aria-invalid');
-        fieldMap[key].classList.remove('border-light-error');
-        const errSpan = document.getElementById(`error-${key}`);
-        if (errSpan) {
-          errSpan.textContent = '';
-          errSpan.setAttribute('hidden', '');
-        }
-      });
+      (Object.keys(fieldMap) as (keyof ContactFormData)[]).forEach(clearFieldError);
       errorSummary?.setAttribute('hidden', '');
     }
 
-    copyBtn?.addEventListener('click', async () => {
-      if (!latestFormatted) return;
-      try {
-        await navigator.clipboard.writeText(latestFormatted);
-        const span = copyBtn.querySelector('span');
-        copyBtn.classList.remove('bg-white', 'text-charcoal');
-        copyBtn.classList.add('bg-brand-tint', 'text-brand-deep');
-        if (span) {
-          span.textContent = 'Copied!';
-          if (copyStatus) copyStatus.textContent = 'Enquiry message copied to clipboard.';
-          window.setTimeout(() => {
-            span.textContent = 'Copy Message';
-            if (copyStatus) copyStatus.textContent = '';
-            copyBtn.classList.add('bg-white', 'text-charcoal');
-            copyBtn.classList.remove('bg-brand-tint', 'text-brand-deep');
-          }, 2000);
+    (Object.keys(fieldMap) as (keyof ContactFormData)[]).forEach((key) => {
+      const el = fieldMap[key];
+      const eventName = el.tagName === 'SELECT' || (el as HTMLInputElement).type === 'date' ? 'change' : 'input';
+      el.addEventListener(eventName, () => {
+        if (el.getAttribute('aria-invalid') === 'true') {
+          clearFieldError(key);
         }
-      } catch {
-        // Clipboard denied; text remains visible in <pre>
-      }
+      });
     });
 
-    form.addEventListener('submit', (e) => {
+    let copyResetTimer = 0;
+
+    copyBtn?.addEventListener('click', async () => {
+      if (!latestFormatted) return;
+      const span = copyBtn.querySelector('span');
+      window.clearTimeout(copyResetTimer);
+      try {
+        await navigator.clipboard.writeText(latestFormatted);
+        copyBtn.classList.remove('bg-white', 'text-charcoal');
+        copyBtn.classList.add('bg-brand-tint', 'text-brand-deep');
+        if (span) span.textContent = 'Copied!';
+        if (copyStatus) copyStatus.textContent = 'Enquiry message copied to clipboard.';
+      } catch {
+        if (span) span.textContent = 'Copy Failed';
+        if (copyStatus) {
+          copyStatus.textContent = 'Could not copy automatically. Please select and copy the message text above.';
+        }
+      }
+      copyResetTimer = window.setTimeout(() => {
+        if (span) span.textContent = 'Copy Message';
+        if (copyStatus) copyStatus.textContent = '';
+        copyBtn.classList.add('bg-white', 'text-charcoal');
+        copyBtn.classList.remove('bg-brand-tint', 'text-brand-deep');
+      }, 2200);
+    });
+
+    function applyFieldErrors(errors: Partial<Record<keyof ContactFormData, string>>) {
+      const errorKeys = Object.keys(errors) as (keyof ContactFormData)[];
+      if (!errorKeys.length) return;
+      errorKeys.forEach((key) => {
+        const input = fieldMap[key];
+        if (!input) return;
+        input.setAttribute('aria-invalid', 'true');
+        input.classList.add('border-light-error');
+        const errSpan = document.getElementById(`error-${key}`);
+        if (errSpan && errors[key]) {
+          errSpan.textContent = errors[key]!;
+          errSpan.removeAttribute('hidden');
+        }
+      });
+      revealPanel(errorSummary);
+      fieldMap[errorKeys[0]!]?.focus();
+    }
+
+    function buildHandoffActionsText(hasWa: boolean, hasMail: boolean): string {
+      if (hasWa && hasMail) return 'Click "Send via WhatsApp", "Send via Email", or copy the message.';
+      if (hasWa) return 'Click "Send via WhatsApp" or copy the message.';
+      if (hasMail) return 'Click "Send via Email" or copy the message.';
+      return 'Copy and share it with MD HOLIDAYS.';
+    }
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearErrors();
       successBox?.setAttribute('hidden', '');
@@ -548,30 +601,19 @@ const vehicleOptions = [
       };
 
       const errors = validateContactForm(data);
-      const errorKeys = Object.keys(errors) as (keyof ContactFormData)[];
-
-      if (errorKeys.length > 0) {
-        errorKeys.forEach((key) => {
-          const input = fieldMap[key];
-          input.setAttribute('aria-invalid', 'true');
-          input.classList.add('border-light-error');
-          const errSpan = document.getElementById(`error-${key}`);
-          if (errSpan && errors[key]) {
-            errSpan.textContent = errors[key]!;
-            errSpan.removeAttribute('hidden');
-          }
-        });
-        revealPanel(errorSummary);
-        fieldMap[errorKeys[0]!].focus();
+      if (Object.keys(errors).length > 0) {
+        applyFieldErrors(errors);
         return;
       }
 
+      const selectedTariff = getTariffByVehicleName(data.vehicle);
       const payload = {
         subject: `${data.vehicle} (${data.acPreference})`,
         fullName: data.fullName.trim(),
         phone: data.phone.trim(),
         vehicle: data.vehicle,
         acPreference: data.acPreference,
+        tariffNote: selectedTariff ? formatTariffNote(selectedTariff) : undefined,
         pickup: data.pickup.trim(),
         destination: data.destination.trim(),
         travelDate: data.travelDate,
@@ -605,10 +647,67 @@ const vehicleOptions = [
         }
       }
 
+      const originalBtnText = submitBtn?.textContent?.trim() || 'Send Trip Enquiry';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Enquiry…';
+      }
+
+      let emailSent = false;
+      let serverMessage = '';
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...data,
+            fullName: payload.fullName,
+            phone: payload.phone,
+            pickup: payload.pickup,
+            destination: payload.destination,
+            passengers: payload.passengers,
+            message: payload.message ?? '',
+            website: websiteEl?.value ?? '',
+          }),
+        });
+
+        const result = (await response.json().catch(() => null)) as {
+          ok?: boolean;
+          error?: string;
+          fieldErrors?: Partial<Record<keyof ContactFormData, string>>;
+        } | null;
+
+        if (response.ok && result?.ok) {
+          emailSent = true;
+        } else if (response.status === 400 && result?.fieldErrors) {
+          applyFieldErrors(result.fieldErrors);
+          return;
+        } else if (result?.error) {
+          serverMessage = result.error;
+        }
+      } catch {
+        serverMessage = 'Could not reach the email service right now.';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = emailSent ? 'Send Another Enquiry' : originalBtnText;
+        }
+      }
+
+      statusIconOk?.classList.toggle('hidden', !emailSent);
+      statusIconWarn?.classList.toggle('hidden', emailSent);
+
+      if (statusTitle) {
+        statusTitle.textContent = emailSent
+          ? 'Trip Enquiry Sent'
+          : 'Enquiry Ready — Send Manually';
+      }
+
       if (handoffNote) {
-        handoffNote.textContent = waHref
-          ? 'Your enquiry is formatted below. Click "Send via WhatsApp" or copy the message.'
-          : 'Your enquiry message is ready below. Copy and share it with MD HOLIDAYS.';
+        const fallbackActions = buildHandoffActionsText(Boolean(waHref), Boolean(mailtoHref));
+        handoffNote.textContent = emailSent
+          ? `Your enquiry has been emailed to MD HOLIDAYS. You can also keep a copy or follow up below: ${fallbackActions}`
+          : `${serverMessage || 'Automatic email is temporarily unavailable.'} Your enquiry is ready below. ${fallbackActions}`;
       }
 
       revealPanel(successBox);

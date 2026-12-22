@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import VehicleSpecs from '../components/shared/VehicleSpecs.astro';
 import { fleetCategories, vehicles, getVehicleTariff } from '../data/vehicles';
+import { formatTariffNote } from '../data/tariffs';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import { pageSeo } from '../data/seo';
 import { buildFleetItemListSchema, normalizeOrigin } from '../utils/seo';
@@ -72,9 +73,7 @@ const fleetSchema = buildFleetItemListSchema(siteOrigin, vehicles);
           const waHref = buildWhatsAppUrl({
             subject: `Vehicle Enquiry — ${vehicle.name}`,
             vehicle: vehicle.name,
-            tariffNote: tariff
-              ? `AC ₹${tariff.acRatePerKm}/km · Non-AC ₹${tariff.nonAcRatePerKm}/km · Driver Bata ₹${tariff.driverAllowancePerDay}/day`
-              : undefined,
+            tariffNote: tariff ? formatTariffNote(tariff) : undefined,
           });
           return (
             <article

@@ -6,19 +6,25 @@ import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import BrandLogo from '../components/shared/BrandLogo.astro';
 import { siteImages } from '../data/images';
 import { pageSeo } from '../data/seo';
+import { formatTariffNote, getTariffById } from '../data/tariffs';
+
+function rateSummary(id: string): string {
+  const row = getTariffById(id);
+  return row ? `${row.associatedVehicle} (${formatTariffNote(row)})` : '';
+}
 
 const fleetHighlights = [
   {
     label: '01 · 4 & 9 Seaters',
-    detail: '4-seater Sedan (AC ₹14/km · Non-AC ₹13/km) and 9-seater Tavera (AC ₹17/km · Non-AC ₹16/km), ₹500/day Driver Bata.',
+    detail: `${rateSummary('4-seater')} and ${rateSummary('9-seater')}.`,
   },
   {
     label: '02 · 14 & 17 Seaters',
-    detail: '14-seater Tempo Traveller (AC ₹24/km · Non-AC ₹23/km · ₹600/day Bata) and 17-seater Mahindra Tourister (AC ₹23/km · Non-AC ₹22/km · ₹700/day Bata).',
+    detail: `${rateSummary('14-seater')} and ${rateSummary('17-seater')}.`,
   },
   {
     label: '03 · 21-Seater Coach',
-    detail: '21-seater High-Tech Coach (AC ₹30/km · Non-AC ₹26/km) with ₹700/day Driver Bata.',
+    detail: `${rateSummary('21-seater')}.`,
   },
   {
     label: '04 · Clear Billing Terms',

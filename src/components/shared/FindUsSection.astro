@@ -109,7 +109,7 @@ const whatsappHref = buildWhatsAppUrl({
                   <ArrowUpRight class="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
-                  href={location.googleMapsUrl}
+                  href={location.googleMapsDirectionsUrl ?? location.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1.5 px-4 py-2.5 border border-white/30 text-on-charcoal rounded-sm text-label-md uppercase tracking-wider hover:border-brand-tint hover:text-brand-tint transition-colors"

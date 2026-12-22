@@ -90,7 +90,7 @@ const rawCountry = import.meta.env.PUBLIC_BUSINESS_COUNTRY?.trim() || 'IN';
 
 export const seoConfig: SeoConfig = {
   tier,
-  fallbackSiteUrl: 'https://mdholidays.example',
+  fallbackSiteUrl: 'https://mdholidays.net',
   aiCrawlerPolicy: parseAiPolicy(import.meta.env.PUBLIC_AI_CRAWLERS),
   verification: {
     google: import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || null,

@@ -1,6 +1,6 @@
 ---
 import { ArrowRight, MessageCircle, Info } from '@lucide/astro';
-import { tariffData, tariffConditions } from '../../data/tariffs';
+import { formatTariffNote, tariffData, tariffConditions } from '../../data/tariffs';
 import { buildWhatsAppUrl } from '../../utils/whatsapp';
 
 interface Props {
@@ -51,7 +51,7 @@ const { showAllNotes = true, compactPreview = false } = Astro.props;
               subject: `${row.seatCategoryLabel} Pricing Enquiry (AC)`,
               vehicle: row.associatedVehicle,
               acPreference: 'AC',
-              tariffNote: `AC ₹${row.acRatePerKm}/km | Non-AC ₹${row.nonAcRatePerKm}/km | Driver Bata ₹${row.driverAllowancePerDay}/day`,
+              tariffNote: formatTariffNote(row),
             });
             const contactHref = `/contact?vehicle=${encodeURIComponent(row.enquiryVehicle)}`;
 
