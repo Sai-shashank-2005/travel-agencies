@@ -1,14 +1,13 @@
 ---
 import { MessageCircle, ArrowRight } from '@lucide/astro';
 import { siteConfig } from '../../data/site';
+import { tariffData } from '../../data/tariffs';
 
-const vehicleTabs = [
-  { id: '4-seater Sedan', label: '04 Seater Sedan' },
-  { id: '9-seater Tavera', label: '09 Seater Tavera' },
-  { id: '14-seater Tempo Traveller', label: '14 Seater Tempo Traveller' },
-  { id: '17-seater Mahindra Tourister', label: '17 Seater Tourister' },
-  { id: '21-seater High-Tech Coach', label: '21 Seater Coach' },
-];
+const vehicleTabs = tariffData.map((row) => ({
+  id: row.associatedVehicle,
+  label: `${row.capacityNumber} Seater ${row.associatedVehicle.replace(/^\d+-seater\s+/i, '').replace(/^Mahindra\s+/i, '').replace(/^High-Tech\s+/i, '')}`,
+  optionLabel: `${row.associatedVehicle} (AC ₹${row.acRatePerKm} / Non-AC ₹${row.nonAcRatePerKm})`,
+}));
 ---
 
 <section
@@ -102,11 +101,9 @@ const vehicleTabs = [
             name="vehicle"
             class="w-full px-3.5 py-2.5 bg-white border border-light-outline-variant rounded-sm text-body-md text-charcoal focus-visible:border-brand-deep focus-visible:ring-2 focus-visible:ring-brand-deep/25"
           >
-            <option value="4-seater Sedan">4-seater Sedan (AC ₹14 / Non-AC ₹13)</option>
-            <option value="9-seater Tavera">9-seater Tavera (AC ₹17 / Non-AC ₹16)</option>
-            <option value="14-seater Tempo Traveller">14-seater Tempo Traveller (AC ₹24 / Non-AC ₹23)</option>
-            <option value="17-seater Mahindra Tourister">17-seater Mahindra Tourister (AC ₹23 / Non-AC ₹22)</option>
-            <option value="21-seater High-Tech Coach">21-seater High-Tech Coach (AC ₹30 / Non-AC ₹26)</option>
+            {vehicleTabs.map((tab) => (
+              <option value={tab.id}>{tab.optionLabel}</option>
+            ))}
           </select>
         </label>
 
@@ -173,15 +170,10 @@ const vehicleTabs = [
 
 <script>
   import { buildWhatsAppUrl } from '../../utils/whatsapp';
+  import { toLocalYmd } from '../../utils/validation';
+  import { formatTariffNote, getTariffByVehicleName } from '../../data/tariffs';
 
   let journeyController: AbortController | null = null;
-
-  function toLocalYmd(d: Date): string {
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
-  }
 
   function initJourneyDiscovery() {
     const form = document.getElementById('journey-form') as HTMLFormElement | null;
@@ -239,6 +231,9 @@ const vehicleTabs = [
       );
     });
 
+    pickupInput?.addEventListener('input', () => pickupInput.setCustomValidity(''), { signal });
+    destInput?.addEventListener('input', () => destInput.setCustomValidity(''), { signal });
+
     vehicleInput?.addEventListener(
       'change',
       () => {
@@ -252,11 +247,25 @@ const vehicleTabs = [
         'submit',
         (e) => {
           e.preventDefault();
-          const pickup = pickupInput?.value.trim() || 'Pickup TBD';
-          const dest = destInput?.value.trim() || 'Destination TBD';
+          const pickup = pickupInput?.value.trim() || '';
+          const dest = destInput?.value.trim() || '';
+          if (!pickup) {
+            pickupInput?.setCustomValidity('Please enter a pickup location.');
+            pickupInput?.reportValidity();
+            return;
+          }
+          pickupInput?.setCustomValidity('');
+          if (!dest) {
+            destInput?.setCustomValidity('Please enter a destination.');
+            destInput?.reportValidity();
+            return;
+          }
+          destInput?.setCustomValidity('');
+
           const date = dateInput?.value || '';
           const vehicle = vehicleInput?.value || '4-seater Sedan';
           const acPreference = acInput?.value || 'AC';
+          const tariff = getTariffByVehicleName(vehicle);
           const waNum = (form.getAttribute('data-whatsapp') || '').trim() || null;
 
           if (modeLabel) modeLabel.textContent = vehicle;
@@ -270,6 +279,7 @@ const vehicleTabs = [
                 subject: `${vehicle} (${acPreference})`,
                 vehicle,
                 acPreference,
+                tariffNote: tariff ? formatTariffNote(tariff) : undefined,
                 pickup,
                 destination: dest,
                 travelDate: date || undefined,

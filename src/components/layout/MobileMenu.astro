@@ -1,5 +1,5 @@
 ---
-import { primaryNavLinks, mobileExtraNavLinks } from '../../data/navigation';
+import { primaryNavLinks, mobileExtraNavLinks, isCurrentPath } from '../../data/navigation';
 import BrandLogo from '../shared/BrandLogo.astro';
 
 interface Props {
@@ -8,11 +8,7 @@ interface Props {
 
 const { currentPath } = Astro.props;
 const allMobileLinks = [...primaryNavLinks, ...mobileExtraNavLinks];
-
-function isCurrent(href: string): boolean {
-  const normalized = href.replace(/\/+$/, '') || '/';
-  return currentPath === normalized;
-}
+const isCurrent = (href: string) => isCurrentPath(currentPath, href);
 ---
 
 <div

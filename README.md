@@ -16,11 +16,11 @@ Static website for **MD HOLIDAYS — Tours and Travels**, built with Astro, stri
 
 - **Home** (`/`) — Hero overview, fleet showcase, pricing preview, travel services, and quick quote builder
 - **About** (`/about`) — Fleet overview and billing summary
-- **Vehicles** (`/fleet`) — 6 confirmed vehicles (`04` to `21` passengers) with category filters
+- **Vehicles** (`/fleet`) — 5 confirmed vehicles (`04` to `21` passengers) with category filters
 - **Pricing** (`/pricing`, `/tariff` redirect) — AC/Non-AC per-km rates, Driver Bata, and toll/parking terms
 - **Services** (`/services`) — Devotional trips, airport transfers, package tours, outstation, family events, and group charters
 - **Gallery** (`/gallery`) — Filterable vehicle gallery with accessible keyboard lightbox
-- **Contact** (`/contact`) — Validated enquiry form with WhatsApp, `mailto:`, and clipboard handoff
+- **Contact** (`/contact`) — Validated enquiry form sending via Cloudflare Worker + Resend API, with WhatsApp, `mailto:`, and clipboard fallback
 - **Location** (`/location`) — Office details and Google Maps integration
 
 ## Fleet & Tariff
@@ -29,7 +29,7 @@ Static website for **MD HOLIDAYS — Tours and Travels**, built with Astro, stri
 | --- | --- | --- | --- | --- |
 | 04 Passengers | 4-seater Sedan | ₹14 | ₹13 | ₹500 |
 | 09 Passengers | 9-seater Tavera | ₹17 | ₹16 | ₹500 |
-| 14 Passengers | Tempo Traveller & Mahindra Tourister | ₹24 | ₹23 | ₹600 |
+| 14 Passengers | 14-seater Tempo Traveller | ₹24 | ₹23 | ₹600 |
 | 17 Passengers | 17-seater Mahindra Tourister | ₹23 | ₹22 | ₹700 |
 | 21 Passengers | 21-seater High-Tech Coach | ₹30 | ₹26 | ₹700 |
 
@@ -39,7 +39,7 @@ Static website for **MD HOLIDAYS — Tours and Travels**, built with Astro, stri
 
 ```text
 ├── docs/screenshots/      # README preview screenshots
-├── public/                # Static favicon and robots.txt
+├── public/                # Static favicon
 ├── src/
 │   ├── assets/            # Brand logo and optimized vehicle/road images
 │   ├── components/
@@ -51,7 +51,9 @@ Static website for **MD HOLIDAYS — Tours and Travels**, built with Astro, stri
 │   ├── pages/             # Static Astro routes
 │   ├── styles/            # Design tokens and Tailwind CSS v4 utilities
 │   └── utils/             # Client-side validation and WhatsApp/mailto formatters
-├── .env.example           # Optional contact & Google Maps configuration
+├── worker/
+│   └── index.ts           # Cloudflare Worker API (/api/contact) sending mail via Resend
+├── .env.example           # Optional contact, Google Maps & Resend configuration
 ├── astro.config.mjs       # Astro static build & sitemap config
 ├── tsconfig.json          # Strict TypeScript configuration
 └── wrangler.jsonc         # Cloudflare static assets deployment config
@@ -69,8 +71,21 @@ npm run preview  # Preview production build
 
 ## Configuration
 
-Copy `.env.example` to `.env` to configure `SITE_URL` and optional `PUBLIC_*` contact, WhatsApp, email, opening hours, and Google Maps variables.
+Copy `.env.example` to `.env` to configure `SITE_URL` and override optional `PUBLIC_*` contact, WhatsApp, email, opening hours, and Google Maps variables (default phone numbers, WhatsApp, email, and Maps location live in [`src/data/site.ts`](src/data/site.ts)).
+
+### Contact Form Email Delivery (Cloudflare Worker + Resend)
+
+The `/api/contact` serverless endpoint in [`worker/index.ts`](worker/index.ts) sends trip enquiries to `CONTACT_TO_EMAIL` (`travelsmdholidays@gmail.com`) via Resend's HTTP API (with no raw SMTP socket dependency on Cloudflare Workers).
+
+Configure secrets/vars in Cloudflare before deploying:
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put RESEND_FROM_EMAIL   # e.g. MD HOLIDAYS via Qryptex <verified-sender@qryptex.in>
+```
+
+For local testing with Wrangler, add `RESEND_API_KEY` and `RESEND_FROM_EMAIL` to `.dev.vars` (gitignored). If these variables are not configured, `/api/contact` returns `503` and the contact form automatically falls back to WhatsApp, `mailto:`, and clipboard copy.
 
 ## Image Licensing
 
-Vehicle and road photographs in `src/assets/images/` are Wikimedia Commons category representations (CC BY / CC BY-SA). Attributions and licenses are documented in [`src/data/images.ts`](src/data/images.ts).
+Vehicle and road photographs in `src/assets/images/` include owner-supplied photographs and Wikimedia Commons category representations (CC BY / CC BY-SA). Attributions and licenses are documented in [`src/data/images.ts`](src/data/images.ts).

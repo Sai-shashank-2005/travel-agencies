@@ -2,45 +2,19 @@
 import { Image } from 'astro:assets';
 import { ArrowRight } from '@lucide/astro';
 import { siteImages } from '../../data/images';
+import { vehicles, getVehicleTariff } from '../../data/vehicles';
 
-const capacities = [
-  {
-    numeral: '04',
-    vehicle: '4-seater Sedan',
-    rate: 'AC ₹14/km · Non-AC ₹13/km',
-    bata: 'Driver Bata ₹500/day',
-    href: '/fleet#4-seater-sedan',
-  },
-  {
-    numeral: '09',
-    vehicle: '9-seater Tavera',
-    rate: 'AC ₹17/km · Non-AC ₹16/km',
-    bata: 'Driver Bata ₹500/day',
-    href: '/fleet#9-seater-tavera',
-  },
-  {
-    numeral: '14',
-    vehicle: '14-seater Tempo Traveller',
-    rate: 'AC ₹24/km · Non-AC ₹23/km',
-    bata: 'Driver Bata ₹600/day',
-    href: '/fleet#14-seater-tempo-traveller',
-  },
-  {
-    numeral: '17',
-    vehicle: '17-seater Mahindra Tourister',
-    rate: 'AC ₹23/km · Non-AC ₹22/km',
-    bata: 'Driver Bata ₹700/day',
-    href: '/fleet#17-seater-mahindra-tourister',
-  },
-  {
-    numeral: '21',
-    vehicle: '21-seater High-Tech Coach',
-    rate: 'AC ₹30/km · Non-AC ₹26/km',
-    bata: 'Driver Bata ₹700/day',
-    href: '/fleet#21-seater-high-tech-coach',
-    fullWidth: true,
-  },
-];
+const capacities = vehicles.map((vehicle, idx) => {
+  const tariff = getVehicleTariff(vehicle);
+  return {
+    numeral: vehicle.passengers.numeral,
+    vehicle: vehicle.name,
+    rate: tariff ? `AC ₹${tariff.acRatePerKm}/km · Non-AC ₹${tariff.nonAcRatePerKm}/km` : '',
+    bata: tariff ? `Driver Bata ₹${tariff.driverAllowancePerDay}/day` : '',
+    href: `/fleet#${vehicle.id}`,
+    fullWidth: idx === vehicles.length - 1 && vehicles.length % 2 === 1,
+  };
+});
 ---
 
 <section class="relative bg-charcoal text-on-charcoal overflow-hidden">

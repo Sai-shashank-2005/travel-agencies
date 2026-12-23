@@ -49,9 +49,19 @@ export function buildOrganizationSchema(params: {
   const ids = buildEntityIds(params.origin);
   const { geo, socialProfiles } = seoConfig;
 
-  const hasAddressFields = Boolean(
-    siteConfig.location.address || geo.city || geo.region || geo.postalCode
-  );
+  const effectiveLatitude = geo.latitude ?? siteConfig.location.geo?.latitude ?? null;
+  const effectiveLongitude = geo.longitude ?? siteConfig.location.geo?.longitude ?? null;
+  const usingDefaultLocation = Boolean(siteConfig.location.geo);
+  const city = geo.city || (usingDefaultLocation ? 'Tiruchirappalli' : null);
+  const region = geo.region || (usingDefaultLocation ? 'Tamil Nadu' : null);
+  const postalCode = geo.postalCode || (usingDefaultLocation ? '620016' : null);
+  const streetAddress = siteConfig.location.address
+    ? usingDefaultLocation
+      ? '2/162, Navalpet Burma Colony, Navalpatu'
+      : siteConfig.location.address
+    : null;
+
+  const hasAddressFields = Boolean(streetAddress || city || region || postalCode);
 
   const node: JsonLdNode = {
     '@type': 'TravelAgency',
@@ -102,20 +112,20 @@ export function buildOrganizationSchema(params: {
       ? {
           address: {
             '@type': 'PostalAddress',
-            ...(siteConfig.location.address ? { streetAddress: siteConfig.location.address } : {}),
-            ...(geo.city ? { addressLocality: geo.city } : {}),
-            ...(geo.region ? { addressRegion: geo.region } : {}),
-            ...(geo.postalCode ? { postalCode: geo.postalCode } : {}),
+            ...(streetAddress ? { streetAddress } : {}),
+            ...(city ? { addressLocality: city } : {}),
+            ...(region ? { addressRegion: region } : {}),
+            ...(postalCode ? { postalCode } : {}),
             addressCountry: geo.country,
           },
         }
       : {}),
-    ...(geo.latitude !== null && geo.longitude !== null
+    ...(effectiveLatitude !== null && effectiveLongitude !== null
       ? {
           geo: {
             '@type': 'GeoCoordinates',
-            latitude: geo.latitude,
-            longitude: geo.longitude,
+            latitude: effectiveLatitude,
+            longitude: effectiveLongitude,
           },
         }
       : {}),
