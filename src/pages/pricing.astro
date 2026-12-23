@@ -3,6 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TariffTable from '../components/shared/TariffTable.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import { pageSeo } from '../data/seo';
+import { buildPricingOfferCatalogSchema, normalizeOrigin } from '../utils/seo';
+
+const siteOrigin = normalizeOrigin(Astro.site);
+const pricingSchema = buildPricingOfferCatalogSchema(siteOrigin);
 ---
 
 <BaseLayout
@@ -10,6 +14,7 @@ import { pageSeo } from '../data/seo';
   description={pageSeo.pricing.description}
   schemaType={pageSeo.pricing.schemaType}
   breadcrumbLabel={pageSeo.pricing.breadcrumbLabel}
+  extraSchemas={[pricingSchema]}
 >
   <section class="py-14 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">
