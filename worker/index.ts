@@ -19,6 +19,7 @@ function jsonResponse(body: Record<string, unknown>, status = 200, extraHeaders?
   const headers = new Headers({
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow',
     ...extraHeaders,
   });
   return new Response(JSON.stringify(body), { status, headers });

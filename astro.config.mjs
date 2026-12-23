@@ -16,6 +16,12 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith('/tariff/'),
+      serialize(item) {
+        return {
+          ...item,
+          lastmod: new Date().toISOString(),
+        };
+      },
     }),
   ],
   vite: {
