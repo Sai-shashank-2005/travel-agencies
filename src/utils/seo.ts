@@ -78,6 +78,7 @@ function buildOfferCatalogItems() {
         price: row.nonAcRatePerKm,
         priceCurrency: 'INR',
         unitText: 'per km',
+        unitCode: 'KMT',
       },
     },
     {
@@ -93,6 +94,7 @@ function buildOfferCatalogItems() {
         price: row.acRatePerKm,
         priceCurrency: 'INR',
         unitText: 'per km',
+        unitCode: 'KMT',
       },
     },
   ]);
@@ -294,16 +296,26 @@ export function buildFleetItemListSchema(
                   {
                     '@type': 'Offer',
                     name: `${vehicle.name} (Non-AC)`,
-                    price: tariff.nonAcRatePerKm,
                     priceCurrency: 'INR',
-                    unitText: 'per km',
+                    priceSpecification: {
+                      '@type': 'UnitPriceSpecification',
+                      price: tariff.nonAcRatePerKm,
+                      priceCurrency: 'INR',
+                      unitText: 'per km',
+                      unitCode: 'KMT',
+                    },
                   },
                   {
                     '@type': 'Offer',
                     name: `${vehicle.name} (AC)`,
-                    price: tariff.acRatePerKm,
                     priceCurrency: 'INR',
-                    unitText: 'per km',
+                    priceSpecification: {
+                      '@type': 'UnitPriceSpecification',
+                      price: tariff.acRatePerKm,
+                      priceCurrency: 'INR',
+                      unitText: 'per km',
+                      unitCode: 'KMT',
+                    },
                   },
                 ],
               }

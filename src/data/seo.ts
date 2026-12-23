@@ -135,55 +135,55 @@ export const pageSeo = {
   home: {
     title: 'MD HOLIDAYS — Tours & Travels in Trichy | Vehicle Rentals',
     description:
-      'Rent AC & Non-AC vehicles in Tiruchirappalli (Trichy): 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 17-seater Tourister & 21-seater Coach with clear per-km rates.',
+      'Rent AC & Non-AC vehicles in Tiruchirappalli (Trichy): Sedan, Tavera, Tempo Traveller, Tourister & 21-seater Coach with clear per-km rates.',
     schemaType: 'WebPage',
   },
   about: {
     title: 'About Us — Tiruchirappalli',
     description:
-      'About MD HOLIDAYS — Tours and Travels in Navalpattu, Tiruchirappalli. Five confirmed AC & Non-AC vehicles from 4 to 21 passengers with transparent per-km billing and Driver Bata.',
+      'About MD HOLIDAYS — Tours and Travels in Navalpattu, Tiruchirappalli. Five AC & Non-AC vehicles (4–21 seats) with clear per-km rates and Driver Bata.',
     schemaType: 'AboutPage',
     breadcrumbLabel: 'About Us',
   },
   fleet: {
     title: 'Vehicles (4–21 Seater) in Trichy',
     description:
-      'Browse 5 AC & Non-AC rental vehicles in Tiruchirappalli: 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 17-seater Mahindra Tourister & 21-seater High-Tech Coach.',
+      'Browse 5 AC & Non-AC vehicles in Trichy: 4-seater Sedan, 9-seater Tavera, 14-seater Tempo Traveller, 17-seater Tourister & 21-seater Coach.',
     schemaType: 'CollectionPage',
     breadcrumbLabel: 'Vehicles',
   },
   pricing: {
     title: 'Per-Km Pricing & Rates in Trichy',
     description:
-      'Transparent AC & Non-AC per-km rates in Tiruchirappalli for 4, 9, 14, 17 & 21-seater vehicles, daily Driver Bata charges, billing rules, and customer-paid toll and parking terms.',
+      'Clear AC & Non-AC per-km rates in Trichy for 4, 9, 14, 17 & 21-seater vehicles, daily Driver Bata, and customer-paid toll & parking rules.',
     schemaType: 'CollectionPage',
     breadcrumbLabel: 'Pricing',
   },
   services: {
     title: 'Travel Services in Trichy',
     description:
-      'Book devotional & temple trips, Trichy airport pickup & drop, package tours, outstation travel, wedding/family events & group charters with AC and Non-AC vehicles.',
+      'Book devotional trips, Trichy airport pickup & drop, package tours, outstation travel, weddings & group charters with AC and Non-AC vehicles.',
     schemaType: 'CollectionPage',
     breadcrumbLabel: 'Services',
   },
   gallery: {
     title: 'Vehicle Photo Gallery',
     description:
-      'View representative photos of MD HOLIDAYS rental vehicles across 4 to 21 passengers: Sedan, Tavera, Tempo Traveller, Mahindra Tourister, and High-Tech Coach.',
+      'View representative photos of MD HOLIDAYS rental vehicles from 4 to 21 passengers: Sedan, Tavera, Tempo Traveller, Tourister & High-Tech Coach.',
     schemaType: 'CollectionPage',
     breadcrumbLabel: 'Gallery',
   },
   contact: {
     title: 'Contact & Booking in Trichy',
     description:
-      'Contact MD HOLIDAYS in Tiruchirappalli for AC & Non-AC vehicle quotes. Call, WhatsApp, email, or submit our online booking enquiry form for instant trip planning.',
+      'Contact MD HOLIDAYS in Trichy for AC & Non-AC vehicle quotes. Call, WhatsApp, email, or submit our online enquiry form to plan your trip.',
     schemaType: 'ContactPage',
     breadcrumbLabel: 'Contact',
   },
   location: {
     title: 'Office Location & Map in Trichy',
     description:
-      'Visit or get directions to MD HOLIDAYS — Tours and Travels at 2/162, Navalpet Burma Colony, Navalpatu, Tiruchirappalli, Tamil Nadu 620016 with embedded Google Maps.',
+      'Find MD HOLIDAYS — Tours and Travels at 2/162, Navalpet Burma Colony, Navalpatu, Tiruchirappalli, Tamil Nadu 620016 with Google Maps directions.',
     schemaType: 'ContactPage',
     breadcrumbLabel: 'Location',
   },
