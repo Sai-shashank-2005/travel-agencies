@@ -1,0 +1,63 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import type { FaqEntry } from '../../utils/seo';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  items: readonly FaqEntry[];
+  surface?: 'white' | 'soft';
+  id?: string;
+}
+
+const {
+  eyebrow = 'Frequently Asked Questions',
+  title = 'Common Questions About Rentals & Rates',
+  description = 'Straightforward answers on our vehicles, AC and Non-AC per-kilometre pricing, Driver Bata, and booking process in Tiruchirappalli.',
+  items,
+  surface = 'soft',
+  id = 'faq',
+} = Astro.props;
+
+const sectionBg =
+  surface === 'white'
+    ? 'bg-white border-t border-light-outline-variant'
+    : 'bg-brand-soft border-t border-brand-border';
+const itemBorder = surface === 'white' ? 'border-light-outline-variant' : 'border-brand-border';
+---
+
+<section id={id} class:list={['content-auto py-14 md:py-section', sectionBg]}>
+  <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <div data-reveal class="lg:col-span-4 flex flex-col gap-gutter-sm lg:sticky lg:top-28">
+      <span class="text-label-md uppercase text-brand-deep">{eyebrow}</span>
+      <h2 class="text-display-lg text-charcoal text-balance">{title}</h2>
+      <p class="text-body-md text-light-on-surface-variant text-pretty">{description}</p>
+    </div>
+
+    <div data-reveal-stagger class="lg:col-span-8 flex flex-col gap-3">
+      {
+        items.map((item) => (
+          <details
+            data-reveal
+            class:list={[
+              'faq-item group bg-white rounded-sm border transition-colors duration-150 open:border-brand-deep/45',
+              itemBorder,
+            ]}
+          >
+            <summary class="flex items-center justify-between gap-4 px-5 py-4 min-h-[52px] cursor-pointer list-none text-left text-title-md text-charcoal hover:text-brand-deep transition-colors duration-150 [&::-webkit-details-marker]:hidden">
+              <span>{item.question}</span>
+              <ChevronDown
+                class="w-4 h-4 text-brand-deep shrink-0 transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div class="px-5 pb-5 pt-3 text-body-md text-light-on-surface-variant leading-relaxed border-t border-light-outline-variant/60">
+              {item.answer}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
