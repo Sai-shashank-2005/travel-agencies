@@ -5,6 +5,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EnquiryCTA from '../components/shared/EnquiryCTA.astro';
 import { galleryFilters, galleryItems } from '../data/gallery';
 import { pageSeo } from '../data/seo';
+import { buildGallerySchema, normalizeOrigin } from '../utils/seo';
+
+const siteOrigin = normalizeOrigin(Astro.site);
+const gallerySchema = buildGallerySchema(
+  siteOrigin,
+  galleryItems.map((item) => ({
+    label: item.label,
+    caption: item.caption,
+    imageUrl: new URL(item.image.src.src, `${siteOrigin}/`).toString(),
+    width: item.image.src.width,
+    height: item.image.src.height,
+  }))
+);
 ---
 
 <BaseLayout
@@ -12,6 +25,7 @@ import { pageSeo } from '../data/seo';
   description={pageSeo.gallery.description}
   schemaType={pageSeo.gallery.schemaType}
   breadcrumbLabel={pageSeo.gallery.breadcrumbLabel}
+  extraSchemas={[gallerySchema]}
 >
   <section class="py-14 md:py-section bg-white border-b border-light-outline-variant">
     <div class="max-w-[1360px] mx-auto px-5 md:px-page-margin flex flex-col gap-gutter-xl">

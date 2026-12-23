@@ -5,7 +5,7 @@
  * engines and AI answer engines resolve entity relationships cleanly.
  */
 
-import { seoConfig, type WebPageSchemaType } from '../data/seo';
+import { DEFAULT_LOCAL_LOCATION, seoConfig, type WebPageSchemaType } from '../data/seo';
 import { seoDefaults, siteConfig } from '../data/site';
 import { tariffData } from '../data/tariffs';
 import type { VehicleClass } from '../data/vehicles';
@@ -41,6 +41,65 @@ export function buildEntityIds(origin: string) {
   } as const;
 }
 
+export interface GallerySchemaEntry {
+  readonly label: string;
+  readonly caption: string;
+  readonly imageUrl: string;
+  readonly width?: number;
+  readonly height?: number;
+}
+
+function getDerivedPriceRange(): string | null {
+  if (seoConfig.geo.priceRange) return seoConfig.geo.priceRange;
+  const allRates = tariffData.flatMap((row) => [row.nonAcRatePerKm, row.acRatePerKm]);
+  if (!allRates.length) return null;
+  const min = Math.min(...allRates);
+  const max = Math.max(...allRates);
+  return `₹${min}–₹${max}/km`;
+}
+
+function getResolvedServiceAreas(): readonly string[] {
+  if (seoConfig.geo.serviceAreas.length > 0) return seoConfig.geo.serviceAreas;
+  return siteConfig.location.geo ? DEFAULT_LOCAL_LOCATION.serviceAreas : [];
+}
+
+function buildOfferCatalogItems() {
+  return tariffData.flatMap((row) => [
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: `${row.associatedVehicle} (Non-AC)`,
+        description: `${row.seatCategoryLabel} · Non-AC ₹${row.nonAcRatePerKm}/km · Driver Bata ₹${row.driverAllowancePerDay}/day · Toll and parking charges paid by customer.`,
+      },
+      priceCurrency: 'INR',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: row.nonAcRatePerKm,
+        priceCurrency: 'INR',
+        unitText: 'per km',
+        unitCode: 'KMT',
+      },
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: `${row.associatedVehicle} (AC)`,
+        description: `${row.seatCategoryLabel} · AC ₹${row.acRatePerKm}/km · Driver Bata ₹${row.driverAllowancePerDay}/day · Toll and parking charges paid by customer.`,
+      },
+      priceCurrency: 'INR',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: row.acRatePerKm,
+        priceCurrency: 'INR',
+        unitText: 'per km',
+        unitCode: 'KMT',
+      },
+    },
+  ]);
+}
+
 export function buildOrganizationSchema(params: {
   origin: string;
   imageUrl: string;
@@ -52,16 +111,18 @@ export function buildOrganizationSchema(params: {
   const effectiveLatitude = geo.latitude ?? siteConfig.location.geo?.latitude ?? null;
   const effectiveLongitude = geo.longitude ?? siteConfig.location.geo?.longitude ?? null;
   const usingDefaultLocation = Boolean(siteConfig.location.geo);
-  const city = geo.city || (usingDefaultLocation ? 'Tiruchirappalli' : null);
-  const region = geo.region || (usingDefaultLocation ? 'Tamil Nadu' : null);
-  const postalCode = geo.postalCode || (usingDefaultLocation ? '620016' : null);
+  const city = geo.city || (usingDefaultLocation ? DEFAULT_LOCAL_LOCATION.city : null);
+  const region = geo.region || (usingDefaultLocation ? DEFAULT_LOCAL_LOCATION.region : null);
+  const postalCode = geo.postalCode || (usingDefaultLocation ? DEFAULT_LOCAL_LOCATION.postalCode : null);
   const streetAddress = siteConfig.location.address
     ? usingDefaultLocation
-      ? '2/162, Navalpet Burma Colony, Navalpatu'
+      ? DEFAULT_LOCAL_LOCATION.streetAddress
       : siteConfig.location.address
     : null;
 
   const hasAddressFields = Boolean(streetAddress || city || region || postalCode);
+  const serviceAreas = getResolvedServiceAreas();
+  const priceRange = getDerivedPriceRange();
 
   const node: JsonLdNode = {
     '@type': 'TravelAgency',
@@ -78,33 +139,32 @@ export function buildOrganizationSchema(params: {
     serviceType: tariffData.map((row) => `${row.associatedVehicle} rental`),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Vehicle Rental Rates',
-      itemListElement: tariffData.map((row) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: row.associatedVehicle,
-          description: `${row.seatCategoryLabel} · AC ₹${row.acRatePerKm}/km · Non-AC ₹${row.nonAcRatePerKm}/km · Driver Bata ₹${row.driverAllowancePerDay}/day`,
-        },
-        priceCurrency: 'INR',
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: row.nonAcRatePerKm,
-          priceCurrency: 'INR',
-          unitText: 'per km',
-        },
-      })),
+      name: 'AC & Non-AC Vehicle Rental Rates',
+      itemListElement: buildOfferCatalogItems(),
+    },
+    potentialAction: {
+      '@type': 'ReserveAction',
+      name: 'Request a Vehicle Quote',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${params.origin}/contact/`,
+        actionPlatform: [
+          'http://schema.org/DesktopWebPlatform',
+          'http://schema.org/MobileWebPlatform',
+        ],
+      },
     },
     ...(siteConfig.phoneDisplay ? { telephone: siteConfig.phoneDisplay } : {}),
     ...(siteConfig.email ? { email: siteConfig.email } : {}),
     ...(siteConfig.openingHours ? { openingHours: siteConfig.openingHours } : {}),
-    ...(geo.priceRange ? { priceRange: geo.priceRange } : {}),
+    ...(priceRange ? { priceRange } : {}),
     ...(siteConfig.phoneNumbers.length > 0
       ? {
           contactPoint: siteConfig.phoneNumbers.map((entry) => ({
             '@type': 'ContactPoint',
             telephone: entry.display,
             contactType: 'reservations',
+            areaServed: 'IN',
           })),
         }
       : {}),
@@ -129,9 +189,9 @@ export function buildOrganizationSchema(params: {
           },
         }
       : {}),
-    ...(geo.serviceAreas.length > 0
+    ...(serviceAreas.length > 0
       ? {
-          areaServed: geo.serviceAreas.map((name) => ({
+          areaServed: serviceAreas.map((name) => ({
             '@type': 'Place',
             name,
           })),
@@ -209,6 +269,7 @@ export function buildFleetItemListSchema(
   vehicles: readonly VehicleClass[]
 ): JsonLdNode {
   const ids = buildEntityIds(origin);
+  const serviceAreas = getResolvedServiceAreas();
   return {
     '@type': 'ItemList',
     '@id': `${origin}/fleet/#fleet-list`,
@@ -222,25 +283,39 @@ export function buildFleetItemListSchema(
         item: {
           '@type': 'Service',
           name: vehicle.name,
+          serviceType: `${vehicle.vehicleClass} rental`,
           description: vehicle.description,
           url: `${origin}/fleet/#${vehicle.id}`,
           provider: { '@id': ids.organization },
+          ...(serviceAreas.length > 0
+            ? { areaServed: serviceAreas.map((name) => ({ '@type': 'Place', name })) }
+            : {}),
           ...(tariff
             ? {
                 offers: [
                   {
                     '@type': 'Offer',
                     name: `${vehicle.name} (Non-AC)`,
-                    price: tariff.nonAcRatePerKm,
                     priceCurrency: 'INR',
-                    unitText: 'per km',
+                    priceSpecification: {
+                      '@type': 'UnitPriceSpecification',
+                      price: tariff.nonAcRatePerKm,
+                      priceCurrency: 'INR',
+                      unitText: 'per km',
+                      unitCode: 'KMT',
+                    },
                   },
                   {
                     '@type': 'Offer',
                     name: `${vehicle.name} (AC)`,
-                    price: tariff.acRatePerKm,
                     priceCurrency: 'INR',
-                    unitText: 'per km',
+                    priceSpecification: {
+                      '@type': 'UnitPriceSpecification',
+                      price: tariff.acRatePerKm,
+                      priceCurrency: 'INR',
+                      unitText: 'per km',
+                      unitCode: 'KMT',
+                    },
                   },
                 ],
               }
@@ -256,6 +331,7 @@ export function buildServicesItemListSchema(
   services: readonly ServiceOffering[]
 ): JsonLdNode {
   const ids = buildEntityIds(origin);
+  const serviceAreas = getResolvedServiceAreas();
   return {
     '@type': 'ItemList',
     '@id': `${origin}/services/#service-list`,
@@ -267,10 +343,49 @@ export function buildServicesItemListSchema(
       item: {
         '@type': 'Service',
         name: service.title,
+        serviceType: service.title,
         description: service.description,
         url: `${origin}/services/#${service.anchor}`,
         provider: { '@id': ids.organization },
+        ...(serviceAreas.length > 0
+          ? { areaServed: serviceAreas.map((name) => ({ '@type': 'Place', name })) }
+          : {}),
       },
+    })),
+  };
+}
+
+export function buildPricingOfferCatalogSchema(origin: string): JsonLdNode {
+  return {
+    '@type': 'OfferCatalog',
+    '@id': `${origin}/pricing/#offer-catalog`,
+    name: `${siteConfig.brandName} Per-Km Rental Pricing`,
+    description:
+      'AC and Non-AC per-kilometre rates and daily Driver Bata charges. Toll and parking charges are paid by the customer.',
+    itemListElement: buildOfferCatalogItems(),
+  };
+}
+
+export function buildGallerySchema(
+  origin: string,
+  items: readonly GallerySchemaEntry[]
+): JsonLdNode {
+  const ids = buildEntityIds(origin);
+  return {
+    '@type': 'ImageGallery',
+    '@id': `${origin}/gallery/#gallery`,
+    name: `${siteConfig.brandName} Vehicle Photo Gallery`,
+    description:
+      'Representative photographs of confirmed 4 to 21 passenger rental vehicles at MD HOLIDAYS.',
+    url: `${origin}/gallery/`,
+    publisher: { '@id': ids.organization },
+    associatedMedia: items.map((item) => ({
+      '@type': 'ImageObject',
+      name: item.label,
+      caption: item.caption,
+      contentUrl: item.imageUrl,
+      ...(item.width ? { width: item.width } : {}),
+      ...(item.height ? { height: item.height } : {}),
     })),
   };
 }

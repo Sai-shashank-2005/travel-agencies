@@ -6,8 +6,8 @@ import '../styles/global.css';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import LandingSplash from '../components/shared/LandingSplash.astro';
-import { seoDefaults } from '../data/site';
-import { seoConfig, type WebPageSchemaType } from '../data/seo';
+import { seoDefaults, siteConfig } from '../data/site';
+import { DEFAULT_LOCAL_LOCATION, seoConfig, type WebPageSchemaType } from '../data/seo';
 import { siteImages } from '../data/images';
 import mdHolidaysLogo from '../assets/brand/md-holidays-logo.jpg';
 import {
@@ -121,6 +121,13 @@ const graphNodes: JsonLdNode[] = noindex
 
 const structuredData = graphNodes.length > 0 ? buildPageGraph(graphNodes) : null;
 const ga4Id = seoConfig.analytics.ga4Id;
+const geoLat = seoConfig.geo.latitude ?? siteConfig.location.geo?.latitude ?? null;
+const geoLng = seoConfig.geo.longitude ?? siteConfig.location.geo?.longitude ?? null;
+const geoCity = seoConfig.geo.city ?? (siteConfig.location.geo ? DEFAULT_LOCAL_LOCATION.city : null);
+const geoRegion =
+  seoConfig.geo.country === 'IN' && (seoConfig.geo.region ?? (siteConfig.location.geo ? DEFAULT_LOCAL_LOCATION.region : null)) === 'Tamil Nadu'
+    ? 'IN-TN'
+    : seoConfig.geo.country;
 ---
 
 <!doctype html>
@@ -130,7 +137,16 @@ const ga4Id = seoConfig.analytics.ga4Id;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={`${siteConfig.brandName} — ${siteConfig.brandDescription}`} />
     <meta name="robots" content={noindex ? 'noindex, follow' : seoConfig.robotsIndexDirective} />
+    {!noindex && geoRegion && <meta name="geo.region" content={geoRegion} />}
+    {!noindex && geoCity && <meta name="geo.placename" content={geoCity} />}
+    {!noindex && geoLat !== null && geoLng !== null && (
+      <>
+        <meta name="geo.position" content={`${geoLat};${geoLng}`} />
+        <meta name="ICBM" content={`${geoLat}, ${geoLng}`} />
+      </>
+    )}
     {seoConfig.verification.google && (
       <meta name="google-site-verification" content={seoConfig.verification.google} />
     )}
@@ -142,7 +158,9 @@ const ga4Id = seoConfig.analytics.ga4Id;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href={appleIconAsset.src} />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Detailed LLM reference" />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph / Social Sharing -->
@@ -153,8 +171,13 @@ const ga4Id = seoConfig.analytics.ga4Id;
     <meta property="og:site_name" content={seoDefaults.siteName} />
     <meta property="og:locale" content={seoDefaults.locale} />
     <meta property="og:image" content={resolvedOgImageUrl} />
-    {!ogImage && <meta property="og:image:width" content="1200" />}
-    {!ogImage && <meta property="og:image:height" content="630" />}
+    {!ogImage && (
+      <>
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
     <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />

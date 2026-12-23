@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { siteConfig, seoDefaults } from '../data/site';
-import { seoConfig } from '../data/seo';
+import { DEFAULT_LOCAL_LOCATION, seoConfig } from '../data/seo';
 import { vehicles, getVehicleTariff } from '../data/vehicles';
 import { tariffData, tariffConditions } from '../data/tariffs';
 import { travelServices } from '../data/services';
+import { allFaqs } from '../data/faq';
 import { normalizeOrigin } from '../utils/seo';
 
 /**
@@ -12,11 +13,23 @@ import { normalizeOrigin } from '../utils/seo';
  */
 export const GET: APIRoute = ({ site }) => {
   const origin = normalizeOrigin(site);
+  const lastUpdated = new Date().toISOString().slice(0, 10);
+  const serviceAreas =
+    seoConfig.geo.serviceAreas.length > 0
+      ? seoConfig.geo.serviceAreas
+      : siteConfig.location.geo
+        ? DEFAULT_LOCAL_LOCATION.serviceAreas
+        : [];
+  const geo = seoConfig.geo.latitude !== null && seoConfig.geo.longitude !== null
+    ? { latitude: seoConfig.geo.latitude, longitude: seoConfig.geo.longitude }
+    : siteConfig.location.geo;
 
   const lines: string[] = [
     `# ${siteConfig.brandName} — ${siteConfig.brandDescription}`,
     '',
     seoDefaults.defaultDescription,
+    '',
+    `Last updated: ${lastUpdated}`,
     '',
     '## Business Profile',
     `- Name: ${siteConfig.brandName} — ${siteConfig.brandDescription}`,
@@ -39,11 +52,17 @@ export const GET: APIRoute = ({ site }) => {
   if (siteConfig.location.address) {
     lines.push(`- Office Address: ${siteConfig.location.address}`);
   }
-  if (seoConfig.geo.serviceAreas.length > 0) {
-    lines.push(`- Service Areas: ${seoConfig.geo.serviceAreas.join(', ')}`);
+  if (geo) {
+    lines.push(`- Coordinates: ${geo.latitude}, ${geo.longitude}`);
+  }
+  if (serviceAreas.length > 0) {
+    lines.push(`- Service Areas: ${serviceAreas.join(', ')}`);
   }
   if (siteConfig.location.googleMapsUrl) {
     lines.push(`- Google Maps: ${siteConfig.location.googleMapsUrl}`);
+  }
+  if (siteConfig.location.googleMapsDirectionsUrl) {
+    lines.push(`- Google Maps Directions: ${siteConfig.location.googleMapsDirectionsUrl}`);
   }
 
   lines.push('', '## Confirmed Vehicles');
@@ -95,12 +114,19 @@ export const GET: APIRoute = ({ site }) => {
     }
   }
 
+  lines.push('', '## Frequently Asked Questions');
+  for (const faq of allFaqs) {
+    lines.push('', `### ${faq.question}`, faq.answer);
+  }
+
   lines.push(
     '',
     '## How to Book',
     `- Online enquiry form: ${origin}/contact/`,
     `- Pricing comparison: ${origin}/pricing/`,
     `- Fleet showcase: ${origin}/fleet/`,
+    `- Office map & directions: ${origin}/location/`,
+    `- Structured JSON summary: ${origin}/ai-info.json`,
     ''
   );
 
